@@ -78,7 +78,7 @@ export function AboutSection() {
                 <h3 id="about-heading" className="sr-only">
                   Development Philosophy
                 </h3>
-                <div className="space-y-4 text-base leading-relaxed text-slate-700 sm:text-[17px]">
+                <div className="max-w-[54ch] space-y-4 text-pretty text-base leading-[1.65] text-slate-700 sm:text-[17px]">
                   {SITE_CONFIG.brand.aboutParagraphs.map((paragraph, idx) => (
                     <p key={idx}>{paragraph}</p>
                   ))}
@@ -86,7 +86,7 @@ export function AboutSection() {
 
                 <div className="mt-7 grid grid-cols-1 gap-3 border-t border-slate-900/8 pt-5 sm:grid-cols-2">
                   <div className="rounded-xl border border-slate-900/8 bg-white/75 p-3.5">
-                    <div className="flex items-center gap-2 font-mono text-[11px] text-slate-600 uppercase">
+                    <div className="text-eyebrow flex items-center gap-2 font-mono text-[11px] text-slate-600 uppercase">
                       <GraduationCap className="h-3.5 w-3.5 text-blue-700" />
                       <span>Education</span>
                     </div>
@@ -97,10 +97,10 @@ export function AboutSection() {
                   </div>
 
                   <div className="rounded-xl border border-slate-900/8 bg-white/75 p-3.5">
-                    <p className="font-mono text-[11px] text-slate-600 uppercase">
+                    <p className="text-eyebrow font-mono text-[11px] text-slate-600 uppercase">
                       Academic Standing
                     </p>
-                    <p className="mt-1.5 font-display text-xl font-extrabold text-blue-700">
+                    <p className="mt-1.5 font-display text-xl font-extrabold tabular-nums text-blue-700">
                       {SITE_CONFIG.education.cgpa} CGPA
                     </p>
                     <p className="text-xs text-slate-600">Lovely Professional University</p>
@@ -138,19 +138,19 @@ export function AboutSection() {
                           <Icon className="h-5 w-5" />
                         </div>
                         <div className="space-y-1">
-                          <div className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-wider text-slate-600 uppercase">
-                            <span className="text-blue-700">{interest.index}</span>
+                          <div className="text-eyebrow flex items-center gap-2 font-mono text-[11px] font-medium text-slate-600 uppercase">
+                            <span className="tabular-nums text-blue-700">{interest.index}</span>
                             <span>/</span>
                             <span>{interest.subtitle}</span>
                           </div>
-                          <h3 className="font-display text-lg font-bold tracking-tight text-slate-950 sm:text-xl">
+                          <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-slate-950 sm:text-xl">
                             {interest.title}
                           </h3>
                         </div>
                       </div>
                     </div>
 
-                    <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+                    <p className="mt-4 max-w-[54ch] text-pretty text-sm leading-[1.6] text-slate-600 sm:text-base">
                       {interest.description}
                     </p>
 

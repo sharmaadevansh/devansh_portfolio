@@ -375,9 +375,9 @@ export function DevTrackShowcase() {
                           type="text"
                           value={repoQuery}
                           onChange={(e) => setRepoQuery(e.target.value)}
-                          placeholder="Search modules by name or stack..."
+                          placeholder="Search modules by name or stack…"
                           aria-label="Filter sample repository structure"
-                          className="h-11 w-full rounded-xl border border-slate-900/12 bg-white pr-3 pl-9 text-xs text-slate-900 placeholder:text-slate-500"
+                          className="h-11 w-full rounded-xl border border-slate-900/12 bg-white pr-3 pl-9 text-base text-slate-900 placeholder:text-slate-500 sm:text-sm"
                         />
                       </div>
                       <button

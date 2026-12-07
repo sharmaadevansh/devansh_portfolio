@@ -56,7 +56,7 @@ export function MagneticButton({
         ? "glass-pill text-slate-900 hover:border-blue-700/35 hover:text-blue-700 active:scale-[0.98]"
         : "border border-slate-900/12 bg-transparent text-slate-800 hover:bg-slate-900/5 active:scale-[0.98]";
 
-  const sharedClasses = `inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-tight transition-colors duration-200 select-none ${variantClasses} ${
+  const sharedClasses = `tactile-press inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-[-0.01em] transition-colors duration-200 ${variantClasses} ${
     disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer"
   } ${className}`;
 

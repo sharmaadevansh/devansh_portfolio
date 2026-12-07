@@ -145,25 +145,25 @@ export function CaseStudyTemplate({
         {/* Problem Statement & Solution */}
         <section className="grid gap-6 md:grid-cols-2" aria-label="Problem and Solution">
           <GlassPanel variant="strong" className="p-6 sm:p-8">
-            <p className="font-mono text-[11px] font-semibold tracking-wider text-blue-700 uppercase">
+            <p className="text-eyebrow font-mono text-[11px] font-semibold tabular-nums text-blue-700 uppercase">
               01 · Problem Statement
             </p>
-            <h2 className="mt-2 font-display text-xl font-bold text-slate-950">
+            <h2 className="mt-2 font-display text-xl font-bold tracking-[-0.015em] text-slate-950">
               Engineering Challenge
             </h2>
-            <p className="mt-3.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-3.5 max-w-[54ch] text-pretty text-sm leading-[1.62] text-slate-600 sm:text-base">
               {project.caseStudy.problemStatement}
             </p>
           </GlassPanel>
 
           <GlassPanel variant="strong" className="p-6 sm:p-8">
-            <p className="font-mono text-[11px] font-semibold tracking-wider text-emerald-700 uppercase">
+            <p className="text-eyebrow font-mono text-[11px] font-semibold tabular-nums text-emerald-700 uppercase">
               02 · Solution
             </p>
-            <h2 className="mt-2 font-display text-xl font-bold text-slate-950">
+            <h2 className="mt-2 font-display text-xl font-bold tracking-[-0.015em] text-slate-950">
               System Approach
             </h2>
-            <p className="mt-3.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-3.5 max-w-[54ch] text-pretty text-sm leading-[1.62] text-slate-600 sm:text-base">
               {project.caseStudy.solution}
             </p>
           </GlassPanel>

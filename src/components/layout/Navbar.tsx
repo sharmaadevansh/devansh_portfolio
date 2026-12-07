@@ -97,11 +97,11 @@ export function Navbar() {
             <span className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-900/12 bg-white/85 font-mono text-xs font-semibold tracking-tight text-slate-950 shadow-sm transition-colors group-hover:border-blue-700/35 group-hover:text-blue-700">
               {SITE_CONFIG.brand.initials}
             </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-sm font-bold tracking-tight text-slate-950">
+            <span className="flex flex-col leading-[1.15]">
+              <span className="font-display text-sm font-bold tracking-[-0.015em] text-slate-950">
                 {SITE_CONFIG.brand.name}
               </span>
-              <span className="hidden font-mono text-[11px] tracking-wide text-slate-600 sm:block">
+              <span className="hidden font-mono text-[11px] tracking-[0.02em] text-slate-600 sm:block">
                 CSE · Full-Stack &amp; Systems
               </span>
             </span>

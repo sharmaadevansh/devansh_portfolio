@@ -61,7 +61,7 @@ export function HeroSection() {
               transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap items-center gap-2.5"
             >
-              <span className="inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 text-xs font-medium text-slate-800">
+              <span className="badge-trim inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 text-xs font-medium text-slate-800">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
@@ -69,10 +69,10 @@ export function HeroSection() {
                 <span>{SITE_CONFIG.contact.availabilityText}</span>
               </span>
 
-              <span className="inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 font-mono text-[11px] font-medium text-slate-600">
+              <span className="badge-trim inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 font-mono text-xs font-medium text-slate-600">
                 <span>B.Tech CSE · LPU</span>
                 <span className="h-3 w-px bg-slate-900/15" />
-                <span className="text-slate-900">CGPA {SITE_CONFIG.education.cgpa}</span>
+                <span className="tabular-nums text-slate-900">CGPA {SITE_CONFIG.education.cgpa}</span>
               </span>
             </motion.div>
 
@@ -83,10 +83,10 @@ export function HeroSection() {
               transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-1.5"
             >
-              <p className="font-display text-lg font-semibold tracking-tight text-blue-700 sm:text-xl">
+              <p className="font-display text-lg font-semibold tracking-[-0.015em] text-blue-700 sm:text-xl">
                 {SITE_CONFIG.brand.name}
               </p>
-              <p className="font-mono text-xs tracking-wide text-slate-600 sm:text-[13px]">
+              <p className="font-mono text-xs tracking-[0.02em] text-slate-600 sm:text-[13px]">
                 {SITE_CONFIG.brand.heroSubtitle}
               </p>
             </motion.div>
@@ -105,7 +105,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg"
+              className="max-w-[54ch] text-pretty text-base leading-[1.62] text-slate-600 sm:text-lg"
             >
               {SITE_CONFIG.brand.heroSupporting}
             </motion.p>
@@ -221,28 +221,28 @@ export function HeroSection() {
               {/* Layer 3: Verified Proof Strip */}
               <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
                 <GlassPanel className="p-3.5 text-center sm:p-4" interactiveSheen={false}>
-                  <p className="font-display text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
+                  <p className="font-display text-lg font-extrabold tracking-tight tabular-nums text-slate-950 sm:text-xl">
                     450+
                   </p>
-                  <p className="mt-0.5 font-mono text-[11px] tracking-wide text-slate-600 uppercase">
+                  <p className="text-eyebrow mt-0.5 font-mono text-[11px] text-slate-600 uppercase">
                     LeetCode
                   </p>
                 </GlassPanel>
 
                 <GlassPanel className="p-3.5 text-center sm:p-4" interactiveSheen={false}>
-                  <p className="font-display text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
+                  <p className="font-display text-lg font-extrabold tracking-tight tabular-nums text-slate-950 sm:text-xl">
                     1490
                   </p>
-                  <p className="mt-0.5 font-mono text-[11px] tracking-wide text-slate-600 uppercase">
+                  <p className="text-eyebrow mt-0.5 font-mono text-[11px] text-slate-600 uppercase">
                     Peak Rating
                   </p>
                 </GlassPanel>
 
                 <GlassPanel className="p-3.5 text-center sm:p-4" interactiveSheen={false}>
-                  <p className="font-display text-lg font-extrabold tracking-tight text-blue-700 sm:text-xl">
+                  <p className="font-display text-lg font-extrabold tracking-tight tabular-nums text-blue-700 sm:text-xl">
                     8.27
                   </p>
-                  <p className="mt-0.5 font-mono text-[11px] tracking-wide text-slate-600 uppercase">
+                  <p className="text-eyebrow mt-0.5 font-mono text-[11px] text-slate-600 uppercase">
                     B.Tech CGPA
                   </p>
                 </GlassPanel>

@@ -122,7 +122,7 @@ export function WindowsIpcShowcase() {
                       }`}
                     >
                       <div className="flex w-full items-center justify-between">
-                        <span className="font-mono text-[11px] font-semibold tracking-wider text-sky-400 uppercase">
+                        <span className="text-eyebrow font-mono text-[11px] font-semibold tabular-nums text-sky-400 uppercase">
                           STAGE {stage.step}
                         </span>
                         <Icon

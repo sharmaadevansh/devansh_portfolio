@@ -24,8 +24,8 @@ export function SectionHeader({
       }
     >
       <div className={align === "split" ? "space-y-4 lg:col-span-7" : "space-y-4"}>
-        <div className="inline-flex items-center gap-2.5 rounded-full glass-pill px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-slate-700 uppercase">
-          <span className="text-blue-700">{index}</span>
+        <div className="badge-trim text-eyebrow inline-flex items-center gap-2.5 rounded-full glass-pill px-3.5 py-1.5 font-mono text-xs font-medium text-slate-700 uppercase">
+          <span className="tabular-nums text-blue-700">{index}</span>
           <span className="h-3 w-px bg-slate-900/15" />
           <span>{eyebrow}</span>
         </div>
@@ -35,8 +35,8 @@ export function SectionHeader({
         <p
           className={
             align === "split"
-              ? "text-base leading-relaxed text-slate-600 lg:col-span-5 lg:pb-1"
-              : "text-base leading-relaxed text-slate-600"
+              ? "max-w-[54ch] text-pretty text-base leading-[1.6] text-slate-600 lg:col-span-5 lg:pb-1"
+              : "max-w-[54ch] text-pretty text-base leading-[1.6] text-slate-600"
           }
         >
           {description}

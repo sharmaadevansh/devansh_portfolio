@@ -212,7 +212,7 @@ export function ContactSection() {
                           <p className="font-display text-sm font-bold text-slate-950">
                             {channel.label}
                           </p>
-                          <p className="truncate font-mono text-[11px] text-slate-600">
+                          <p className="break-all font-mono text-[11px] leading-snug text-slate-600 sm:break-words">
                             {channel.value}
                           </p>
                         </div>
@@ -326,7 +326,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="block font-mono text-[11px] font-semibold tracking-wider text-slate-600 uppercase"
+                      className="text-eyebrow block font-mono text-[11px] font-semibold text-slate-600 uppercase"
                     >
                       Service Required
                     </label>
@@ -334,7 +334,7 @@ export function ContactSection() {
                       id="contact-service"
                       value={selectedService}
                       onChange={(e) => setSelectedService(e.target.value)}
-                      className="mt-2 h-11 w-full rounded-xl border border-slate-900/12 bg-white/90 px-3.5 text-sm text-slate-900"
+                      className="mt-2 h-11 w-full rounded-xl border border-slate-900/12 bg-white/95 px-3.5 text-base text-slate-900 sm:text-sm"
                     >
                       {services.map((s) => (
                         <option key={s.id} value={s.title}>
@@ -349,7 +349,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-[11px] font-semibold tracking-wider text-slate-600 uppercase"
+                      className="text-eyebrow block font-mono text-[11px] font-semibold text-slate-600 uppercase"
                     >
                       Your Name
                     </label>
@@ -360,14 +360,14 @@ export function ContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Recruiter or client name"
-                      className="mt-2 h-11 w-full rounded-xl border border-slate-900/12 bg-white/90 px-3.5 text-sm text-slate-950 placeholder:text-slate-400"
+                      className="mt-2 h-11 w-full rounded-xl border border-slate-900/12 bg-white/95 px-3.5 text-base text-slate-950 placeholder:text-slate-500 sm:text-sm"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-[11px] font-semibold tracking-wider text-slate-600 uppercase"
+                      className="text-eyebrow block font-mono text-[11px] font-semibold text-slate-600 uppercase"
                     >
                       Email Address
                     </label>
@@ -378,7 +378,7 @@ export function ContactSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="mt-2 h-11 w-full rounded-xl border border-slate-900/12 bg-white/90 px-3.5 text-sm text-slate-950 placeholder:text-slate-400"
+                      className="mt-2 h-11 w-full rounded-xl border border-slate-900/12 bg-white/95 px-3.5 text-base text-slate-950 placeholder:text-slate-500 sm:text-sm"
                     />
                   </div>
                 </div>
@@ -386,7 +386,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-[11px] font-semibold tracking-wider text-slate-600 uppercase"
+                    className="text-eyebrow block font-mono text-[11px] font-semibold text-slate-600 uppercase"
                   >
                     Project Brief or Opportunity Details
                   </label>
@@ -396,8 +396,8 @@ export function ContactSection() {
                     rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share role details, project scope, timeline, or questions..."
-                    className="mt-2 w-full rounded-xl border border-slate-900/12 bg-white/90 p-3.5 text-sm leading-relaxed text-slate-950 placeholder:text-slate-400"
+                    placeholder="Share role details, project scope, timeline, or questions…"
+                    className="mt-2 w-full rounded-xl border border-slate-900/12 bg-white/95 p-3.5 text-base leading-[1.55] text-slate-950 placeholder:text-slate-500 sm:text-sm"
                   />
                 </div>
 
@@ -426,7 +426,7 @@ export function ContactSection() {
                     className="w-full sm:w-auto"
                   >
                     <span>
-                      {status.state === "submitting" ? "Sending..." : "Send Inquiry"}
+                      {status.state === "submitting" ? "Sending…" : "Send Inquiry"}
                     </span>
                     <Send className="h-3.5 w-3.5" />
                   </MagneticButton>
