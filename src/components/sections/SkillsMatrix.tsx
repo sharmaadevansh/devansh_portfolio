@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { DroneWaveBand } from "@/components/ui/DroneHorizonBg";
 
-type HighlightScope = "all" | "devtrack-ai" | "windows-ipc-framework";
+type HighlightScope = "all" | "devtrack-ai" | "windows-ipc-framework" | "linkforge";
 
 export function SkillsMatrix() {
   const groups = SITE_CONFIG.skillGroups;
@@ -54,6 +54,7 @@ export function SkillsMatrix() {
                 { id: "all", label: "All Stack" },
                 { id: "devtrack-ai", label: "DevTrack.AI" },
                 { id: "windows-ipc-framework", label: "Windows IPC" },
+                { id: "linkforge", label: "LinkForge" },
               ] as const
             ).map((item) => {
               const active = projectScope === item.id;

@@ -52,9 +52,9 @@ const IPC_STAGES = [
     layer: "Concurrency Control",
     icon: ShieldAlert,
     summary:
-      "Guards critical shared-memory writes with spinlock synchronization to prevent concurrent thread/process race conditions.",
+      "Guards critical shared-memory writes with InterlockedCompareExchange spinlocks to prevent concurrent thread/process race conditions.",
     trace: [
-      "[sync]   Worker thread acquiring spinlock on shared region",
+      "[sync]   Worker acquiring InterlockedCompareExchange spinlock",
       "[guard]  Critical section isolated — preventing concurrent write races",
       "[sync]   Spinlock released cleanly upon buffer commit",
     ],
@@ -62,15 +62,15 @@ const IPC_STAGES = [
   {
     id: "win32-ipc",
     step: "04",
-    title: "Named Pipes & Shared Memory",
+    title: "Pipes, Mailslots & Shared Memory",
     layer: "Win32 Kernel Transport",
     icon: Cpu,
     summary:
-      "Combines Win32 Named Pipes for structured client-server messaging with mapped Shared Memory segments for direct inter-process exchange.",
+      "Combines Win32 Named Pipes and CreateMailslot message queues with mapped Shared Memory segments (`ipc_core.h`), controllable via `dashboard.html`.",
     trace: [
-      "[pipe]   CreateNamedPipe / ConnectNamedPipe stream active",
+      "[pipe]   CreateNamedPipe / CreateMailslot streams active",
       "[shmem]  CreateFileMapping & MapViewOfFile buffer synchronized",
-      "[done]   IPC transaction committed across process boundary",
+      "[done]   IPC transaction committed + monitored on :8080",
     ],
   },
 ] as const;

@@ -11,10 +11,11 @@ export interface ContactConfig {
 export interface ProjectConfig {
   id: string;
   index: string;
-  slug: "devtrack-ai" | "windows-ipc-framework";
+  slug: "devtrack-ai" | "windows-ipc-framework" | "linkforge";
   title: string;
   category: string;
-  aesthetic: "saas" | "systems";
+  filterGroup: "fullstack" | "systems";
+  aesthetic: "saas" | "systems" | "architecture";
   tagline: string;
   description: string;
   highlights: string[];
@@ -44,13 +45,27 @@ export interface ProjectConfig {
   };
 }
 
+export interface AdditionalRepoProject {
+  id: string;
+  index: string;
+  title: string;
+  category: string;
+  filterGroup: "fullstack" | "extension";
+  repoName: string;
+  repoUrl: string;
+  liveUrl?: string;
+  description: string;
+  highlights: string[];
+  techStack: string[];
+}
+
 export interface SkillGroup {
   id: string;
   category: string;
   description: string;
   items: {
     name: string;
-    projects?: ("devtrack-ai" | "windows-ipc-framework")[];
+    projects?: ("devtrack-ai" | "windows-ipc-framework" | "linkforge")[];
   }[];
 }
 
@@ -69,12 +84,6 @@ export const SITE_CONFIG = {
     ],
   },
 
-  /**
-   * Centralized contact & social links.
-   * Populate these fields from your resume when ready; any empty field
-   * gracefully renders an explicit "Pending Configuration" state instead of
-   * exposing dead or fabricated links.
-   */
   contact: {
     email: "devanshpaulistya@gmail.com",
     github: "https://github.com/sharmaadevansh",
@@ -111,7 +120,7 @@ export const SITE_CONFIG = {
       subtitle: "OS Internals & Concurrency",
       description:
         "Exploring operating systems, inter-process communication, memory sharing and synchronization.",
-      focusTags: ["C++", "Windows API", "Named Pipes", "Shared Memory", "Multithreading"],
+      focusTags: ["C++17", "Windows API", "Named Pipes", "Shared Memory", "Multithreading"],
     },
     {
       id: "dsa",
@@ -134,7 +143,7 @@ export const SITE_CONFIG = {
         { name: "Python" },
         { name: "Java" },
         { name: "TypeScript" },
-        { name: "JavaScript", projects: ["devtrack-ai"] },
+        { name: "JavaScript", projects: ["devtrack-ai", "linkforge"] },
       ],
     },
     {
@@ -144,8 +153,8 @@ export const SITE_CONFIG = {
       items: [
         { name: "HTML" },
         { name: "CSS" },
-        { name: "React.js", projects: ["devtrack-ai"] },
-        { name: "Next.js" },
+        { name: "React.js", projects: ["devtrack-ai", "linkforge"] },
+        { name: "Next.js", projects: ["linkforge"] },
       ],
     },
     {
@@ -153,16 +162,16 @@ export const SITE_CONFIG = {
       category: "Backend",
       description: "API design, asynchronous integration, middleware pipelines, and server architectures.",
       items: [
-        { name: "Node.js" },
-        { name: "Express.js", projects: ["devtrack-ai"] },
+        { name: "Node.js", projects: ["devtrack-ai", "linkforge"] },
+        { name: "Express.js", projects: ["devtrack-ai", "linkforge"] },
       ],
     },
     {
       id: "databases",
       category: "Databases",
-      description: "Document and relational schema design, indexing, and query optimization.",
+      description: "Document and relational schema design, indexing, caching, and query optimization.",
       items: [
-        { name: "MongoDB", projects: ["devtrack-ai"] },
+        { name: "MongoDB", projects: ["devtrack-ai", "linkforge"] },
         { name: "PostgreSQL" },
         { name: "MySQL" },
       ],
@@ -175,8 +184,8 @@ export const SITE_CONFIG = {
         { name: "Git" },
         { name: "GitHub", projects: ["devtrack-ai"] },
         { name: "Postman" },
-        { name: "Vercel" },
-        { name: "Render" },
+        { name: "Vercel", projects: ["linkforge"] },
+        { name: "Render", projects: ["devtrack-ai", "linkforge"] },
         { name: "VS Code" },
       ],
     },
@@ -187,9 +196,9 @@ export const SITE_CONFIG = {
       items: [
         { name: "Data Structures and Algorithms" },
         { name: "Operating Systems", projects: ["windows-ipc-framework"] },
-        { name: "Database Management Systems" },
+        { name: "Database Management Systems", projects: ["linkforge"] },
         { name: "Object-Oriented Programming" },
-        { name: "Computer Networks", projects: ["windows-ipc-framework"] },
+        { name: "Computer Networks", projects: ["windows-ipc-framework", "linkforge"] },
       ],
     },
   ] satisfies SkillGroup[],
@@ -201,8 +210,9 @@ export const SITE_CONFIG = {
       slug: "devtrack-ai",
       title: "DevTrack.AI",
       category: "Full-Stack Development",
+      filterGroup: "fullstack",
       aesthetic: "saas",
-      tagline: "Unified Multi-Platform Coding Analytics & Project Workspace",
+      tagline: "Unified Multi-Platform Coding Analytics & Developer Intelligence Platform",
       description:
         "A developer analytics dashboard that integrates multiple coding platforms to help developers track their coding activity, explore repositories and manage projects.",
       highlights: [
@@ -224,15 +234,15 @@ export const SITE_CONFIG = {
         "Axios",
         "Recharts",
       ],
-      repoUrl: "",
-      liveUrl: "",
+      repoUrl: "https://github.com/sharmaadevansh/dev-tracker",
+      liveUrl: "https://dev-tracker-v2i0.onrender.com",
       caseStudy: {
         problemStatement:
           "Developers regularly split their practice, competitive programming, and open-source engineering across separate platforms—GitHub, LeetCode, Codeforces, CodeChef, and GeeksforGeeks—while tracking personal project tasks in unrelated note apps. Switching tabs fragments visibility into coding consistency, repository progress, and active deadlines.",
         solution:
-          "DevTrack.AI consolidates activity across all five platforms into one unified analytics workspace backed by an Express.js and MongoDB backend. It pairs asynchronous REST data synchronization with an interactive repository explorer and an integrated project manager supporting priority levels, technology labels, and deadlines.",
+          "DevTrack.AI consolidates activity across all five platforms into one unified analytics workspace backed by an Express.js and MongoDB backend. It pairs asynchronous REST data synchronization with an interactive repository explorer, DevScore leaderboard, ATS resume tools, and an integrated project manager supporting priority levels, technology labels, and deadlines.",
         architectureSummary:
-          "A decoupled React + Vite client manages global application state via React Context API and communicates with an Express.js REST server through Axios. The backend normalizes platform responses from external coding endpoints and persists user projects and aggregated records in MongoDB, feeding structured datasets into Recharts visualizations.",
+          "A decoupled React + Vite client manages global application state via React Context API (AuthContext, UserContext, ThemeContext) and communicates with an Express.js REST server through Axios. The backend normalizes platform responses from external coding endpoints and persists user projects and aggregated records in MongoDB Atlas, feeding structured datasets into Recharts visualizations.",
         architectureNodes: [
           {
             id: "platforms",
@@ -244,13 +254,13 @@ export const SITE_CONFIG = {
             id: "express",
             label: "Express.js REST Layer",
             layer: "Backend Aggregation",
-            detail: "Normalizes heterogeneous platform schemas and handles project CRUD endpoints.",
+            detail: "Normalizes heterogeneous platform schemas, computes DevScore rankings, and serves project CRUD endpoints.",
           },
           {
             id: "mongodb",
             label: "MongoDB Persistence",
             layer: "Database Storage",
-            detail: "Stores project boards, priority metadata, technology labels, deadlines, and user state.",
+            detail: "Stores project boards, priority metadata, technology labels, deadlines, rankings, and user state.",
           },
           {
             id: "react-context",
@@ -269,7 +279,7 @@ export const SITE_CONFIG = {
           {
             title: "Searchable & Filterable Repository Explorer",
             description:
-              "Built an interactive repository catalog enabling instant keyword search, filtering, and multi-criteria sorting over fetched GitHub repository metadata.",
+              "Built an interactive repository catalog enabling instant keyword search, language filtering, and multi-criteria sorting over fetched GitHub repository metadata.",
             tags: ["React.js", "Search & Sort", "GitHub Integration"],
           },
           {
@@ -279,9 +289,9 @@ export const SITE_CONFIG = {
             tags: ["MongoDB", "Express.js", "Context API"],
           },
           {
-            title: "Composable Analytics Visualization",
+            title: "Composable Analytics Visualization & DevScore",
             description:
-              "Connected normalized platform records into responsive Recharts graphs so activity distributions and progress trends stay legible across screen sizes.",
+              "Connected normalized platform records into responsive Recharts graphs, activity heatmaps, and composite DevScore leaderboard rankings.",
             tags: ["Recharts", "Vite", "Responsive UI"],
           },
         ],
@@ -296,7 +306,7 @@ export const SITE_CONFIG = {
           {
             decision: "Express.js Middleware Aggregation over Direct Client Calls",
             rationale:
-              "Routing external coding-platform lookups through Express.js centralizes error handling, response normalization, and MongoDB persistence.",
+              "Routing external coding-platform lookups through Express.js centralizes error handling, response normalization, JWT security, and MongoDB persistence.",
             tradeoff:
               "Requires managing backend endpoint availability and response formatting across five distinct platform schemas.",
           },
@@ -316,23 +326,24 @@ export const SITE_CONFIG = {
       slug: "windows-ipc-framework",
       title: "Windows IPC Framework",
       category: "Systems Programming",
+      filterGroup: "systems",
       aesthetic: "systems",
-      tagline: "Low-Level Inter-Process Communication, Synchronization & Secure Server Architecture",
+      tagline: "C++17 Windows Inter-Process Communication, Synchronization & Secure Server",
       description:
         "A Windows-based inter-process communication framework designed to explore low-level communication, synchronization and secure client-server interactions.",
       highlights: [
-        "Named Pipes.",
-        "Shared Memory.",
-        "Winsock2 HTTP server.",
-        "Custom REST endpoints.",
-        "Token-based authentication.",
-        "Audit logging.",
-        "XOR encryption.",
-        "Spinlock synchronization.",
-        "Race-condition mitigation.",
+        "Named Pipes (CreateNamedPipe / WriteFile / ReadFile).",
+        "Shared Memory (CreateFileMapping + MapViewOfFile).",
+        "Windows Mailslot Message Queues (CreateMailslot).",
+        "Raw Winsock2 HTTP server (no external libs).",
+        "Custom REST endpoints & web monitoring dashboard.",
+        "Token-based authentication & revocation.",
+        "Timestamped audit logging.",
+        "XOR payload encryption.",
+        "InterlockedCompareExchange spinlock & race-condition mitigation.",
       ],
       techStack: [
-        "C++",
+        "C++17",
         "Windows API",
         "Winsock2",
         "Named Pipes",
@@ -340,93 +351,245 @@ export const SITE_CONFIG = {
         "CMake",
         "Multithreading",
       ],
-      repoUrl: "",
+      repoUrl: "https://github.com/sharmaadevansh/Operating-System",
       liveUrl: "",
       caseStudy: {
         problemStatement:
           "Understanding operating system concurrency and inter-process boundaries requires working directly below high-level frameworks. Without controlled synchronization, shared memory regions suffer race conditions, while unauthenticated local channels expose sensitive inter-process messages.",
         solution:
-          "Engineered a modular C++ Windows IPC framework using native Windows API primitives and Winsock2. It combines high-throughput Shared Memory and Named Pipes with a custom HTTP server exposing REST endpoints, protected by token-based authentication, XOR payload encryption, spinlock synchronization, and structured audit logging.",
+          "Engineered a modular C++17 Windows IPC framework (`ipc_server.exe`) using native Windows SDK APIs and raw Winsock2 with zero third-party dependencies. It combines Named Pipes, Mailslot Message Queues, and Shared Memory mappings with a custom HTTP server exposing REST endpoints and an interactive dashboard UI—protected by 32-char token authentication, XOR encryption, spinlock synchronization, and audit logging.",
         architectureSummary:
-          "Built with CMake in modern C++, the framework separates transport channels (Named Pipes, Shared Memory mappings, and a multithreaded Winsock2 HTTP listener) from security and concurrency primitives. Spinlocks guard critical shared-memory writes against race conditions while every authenticated request passes through token validation and audit logging.",
+          "Built with CMake or MSVC `cl.exe` in C++17, `main.cpp` initializes `ipc_core.h` channels and boots the Winsock2 HTTP router (`http_server.h`) serving `dashboard.html`. `InterlockedCompareExchange` spinlocks guard shared-memory critical sections against race conditions while every authenticated request passes through token ACL checks and audit logging.",
         architectureNodes: [
           {
             id: "winsock-http",
             label: "Winsock2 HTTP Listener",
-            layer: "Network & REST Surface",
-            detail: "Multithreaded socket listener routing incoming requests to custom REST endpoints.",
+            layer: "http_server.h · Network Surface",
+            detail: "Raw Winsock2 socket server routing browser and client calls to custom REST endpoints without external HTTP libs.",
           },
           {
             id: "security",
             label: "Token Auth & XOR Cipher",
-            layer: "Security & Audit",
-            detail: "Validates caller tokens, encrypts IPC payloads with XOR, and records operations to audit logs.",
+            layer: "ipc_core.h · Security & Audit",
+            detail: "Issues and revokes 32-char session tokens, applies XOR encryption, and writes timestamped audit log entries.",
           },
           {
             id: "sync",
             label: "Spinlock Synchronization",
-            layer: "Concurrency Guard",
-            detail: "Serializes critical section access across threads/processes to mitigate race conditions.",
+            layer: "InterlockedCompareExchange",
+            detail: "Serializes critical section writes across concurrent threads/processes on Shared Memory to prevent race conditions.",
           },
           {
             id: "ipc-channels",
-            label: "Named Pipes & Shared Memory",
+            label: "Pipes, Mailslots & Shared Memory",
             layer: "Windows Kernel IPC",
-            detail: "Direct Win32 Named Pipe message streams and mapped Shared Memory regions.",
+            detail: "Native CreateNamedPipe streams, CreateMailslot queues, and CreateFileMapping / MapViewOfFile shared regions.",
           },
         ],
         implementationDetails: [
           {
-            title: "Dual-Channel Win32 IPC (Named Pipes & Shared Memory)",
+            title: "Multi-Mechanism Win32 IPC Core",
             description:
-              "Implemented direct Windows API Named Pipe channels alongside mapped Shared Memory segments to study message-oriented vs. memory-mapped inter-process exchange.",
+              "Implemented Win32 Named Pipes (`CreateNamedPipe`), Mailslot message queues (`CreateMailslot`), and Shared Memory (`CreateFileMapping` / `MapViewOfFile`) inside `ipc_core.h`.",
             tags: ["Windows API", "Named Pipes", "Shared Memory"],
           },
           {
             title: "Spinlock & Race-Condition Mitigation",
             description:
-              "Built spinlock synchronization around shared state transitions across concurrent worker threads so read/write operations maintain consistency under contention.",
-            tags: ["Spinlock", "Multithreading", "C++"],
+              "Used atomic `InterlockedCompareExchange` spinlock synchronization around shared memory writes so concurrent accesses maintain integrity without data races.",
+            tags: ["Spinlock", "Multithreading", "C++17"],
           },
           {
-            title: "Custom Winsock2 HTTP Server & REST Endpoints",
+            title: "Zero-Dependency Winsock2 HTTP Server & Dashboard",
             description:
-              "Constructed an HTTP server directly atop Winsock2 sockets, parsing requests and dispatching custom REST endpoints without external web frameworks.",
+              "Constructed an HTTP server directly atop `ws2_32.lib` sockets in `http_server.h`, serving REST routes and `dashboard.html` for live channel monitoring.",
             tags: ["Winsock2", "REST Endpoints", "TCP/IP"],
           },
           {
             title: "Token Authentication, XOR Encryption & Audit Trail",
             description:
-              "Added token-based request verification, lightweight XOR payload obfuscation/encryption for IPC messages, and persistent audit logging for traceability.",
+              "Enforced master-issued session tokens with live revocation, swappable XOR payload encryption, and timestamped audit logging across all IPC actions.",
             tags: ["Token Auth", "XOR Encryption", "Audit Logging"],
           },
         ],
         engineeringDecisions: [
           {
-            decision: "Combining Named Pipes with Shared Memory",
+            decision: "Zero Third-Party Dependencies (Native Windows SDK + Winsock2)",
             rationale:
-              "Named Pipes simplify structured client-server messaging and access boundaries, while Shared Memory demonstrates zero-copy memory mapping behavior under Windows.",
+              "Building directly against `ws2_32.lib` and Win32 kernel primitives exposes real socket lifecycles, HTTP framing, and OS handle management.",
             tradeoff:
-              "Shared Memory demands explicit spinlock coordination to prevent torn reads or race conditions.",
+              "Focused on clean custom REST endpoints and educational clarity rather than full HTTP/2 compliance.",
           },
           {
-            decision: "Raw Winsock2 HTTP Implementation over Third-Party Servers",
+            decision: "Combining Named Pipes, Mailslots & Shared Memory",
             rationale:
-              "Handling raw sockets, HTTP request parsing, and endpoint routing directly deepens practical understanding of network protocols and socket lifecycles.",
+              "Allows side-by-side comparison of byte-stream pipes, prioritized message queues, and zero-copy mapped memory within one harness.",
             tradeoff:
-              "Focused strictly on custom REST endpoint semantics and token validation rather than full HTTP/2 compliance.",
+              "Shared Memory demands explicit atomic spinlock coordination to prevent torn reads or race conditions.",
           },
           {
-            decision: "Spinlock Synchronization for Short Critical Sections",
+            decision: "InterlockedCompareExchange Spinlock for Short Critical Sections",
             rationale:
-              "Avoids heavy OS kernel context-switch overhead during brief shared-state updates across active threads.",
+              "Avoids kernel mutex context-switch overhead during brief shared-memory buffer updates.",
             tradeoff:
-              "Best suited to short lock hold durations where busy-waiting stays brief.",
+              "Intended for short critical sections where busy-wait contention stays minimal.",
+          },
+        ],
+      },
+    },
+    {
+      id: "linkforge",
+      index: "03",
+      slug: "linkforge",
+      title: "LinkForge",
+      category: "Full-Stack & Caching",
+      filterGroup: "fullstack",
+      aesthetic: "architecture",
+      tagline: "URL Shortener & Click Analytics Platform with Redis Cache & Async Worker",
+      description:
+        "A full-stack JavaScript URL shortening and click analytics platform built as a modular monorepo with Next.js 14, Express, MongoDB Atlas, and Redis.",
+      highlights: [
+        "Collision-resistant 7-character Base62 short codes with unique MongoDB index retry handling.",
+        "Custom aliases (3–50 chars) with reserved-slug protection and link expiration (410 Gone).",
+        "Cache-first 302 redirects via Redis (ioredis) with automatic in-memory TTL fallback.",
+        "Asynchronous click analytics (timestamps, referrer, device, browser) with 7d/30d/90d charts.",
+        "Standalone @linkforge/worker Redis queue consumer + in-process EventEmitter fallback.",
+        "Shared Zod validation blocking dangerous schemes, JWT + HttpOnly refresh cookies, Pino & Prometheus /metrics.",
+      ],
+      techStack: [
+        "Next.js 14",
+        "Express.js",
+        "MongoDB Atlas",
+        "Redis",
+        "Zustand",
+        "React Query",
+        "Zod",
+        "Recharts",
+      ],
+      repoUrl: "https://github.com/sharmaadevansh/URL-SHORTNER",
+      liveUrl: "https://url-shortner-theta-ruby.vercel.app",
+      caseStudy: {
+        problemStatement:
+          "Naive URL shorteners block user redirects on database writes and analytics parsing, while lacking strict URL scheme validation, expiration semantics, and graceful fallbacks when external cache infrastructure is unavailable.",
+        solution:
+          "Architected LinkForge as an npm-workspaces monorepo (`apps/web`, `apps/api`, `apps/worker`, `packages/shared`) combining cache-first 302 redirects with asynchronous click event queuing, shared Zod security validation, and full observability via Pino and Prometheus.",
+        architectureSummary:
+          "The Next.js 14 frontend (deployed on Vercel) communicates with the Express API (deployed on Render). Redirect lookups (`GET /:code`) check Redis/in-memory cache first before querying MongoDB Atlas, while click metadata emits asynchronously to `@linkforge/worker` (or an in-process EventEmitter fallback) so redirects stay non-blocking.",
+        architectureNodes: [
+          {
+            id: "nextjs-web",
+            label: "Next.js 14 Web App",
+            layer: "apps/web · Vercel",
+            detail: "App Router dashboard using TanStack Query, Zustand auth state, React Hook Form, Zod, and Recharts analytics.",
+          },
+          {
+            id: "express-api",
+            label: "Express API & Redirect Engine",
+            layer: "apps/api · Render",
+            detail: "Generates Base62 codes, validates URLs with @linkforge/shared, handles JWT refresh rotation, and issues 302/410 responses.",
+          },
+          {
+            id: "redis-cache",
+            label: "Redis / In-Memory Cache",
+            layer: "Cache-First Lookup",
+            detail: "Stores active slug-to-URL mappings with TTL clamped to link expiration and falls back seamlessly in-memory.",
+          },
+          {
+            id: "worker-db",
+            label: "Async Worker & MongoDB",
+            layer: "apps/worker + MongoDB Atlas",
+            detail: "Consumes click events asynchronously via Redis queue or in-process EventEmitter and persists analytics records.",
+          },
+        ],
+        implementationDetails: [
+          {
+            title: "Cache-First 302 Redirects & Expiration Lifecycle",
+            description:
+              "Resolves short codes against Redis (`ioredis`) with TTL clamped to expiry timestamps, returning HTTP 410 Gone for expired links and 404 for unknown/disabled aliases.",
+            tags: ["Redis", "Express", "302 Redirects"],
+          },
+          {
+            title: "Non-Blocking Asynchronous Click Analytics",
+            description:
+              "Captures referrer host, device type, and browser family via `ua-parser-js` off the critical redirect path using a Redis queue worker or local EventEmitter fallback.",
+            tags: ["Queue Worker", "Recharts", "Analytics"],
+          },
+          {
+            title: "Shared Zod Validation & Token Security",
+            description:
+              "Enforces shared `@linkforge/shared` Zod schemas rejecting `javascript:` and `data:` URIs alongside bcryptjs hashing, HttpOnly refresh cookies, Helmet, and rate limiters.",
+            tags: ["Zod", "JWT", "Security"],
+          },
+          {
+            title: "Observability & Automated CI Verification",
+            description:
+              "Exposes `/health/live`, `/health/ready`, and Prometheus `/metrics` with structured Pino JSON logs and Vitest + Supertest CI checks via GitHub Actions.",
+            tags: ["Pino", "Prometheus", "Vitest"],
+          },
+        ],
+        engineeringDecisions: [
+          {
+            decision: "Dual-Mode Cache & Queue Fallback",
+            rationale:
+              "Automatically degrading from Redis to an in-memory TTL cache and in-process EventEmitter keeps the platform resilient across single-node deployments.",
+            tradeoff:
+              "In-memory fallback stores transient cache per instance rather than sharing state across multiple horizontal workers.",
+          },
+          {
+            decision: "Shared Schema Package Across Frontend and Backend",
+            rationale:
+              "Sharing Zod validation schemas via `@linkforge/shared` guarantees identical URL safety rules and error messages in the form UI and API middleware.",
+            tradeoff:
+              "Requires coordinating workspace builds across the npm monorepo.",
+          },
+          {
+            decision: "Decoupled Redirect Path from Click Persistence",
+            rationale:
+              "Publishing click events asynchronously avoids blocking user redirects on database writes and user-agent parsing.",
+            tradeoff:
+              "Analytics dashboards reflect eventual consistency briefly after high click bursts.",
           },
         ],
       },
     },
   ] satisfies ProjectConfig[],
+
+  additionalProjects: [
+    {
+      id: "sakshatkar-ai",
+      index: "04",
+      title: "Sākṣātkār AI Interviewer",
+      category: "Full-Stack Monorepo",
+      filterGroup: "fullstack",
+      repoName: "sharmaadevansh/sakshatkar-ai--interviewer-",
+      repoUrl: "https://github.com/sharmaadevansh/sakshatkar-ai--interviewer-",
+      description:
+        "Full-stack interview preparation platform built as a TypeScript Turborepo monorepo. Processes submitted LinkedIn and GitHub profile URLs via a backend API to power interactive interview sessions and tailored feedback.",
+      highlights: [
+        "Turborepo workspace architecture with apps/* and packages/*.",
+        "Processes LinkedIn and GitHub URLs through backend API workflows.",
+        "Interactive interview preparation flow and structured results UI.",
+      ],
+      techStack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Turborepo"],
+    },
+    {
+      id: "youtube-study-mode",
+      index: "05",
+      title: "YouTube Study Mode Extension",
+      category: "Chrome Extension (MV3)",
+      filterGroup: "extension",
+      repoName: "sharmaadevansh/study-mode-exten..",
+      repoUrl: "https://github.com/sharmaadevansh/study-mode-exten..",
+      description:
+        "Chrome Manifest V3 browser extension that transforms YouTube into a distraction-free learning environment by hiding algorithmic recommendations, comments, and Shorts alongside a built-in popup study timer.",
+      highlights: [
+        "Manifest V3 architecture using storage, activeTab, and scripting permissions.",
+        "DOM content script (content.js + styles.css) scoped to youtube.com.",
+        "Popup controller (popup.html + popup.js) with integrated study timer.",
+      ],
+      techStack: ["JavaScript", "Chrome MV3", "Content Scripts", "HTML", "CSS"],
+    },
+  ] satisfies AdditionalRepoProject[],
 
   achievements: [
     {

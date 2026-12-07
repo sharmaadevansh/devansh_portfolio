@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   FolderGit2,
   GitBranch,
+  Globe,
   Kanban,
   Search,
   SlidersHorizontal,
@@ -192,6 +193,18 @@ export function DevTrackShowcase() {
                   <span>Read Case Study</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </MagneticButton>
+
+                {project.liveUrl ? (
+                  <MagneticButton
+                    href={project.liveUrl}
+                    external
+                    variant="navy"
+                    cursorLabel="Live App"
+                  >
+                    <Globe className="h-4 w-4" />
+                    <span>Live Demo</span>
+                  </MagneticButton>
+                ) : null}
 
                 {project.repoUrl ? (
                   <MagneticButton

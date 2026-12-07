@@ -50,13 +50,27 @@ const HERO_TABS = [
     badge: "Project 02 · Systems",
     lines: [
       { key: "framework:", value: '"Windows IPC Framework"' },
-      { key: "channels:", value: '["Named Pipes", "Shared Memory"]' },
-      { key: "server:", value: '"Winsock2 HTTP + Custom REST Endpoints"' },
-      { key: "security:", value: '["Token Auth", "XOR Encryption", "Audit Logging"]' },
-      { key: "concurrency:", value: '"Spinlock Sync + Race-Condition Guard"' },
+      { key: "channels:", value: '["Named Pipes", "Mailslots", "Shared Memory"]' },
+      { key: "server:", value: '"Winsock2 HTTP + REST Router (dashboard.html)"' },
+      { key: "security:", value: '["32-char Token Auth", "XOR Cipher", "Audit Log"]' },
+      { key: "concurrency:", value: '"InterlockedCompareExchange Spinlock"' },
     ],
     route: "/projects/windows-ipc-framework",
     cta: "Inspect Windows IPC Architecture",
+  },
+  {
+    id: "linkforge",
+    label: "linkforge.ts",
+    badge: "Project 03 · Caching",
+    lines: [
+      { key: "platform:", value: '"LinkForge URL Shortener & Analytics"' },
+      { key: "monorepo:", value: '["apps/web (Next 14)", "apps/api", "apps/worker"]' },
+      { key: "caching:", value: '"Redis (ioredis) + In-Memory TTL Fallback"' },
+      { key: "database:", value: '"MongoDB Atlas + Base62 Collision Retry"' },
+      { key: "observability:", value: '["Pino Logs", "Prometheus /metrics", "Zod"]' },
+    ],
+    route: "/projects/linkforge",
+    cta: "Explore LinkForge Architecture",
   },
 ] as const;
 
