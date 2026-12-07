@@ -24,7 +24,7 @@ export function Footer() {
               </span>
               <div>
                 <p className="font-display text-base font-bold text-slate-950">{brand.name}</p>
-                <p className="font-mono text-[11px] text-slate-500">{brand.heroSubtitle}</p>
+                <p className="font-mono text-[11px] text-slate-600">{brand.heroSubtitle}</p>
               </div>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-slate-600">
@@ -34,7 +34,7 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-8 md:col-span-5">
             <div className="space-y-3">
-              <p className="font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+              <p className="font-mono text-[11px] font-semibold tracking-wider text-slate-600 uppercase">
                 Navigation
               </p>
               <ul className="space-y-2 text-sm">
@@ -52,7 +52,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-3">
-              <p className="font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+              <p className="font-mono text-[11px] font-semibold tracking-wider text-slate-600 uppercase">
                 Profiles
               </p>
               <ul className="space-y-2 text-sm">
@@ -70,11 +70,11 @@ export function Footer() {
                     ) : (
                       <Link
                         href="/#contact"
-                        className="inline-flex items-center gap-1.5 text-slate-500 transition-colors hover:text-slate-900"
+                        className="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-slate-900"
                         title="Add link in src/config/site.ts"
                       >
                         <span>{channel.label}</span>
-                        <span className="rounded bg-slate-900/5 px-1.5 py-0.5 font-mono text-[10px]">
+                        <span className="rounded bg-slate-900/6 px-1.5 py-0.5 font-mono text-[11px] text-slate-600">
                           pending
                         </span>
                       </Link>
@@ -88,7 +88,7 @@ export function Footer() {
           <div className="flex md:col-span-2 md:justify-end">
             <a
               href="#top"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full glass-pill px-4 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-blue-700/30 hover:text-blue-700"
+              className="tactile-press inline-flex min-h-[44px] items-center gap-2 rounded-full glass-pill px-4 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-blue-700/30 hover:text-blue-700"
             >
               <span>Back to Top</span>
               <ArrowUp className="h-3.5 w-3.5" />
@@ -96,7 +96,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-slate-900/8 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-slate-900/8 pt-6 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <p>{brand.name} · B.Tech Computer Science &amp; Engineering, Lovely Professional University</p>
           <p className="font-mono text-[11px]">Next.js App Router · Tailwind CSS · Motion · GSAP · Lenis</p>
         </div>

@@ -224,7 +224,7 @@ export function HeroSection() {
                   <p className="font-display text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
                     450+
                   </p>
-                  <p className="mt-0.5 font-mono text-[10px] tracking-wide text-slate-600 uppercase">
+                  <p className="mt-0.5 font-mono text-[11px] tracking-wide text-slate-600 uppercase">
                     LeetCode
                   </p>
                 </GlassPanel>
@@ -233,7 +233,7 @@ export function HeroSection() {
                   <p className="font-display text-lg font-extrabold tracking-tight text-slate-950 sm:text-xl">
                     1490
                   </p>
-                  <p className="mt-0.5 font-mono text-[10px] tracking-wide text-slate-600 uppercase">
+                  <p className="mt-0.5 font-mono text-[11px] tracking-wide text-slate-600 uppercase">
                     Peak Rating
                   </p>
                 </GlassPanel>
@@ -242,7 +242,7 @@ export function HeroSection() {
                   <p className="font-display text-lg font-extrabold tracking-tight text-blue-700 sm:text-xl">
                     8.27
                   </p>
-                  <p className="mt-0.5 font-mono text-[10px] tracking-wide text-slate-600 uppercase">
+                  <p className="mt-0.5 font-mono text-[11px] tracking-wide text-slate-600 uppercase">
                     B.Tech CGPA
                   </p>
                 </GlassPanel>

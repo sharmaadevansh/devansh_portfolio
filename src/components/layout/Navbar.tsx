@@ -72,11 +72,19 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-6 sm:pt-4">
+      <header
+        className="sticky top-0 z-40 w-full px-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:pt-4"
+      >
+        <div
+          aria-hidden="true"
+          className={`scroll-edge-mask pointer-events-none absolute inset-x-0 top-0 -z-10 h-20 transition-opacity duration-300 ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
+        />
         <div
           className={`mx-auto flex items-center justify-between transition-all duration-300 ease-out ${
             scrolled
-              ? "max-w-5xl rounded-full glass-panel-strong px-3.5 py-2 sm:px-5"
+              ? "max-w-5xl rounded-full liquid-glass-nav px-3.5 py-2 sm:px-5"
               : "max-w-7xl rounded-2xl border border-transparent bg-transparent px-2 py-2 sm:px-4"
           }`}
         >
@@ -93,7 +101,7 @@ export function Navbar() {
               <span className="font-display text-sm font-bold tracking-tight text-slate-950">
                 {SITE_CONFIG.brand.name}
               </span>
-              <span className="hidden font-mono text-[10px] tracking-wide text-slate-500 sm:block">
+              <span className="hidden font-mono text-[11px] tracking-wide text-slate-600 sm:block">
                 CSE · Full-Stack &amp; Systems
               </span>
             </span>
@@ -113,8 +121,8 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium tracking-tight transition-colors ${
-                    isActive ? "text-slate-950" : "text-slate-600 hover:text-slate-950"
+                  className={`relative inline-flex min-h-[36px] items-center rounded-full px-3.5 py-1.5 text-xs font-medium tracking-tight transition-colors ${
+                    isActive ? "text-slate-950" : "text-slate-700 hover:text-slate-950"
                   }`}
                 >
                   {isActive ? (
@@ -170,7 +178,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#f6f5f0]/88 p-5 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col justify-between liquid-glass-sheet p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:hidden"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -181,7 +189,7 @@ export function Navbar() {
                   <p className="font-display text-sm font-bold text-slate-950">
                     {SITE_CONFIG.brand.name}
                   </p>
-                  <p className="font-mono text-[11px] text-slate-500">
+                  <p className="font-mono text-[11px] text-slate-600">
                     {SITE_CONFIG.contact.availabilityText}
                   </p>
                 </div>
@@ -225,7 +233,7 @@ export function Navbar() {
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <p className="text-center font-mono text-[11px] text-slate-500">
+              <p className="text-center font-mono text-[11px] text-slate-600">
                 B.Tech CSE · Lovely Professional University · CGPA {SITE_CONFIG.education.cgpa}
               </p>
             </div>

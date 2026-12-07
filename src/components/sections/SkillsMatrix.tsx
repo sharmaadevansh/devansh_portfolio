@@ -51,14 +51,14 @@ export function SkillsMatrix() {
           <div
             role="tablist"
             aria-label="Filter skill categories"
-            className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap"
+            className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap"
           >
             <button
               type="button"
               role="tab"
               aria-selected={selectedGroup === "all"}
               onClick={() => setSelectedGroup("all")}
-              className={`min-h-[40px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+              className={`tactile-press min-h-[40px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium ${
                 selectedGroup === "all"
                   ? "bg-slate-950 text-white shadow-sm"
                   : "glass-pill text-slate-700 hover:text-slate-950"
@@ -76,7 +76,7 @@ export function SkillsMatrix() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedGroup(group.id)}
-                  className={`min-h-[40px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                  className={`tactile-press min-h-[40px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium ${
                     active
                       ? "bg-slate-950 text-white shadow-sm"
                       : "glass-pill text-slate-700 hover:text-slate-950"
@@ -90,7 +90,7 @@ export function SkillsMatrix() {
 
           {/* Project Usage Cross-Highlighter */}
           <div className="flex flex-wrap items-center gap-2 rounded-2xl glass-pill p-1.5 self-start">
-            <span className="px-2 font-mono text-[10px] font-medium tracking-wider text-slate-500 uppercase">
+            <span className="px-2 font-mono text-[11px] font-medium tracking-wider text-slate-600 uppercase">
               Trace Usage:
             </span>
             {(
@@ -106,10 +106,10 @@ export function SkillsMatrix() {
                   key={item.id}
                   type="button"
                   onClick={() => setProjectScope(item.id)}
-                  className={`min-h-[34px] rounded-xl px-3 py-1 font-mono text-[11px] font-medium transition-colors ${
+                  className={`tactile-press min-h-[38px] rounded-xl px-3 py-1.5 font-mono text-[11px] font-medium ${
                     active
                       ? "bg-blue-700 text-white"
-                      : "text-slate-600 hover:bg-white/80 hover:text-slate-950"
+                      : "text-slate-700 hover:bg-white/80 hover:text-slate-950"
                   }`}
                 >
                   {item.label}
@@ -148,7 +148,7 @@ export function SkillsMatrix() {
                           <h4 className="font-display text-base font-bold text-slate-950">
                             {group.category}
                           </h4>
-                          <p className="font-mono text-[11px] text-slate-500">
+                          <p className="font-mono text-[11px] text-slate-600">
                             {group.items.length} technologies
                           </p>
                         </div>

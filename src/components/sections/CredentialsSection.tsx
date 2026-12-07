@@ -59,7 +59,7 @@ export function CredentialsSection() {
                 </div>
 
                 <div className="inline-flex items-baseline gap-2.5 rounded-2xl border border-slate-900/10 bg-white/80 px-4 py-3">
-                  <span className="font-mono text-xs text-slate-500 uppercase">CGPA</span>
+                  <span className="font-mono text-xs text-slate-600 uppercase">CGPA</span>
                   <span className="font-display text-2xl font-extrabold text-slate-950">
                     {SITE_CONFIG.education.cgpa}
                   </span>
@@ -68,7 +68,7 @@ export function CredentialsSection() {
 
               {/* Summer Training Sub-Card */}
               <div className="mt-8 rounded-2xl border border-slate-900/10 bg-white/75 p-5">
-                <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-slate-600 uppercase">
                   <BookOpenCheck className="h-3.5 w-3.5 text-blue-700" />
                   <span>Summer Training</span>
                 </div>
@@ -102,7 +102,7 @@ export function CredentialsSection() {
                 <GlassPanel className="hover-glass-lift flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-slate-900/10 bg-white/85 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-slate-600 uppercase">
+                      <span className="rounded-full border border-slate-900/10 bg-white/85 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-slate-700 uppercase">
                         {cert.domain}
                       </span>
                       <ShieldCheck className="h-4 w-4 text-blue-700" />

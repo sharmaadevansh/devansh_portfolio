@@ -40,18 +40,23 @@ function DesktopSmartCursor() {
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedTransparency = window.matchMedia("(prefers-reduced-transparency: reduce)");
 
     const updateAvailability = () => {
-      setEnabled(finePointer.matches && !reducedMotion.matches);
+      setEnabled(
+        finePointer.matches && !reducedMotion.matches && !reducedTransparency.matches
+      );
     };
 
     updateAvailability();
     finePointer.addEventListener("change", updateAvailability);
     reducedMotion.addEventListener("change", updateAvailability);
+    reducedTransparency.addEventListener("change", updateAvailability);
 
     return () => {
       finePointer.removeEventListener("change", updateAvailability);
       reducedMotion.removeEventListener("change", updateAvailability);
+      reducedTransparency.removeEventListener("change", updateAvailability);
     };
   }, []);
 

@@ -86,7 +86,7 @@ export function AboutSection() {
 
                 <div className="mt-7 grid grid-cols-1 gap-3 border-t border-slate-900/8 pt-5 sm:grid-cols-2">
                   <div className="rounded-xl border border-slate-900/8 bg-white/75 p-3.5">
-                    <div className="flex items-center gap-2 font-mono text-[11px] text-slate-500 uppercase">
+                    <div className="flex items-center gap-2 font-mono text-[11px] text-slate-600 uppercase">
                       <GraduationCap className="h-3.5 w-3.5 text-blue-700" />
                       <span>Education</span>
                     </div>
@@ -97,7 +97,7 @@ export function AboutSection() {
                   </div>
 
                   <div className="rounded-xl border border-slate-900/8 bg-white/75 p-3.5">
-                    <p className="font-mono text-[11px] text-slate-500 uppercase">
+                    <p className="font-mono text-[11px] text-slate-600 uppercase">
                       Academic Standing
                     </p>
                     <p className="mt-1.5 font-display text-xl font-extrabold text-blue-700">
@@ -138,7 +138,7 @@ export function AboutSection() {
                           <Icon className="h-5 w-5" />
                         </div>
                         <div className="space-y-1">
-                          <div className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-wider text-slate-500 uppercase">
+                          <div className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-wider text-slate-600 uppercase">
                             <span className="text-blue-700">{interest.index}</span>
                             <span>/</span>
                             <span>{interest.subtitle}</span>

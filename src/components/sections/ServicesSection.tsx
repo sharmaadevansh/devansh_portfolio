@@ -61,7 +61,7 @@ export function ServicesSection() {
                     <span className="font-mono text-xs font-semibold text-blue-700">
                       {service.index}
                     </span>
-                    <span className="rounded-full border border-slate-900/10 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] text-slate-600">
+                    <span className="rounded-full border border-slate-900/10 bg-white/85 px-2.5 py-0.5 font-mono text-[11px] text-slate-700">
                       Custom Build
                     </span>
                   </div>
@@ -91,7 +91,7 @@ export function ServicesSection() {
                   <button
                     type="button"
                     onClick={() => handleSelectService(service.title)}
-                    className="inline-flex min-h-[44px] w-full items-center justify-between rounded-xl border border-slate-900/12 bg-white/85 px-4 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:border-blue-700/35 hover:bg-blue-700 hover:text-white"
+                    className="tactile-press inline-flex min-h-[44px] w-full items-center justify-between rounded-xl border border-slate-900/12 bg-white/85 px-4 py-2.5 text-xs font-semibold text-slate-900 hover:border-blue-700/35 hover:bg-blue-700 hover:text-white"
                   >
                     <span>Inquire About This Service</span>
                     <ArrowRight className="h-3.5 w-3.5" />

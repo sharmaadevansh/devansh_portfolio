@@ -100,7 +100,7 @@ export function WindowsIpcShowcase() {
                   <Terminal className="h-3.5 w-3.5" />
                   <span>WIN32_IPC_ARCHITECTURE // INTERACTIVE_SPEC</span>
                 </div>
-                <span className="rounded border border-sky-400/25 bg-sky-400/10 px-2 py-0.5 font-mono text-[10px] text-sky-300">
+                <span className="rounded border border-sky-400/25 bg-sky-400/10 px-2 py-0.5 font-mono text-[11px] text-sky-300">
                   C++ · CMake · Win32
                 </span>
               </div>
@@ -115,14 +115,14 @@ export function WindowsIpcShowcase() {
                       key={stage.id}
                       type="button"
                       onClick={() => setSelectedStageId(stage.id)}
-                      className={`group flex flex-col items-start rounded-xl border p-3.5 text-left transition-all ${
+                      className={`tactile-press group flex flex-col items-start rounded-xl border p-3.5 text-left ${
                         active
                           ? "border-sky-400/60 bg-sky-500/12 shadow-[0_0_0_1px_rgba(56,189,248,0.2)]"
                           : "border-slate-800 bg-slate-900/65 hover:border-slate-600"
                       }`}
                     >
                       <div className="flex w-full items-center justify-between">
-                        <span className="font-mono text-[10px] font-semibold tracking-wider text-sky-400 uppercase">
+                        <span className="font-mono text-[11px] font-semibold tracking-wider text-sky-400 uppercase">
                           STAGE {stage.step}
                         </span>
                         <Icon
@@ -134,7 +134,7 @@ export function WindowsIpcShowcase() {
                       <p className="mt-1.5 font-display text-sm font-bold text-white">
                         {stage.title}
                       </p>
-                      <p className="mt-0.5 font-mono text-[10px] text-slate-400">
+                      <p className="mt-0.5 font-mono text-[11px] text-slate-400">
                         {stage.layer}
                       </p>
                     </button>

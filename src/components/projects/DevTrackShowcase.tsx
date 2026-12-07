@@ -213,26 +213,26 @@ export function DevTrackShowcase() {
             </div>
           </div>
 
-          {/* Interactive SaaS Glass Workspace Preview */}
+          {/* Interactive SaaS Workspace Preview */}
           <div className="lg:col-span-7">
-            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-900/10 bg-white/80 shadow-[0_20px_50px_-28px_rgba(15,23,42,0.22)] backdrop-blur-xl">
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-900/10 bg-white/95 shadow-[0_20px_50px_-28px_rgba(15,23,42,0.18)]">
               {/* SaaS Top Chrome */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-900/8 bg-slate-50/80 px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-900/8 bg-slate-50/85 px-4 py-3">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
                   <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-blue-700/70" />
-                  <span className="ml-2 font-mono text-[11px] font-medium text-slate-600">
+                  <span className="h-2.5 w-2.5 rounded-full bg-blue-700/75" />
+                  <span className="ml-2 font-mono text-[11px] font-medium text-slate-700">
                     DevTrack.AI · SaaS UI Architecture
                   </span>
                 </div>
-                <span className="rounded-full border border-blue-700/20 bg-blue-700/8 px-2.5 py-0.5 font-mono text-[10px] font-medium text-blue-800">
+                <span className="rounded-full border border-blue-700/20 bg-blue-700/8 px-2.5 py-0.5 font-mono text-[11px] font-medium text-blue-800">
                   Interactive UI Blueprint
                 </span>
               </div>
 
               {/* Workspace Tabs */}
-              <div className="flex items-center gap-1.5 overflow-x-auto border-b border-slate-900/8 px-4 py-2.5">
+              <div className="flex items-center gap-2 overflow-x-auto border-b border-slate-900/8 px-4 py-2.5">
                 {(
                   [
                     { id: "sync", label: "5-Platform Sync", icon: BarChart3 },
@@ -247,10 +247,10 @@ export function DevTrackShowcase() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`tactile-press inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium ${
                         active
                           ? "bg-slate-950 text-white"
-                          : "text-slate-600 hover:bg-slate-900/5 hover:text-slate-950"
+                          : "text-slate-700 hover:bg-slate-900/5 hover:text-slate-950"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
@@ -265,7 +265,7 @@ export function DevTrackShowcase() {
                 {activeTab === "sync" ? (
                   <div className="space-y-4">
                     {/* Platform Selector Strip */}
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {PLATFORMS.map((platform) => {
                         const isSelected = platform.id === selectedPlatform.id;
                         return (
@@ -273,10 +273,10 @@ export function DevTrackShowcase() {
                             key={platform.id}
                             type="button"
                             onClick={() => setSelectedPlatformId(platform.id)}
-                            className={`min-h-[34px] rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium transition-all ${
+                            className={`tactile-press min-h-[40px] rounded-lg border px-3 py-1.5 font-mono text-[11px] font-medium ${
                               isSelected
                                 ? "border-blue-700 bg-blue-700 text-white shadow-xs"
-                                : "border-slate-900/10 bg-white text-slate-700 hover:border-blue-700/35"
+                                : "border-slate-900/12 bg-white text-slate-700 hover:border-blue-700/35"
                             }`}
                           >
                             {platform.name}
@@ -288,7 +288,7 @@ export function DevTrackShowcase() {
                     {/* Selected Connector Detail */}
                     <div className="grid gap-3 rounded-xl border border-slate-900/8 bg-slate-50/75 p-3.5 sm:grid-cols-2">
                       <div>
-                        <p className="font-mono text-[10px] tracking-wider text-slate-500 uppercase">
+                        <p className="font-mono text-[11px] tracking-wider text-slate-600 uppercase">
                           Active Platform Connector
                         </p>
                         <p className="mt-1 font-display text-base font-bold text-slate-950">
@@ -297,7 +297,7 @@ export function DevTrackShowcase() {
                         <p className="mt-0.5 text-xs text-slate-600">{selectedPlatform.role}</p>
                       </div>
                       <div className="flex flex-col justify-between rounded-lg border border-slate-900/8 bg-white p-2.5">
-                        <span className="font-mono text-[10px] text-slate-500 uppercase">
+                        <span className="font-mono text-[11px] text-slate-600 uppercase">
                           Data Pipeline
                         </span>
                         <span className="mt-1 font-mono text-xs font-medium text-blue-700">
@@ -312,7 +312,7 @@ export function DevTrackShowcase() {
                         <span className="font-mono text-[11px] font-medium text-slate-700">
                           Recharts Integration Blueprint (Modules &amp; REST Handlers)
                         </span>
-                        <span className="font-mono text-[10px] text-slate-500">
+                        <span className="font-mono text-[11px] text-slate-600">
                           React Context + Axios
                         </span>
                       </div>
@@ -370,14 +370,14 @@ export function DevTrackShowcase() {
                   <div className="space-y-3.5">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                       <div className="relative flex-1">
-                        <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                        <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
                         <input
                           type="text"
                           value={repoQuery}
                           onChange={(e) => setRepoQuery(e.target.value)}
                           placeholder="Search modules by name or stack..."
                           aria-label="Filter sample repository structure"
-                          className="h-10 w-full rounded-xl border border-slate-900/12 bg-white pr-3 pl-9 text-xs text-slate-900 placeholder:text-slate-400"
+                          className="h-11 w-full rounded-xl border border-slate-900/12 bg-white pr-3 pl-9 text-xs text-slate-900 placeholder:text-slate-500"
                         />
                       </div>
                       <button
@@ -385,7 +385,7 @@ export function DevTrackShowcase() {
                         onClick={() =>
                           setRepoSort((prev) => (prev === "asc" ? "desc" : "asc"))
                         }
-                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-900/12 bg-white px-3 font-mono text-[11px] font-medium text-slate-700 hover:border-blue-700/35"
+                        className="tactile-press inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-900/12 bg-white px-3.5 font-mono text-[11px] font-medium text-slate-700 hover:border-blue-700/35"
                       >
                         <SlidersHorizontal className="h-3.5 w-3.5" />
                         <span>Sort: {repoSort === "asc" ? "A → Z" : "Z → A"}</span>
@@ -405,21 +405,21 @@ export function DevTrackShowcase() {
                                 <p className="font-mono text-xs font-semibold text-slate-900">
                                   {repo.name}
                                 </p>
-                                <p className="text-[11px] text-slate-500">{repo.category}</p>
+                                <p className="text-[11px] text-slate-600">{repo.category}</p>
                               </div>
                             </div>
                             <div className="flex items-center gap-2">
-                              <span className="rounded-md border border-slate-900/10 bg-white px-2 py-0.5 font-mono text-[10px] text-slate-700">
+                              <span className="rounded-md border border-slate-900/10 bg-white px-2 py-0.5 font-mono text-[11px] text-slate-700">
                                 {repo.tech}
                               </span>
-                              <span className="rounded-md bg-blue-700/10 px-2 py-0.5 font-mono text-[10px] font-medium text-blue-800">
+                              <span className="rounded-md bg-blue-700/10 px-2 py-0.5 font-mono text-[11px] font-medium text-blue-800">
                                 {repo.priority}
                               </span>
                             </div>
                           </div>
                         ))
                       ) : (
-                        <p className="rounded-xl border border-dashed border-slate-900/15 py-6 text-center text-xs text-slate-500">
+                        <p className="rounded-xl border border-dashed border-slate-900/15 py-6 text-center text-xs text-slate-600">
                           No architecture entries match &ldquo;{repoQuery}&rdquo;.
                         </p>
                       )}
@@ -429,9 +429,9 @@ export function DevTrackShowcase() {
 
                 {activeTab === "tracker" ? (
                   <div className="space-y-2.5">
-                    <div className="flex items-center justify-between text-xs text-slate-500">
+                    <div className="flex items-center justify-between text-xs text-slate-600">
                       <span>Project Tracking Schema (Priorities · Labels · Deadlines)</span>
-                      <span className="font-mono text-[10px]">MongoDB Document Model</span>
+                      <span className="font-mono text-[11px]">MongoDB Document Model</span>
                     </div>
                     {SAMPLE_TASKS.map((task) => (
                       <div
@@ -441,16 +441,16 @@ export function DevTrackShowcase() {
                         <div className="space-y-1">
                           <p className="text-xs font-semibold text-slate-900">{task.title}</p>
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="rounded bg-white px-2 py-0.5 font-mono text-[10px] text-slate-700 ring-1 ring-slate-900/8">
+                            <span className="rounded bg-white px-2 py-0.5 font-mono text-[11px] text-slate-700 ring-1 ring-slate-900/8">
                               {task.label}
                             </span>
-                            <span className="font-mono text-[10px] text-slate-500">
+                            <span className="font-mono text-[11px] text-slate-600">
                               {task.deadline}
                             </span>
                           </div>
                         </div>
                         <span
-                          className={`self-start rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold sm:self-center ${
+                          className={`self-start rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold sm:self-center ${
                             task.priority === "High"
                               ? "bg-blue-700 text-white"
                               : "border border-slate-900/12 bg-white text-slate-700"

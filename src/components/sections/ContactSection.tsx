@@ -212,23 +212,23 @@ export function ContactSection() {
                           <p className="font-display text-sm font-bold text-slate-950">
                             {channel.label}
                           </p>
-                          <p className="truncate font-mono text-[11px] text-slate-500">
+                          <p className="truncate font-mono text-[11px] text-slate-600">
                             {channel.value}
                           </p>
                         </div>
                       </div>
 
                       {configured ? (
-                        <div className="flex shrink-0 items-center gap-1.5">
+                        <div className="flex shrink-0 items-center gap-2">
                           {channel.id === "email" ? (
                             <button
                               type="button"
                               onClick={handleCopyEmail}
                               aria-label="Copy email address"
-                              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-900/10 bg-white text-slate-700 hover:border-blue-700/35 hover:text-blue-700"
+                              className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-900/10 bg-white text-slate-700 hover:border-blue-700/35 hover:text-blue-700"
                             >
                               {copiedEmail ? (
-                                <Check className="h-4 w-4 text-emerald-600" />
+                                <Check className="h-4 w-4 text-emerald-700" />
                               ) : (
                                 <Copy className="h-4 w-4" />
                               )}
@@ -239,13 +239,13 @@ export function ContactSection() {
                             target={channel.external ? "_blank" : undefined}
                             rel={channel.external ? "noopener noreferrer" : undefined}
                             aria-label={`Open ${channel.label}`}
-                            className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-white hover:bg-blue-700"
+                            className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-950 text-white hover:bg-blue-700"
                           >
                             <ArrowUpRight className="h-4 w-4" />
                           </a>
                         </div>
                       ) : (
-                        <span className="shrink-0 rounded-full border border-slate-900/10 bg-slate-100 px-2.5 py-1 font-mono text-[10px] text-slate-500">
+                        <span className="shrink-0 rounded-full border border-slate-900/10 bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">
                           Awaiting URL
                         </span>
                       )}
@@ -415,7 +415,7 @@ export function ContactSection() {
                 ) : null}
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <p className="font-mono text-[11px] text-slate-500">
+                  <p className="font-mono text-[11px] text-slate-600">
                     Validated via Next.js Route Handler (/api/contact)
                   </p>
                   <MagneticButton

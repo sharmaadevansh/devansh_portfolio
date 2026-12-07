@@ -200,7 +200,7 @@ export function CaseStudyTemplate({
                     key={node.id}
                     type="button"
                     onClick={() => setActiveNodeId(node.id)}
-                    className={`flex flex-col items-start rounded-2xl border p-4 text-left transition-all ${
+                    className={`tactile-press flex flex-col items-start rounded-2xl border p-4 text-left ${
                       isSystems
                         ? isActive
                           ? "border-sky-400 bg-sky-500/15"
@@ -211,7 +211,7 @@ export function CaseStudyTemplate({
                     }`}
                   >
                     <span
-                      className={`font-mono text-[10px] font-semibold tracking-wider uppercase ${
+                      className={`font-mono text-[11px] font-semibold tracking-wider uppercase ${
                         isSystems
                           ? "text-sky-300"
                           : isActive
@@ -248,7 +248,7 @@ export function CaseStudyTemplate({
                   </span>
                   <span
                     className={`font-mono text-[11px] ${
-                      isSystems ? "text-slate-400" : "text-slate-500"
+                      isSystems ? "text-slate-400" : "text-slate-600"
                     }`}
                   >
                     {activeNode.layer}
@@ -346,14 +346,14 @@ export function CaseStudyTemplate({
                   </div>
 
                   <div className="space-y-1 md:col-span-4">
-                    <p className="font-mono text-[11px] font-semibold text-slate-500 uppercase">
+                    <p className="font-mono text-[11px] font-semibold text-slate-600 uppercase">
                       Rationale
                     </p>
                     <p className="text-sm leading-relaxed text-slate-600">{item.rationale}</p>
                   </div>
 
                   <div className="space-y-1 md:col-span-4">
-                    <p className="font-mono text-[11px] font-semibold text-slate-500 uppercase">
+                    <p className="font-mono text-[11px] font-semibold text-slate-600 uppercase">
                       Tradeoff Managed
                     </p>
                     <p className="text-sm leading-relaxed text-slate-600">{item.tradeoff}</p>
@@ -367,7 +367,7 @@ export function CaseStudyTemplate({
         {/* Next Project Navigation */}
         <GlassPanel variant="strong" className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
-            <p className="font-mono text-[11px] text-slate-500 uppercase">
+            <p className="font-mono text-[11px] text-slate-600 uppercase">
               Explore Next Case Study
             </p>
             <h3 className="mt-1 font-display text-xl font-bold text-slate-950">
