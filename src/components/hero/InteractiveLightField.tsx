@@ -34,7 +34,7 @@ export function InteractiveLightField() {
     let nodes: NodePoint[] = [];
 
     const buildNodes = () => {
-      const spacing = width < 640 ? 96 : 80;
+      const spacing = width < 640 ? 96 : 82;
       const cols = Math.ceil(width / spacing) + 1;
       const rows = Math.ceil(height / spacing) + 1;
       const next: NodePoint[] = [];
@@ -45,7 +45,7 @@ export function InteractiveLightField() {
             baseX: c * spacing,
             baseY: r * spacing,
             phase: (r * 0.65 + c * 0.4) % (Math.PI * 2),
-            radius: (r + c) % 3 === 0 ? 1.8 : 1.15,
+            radius: (r + c) % 3 === 0 ? 1.85 : 1.15,
           });
         }
       }
@@ -64,32 +64,32 @@ export function InteractiveLightField() {
       buildNodes();
     };
 
-    const drawStaticOrFrame = (timeMs: number) => {
+    const drawFrame = (timeMs: number) => {
       ctx.clearRect(0, 0, width, height);
 
       if (finePointer && pointerX > -5000) {
         smoothX += (pointerX - smoothX) * 0.09;
         smoothY += (pointerY - smoothY) * 0.09;
 
-        const grad = ctx.createRadialGradient(smoothX, smoothY, 12, smoothX, smoothY, 260);
-        grad.addColorStop(0, "rgba(29, 78, 216, 0.09)");
-        grad.addColorStop(0.5, "rgba(29, 78, 216, 0.03)");
-        grad.addColorStop(1, "rgba(29, 78, 216, 0)");
+        const grad = ctx.createRadialGradient(smoothX, smoothY, 10, smoothX, smoothY, 250);
+        grad.addColorStop(0, "rgba(0, 171, 228, 0.12)");
+        grad.addColorStop(0.55, "rgba(35, 100, 210, 0.04)");
+        grad.addColorStop(1, "rgba(0, 171, 228, 0)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
       }
 
       const t = timeMs * 0.0012;
-      const influenceRadius = 175;
+      const influenceRadius = 170;
 
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
-        const driftX = reducedMotion ? 0 : Math.sin(t + n.phase) * 2.2;
-        const driftY = reducedMotion ? 0 : Math.cos(t * 0.85 + n.phase) * 2.2;
+        const driftX = reducedMotion ? 0 : Math.sin(t + n.phase) * 2;
+        const driftY = reducedMotion ? 0 : Math.cos(t * 0.85 + n.phase) * 2;
 
         let x = n.baseX + driftX;
         let y = n.baseY + driftY;
-        let alpha = 0.16;
+        let alpha = 0.14;
 
         if (finePointer && smoothX > -5000 && !reducedMotion) {
           const dx = x - smoothX;
@@ -98,16 +98,16 @@ export function InteractiveLightField() {
 
           if (dist < influenceRadius && dist > 0.01) {
             const strength = 1 - dist / influenceRadius;
-            x += (dx / dist) * strength * 12;
-            y += (dy / dist) * strength * 12;
-            alpha = 0.18 + strength * 0.42;
+            x += (dx / dist) * strength * 11;
+            y += (dy / dist) * strength * 11;
+            alpha = 0.16 + strength * 0.45;
           }
         }
 
         ctx.fillStyle =
           alpha > 0.28
-            ? `rgba(29, 78, 216, ${alpha.toFixed(3)})`
-            : `rgba(15, 23, 42, ${alpha.toFixed(3)})`;
+            ? `rgba(0, 171, 228, ${alpha.toFixed(3)})`
+            : `rgba(30, 85, 165, ${alpha.toFixed(3)})`;
 
         ctx.beginPath();
         ctx.arc(x, y, n.radius, 0, Math.PI * 2);
@@ -116,12 +116,8 @@ export function InteractiveLightField() {
     };
 
     const loop = (timeMs: number) => {
-      if (inViewport) {
-        drawStaticOrFrame(timeMs);
-      }
-      if (!reducedMotion) {
-        animationId = window.requestAnimationFrame(loop);
-      }
+      if (inViewport) drawFrame(timeMs);
+      if (!reducedMotion) animationId = window.requestAnimationFrame(loop);
     };
 
     const handlePointerMove = (e: PointerEvent) => {
@@ -156,7 +152,7 @@ export function InteractiveLightField() {
     }
 
     if (reducedMotion) {
-      drawStaticOrFrame(0);
+      drawFrame(0);
     } else {
       animationId = window.requestAnimationFrame(loop);
     }

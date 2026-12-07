@@ -50,7 +50,7 @@ export function GlassPanel({
       data-cursor={cursorLabel}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`relative overflow-hidden rounded-2xl ${baseClass} ${className}`}
+      className={`relative overflow-hidden rounded-[10px] ${baseClass} ${className}`}
       {...rest}
     >
       {interactiveSheen ? (
@@ -61,8 +61,8 @@ export function GlassPanel({
             opacity: sheen.active ? 1 : 0,
             background:
               variant === "systems"
-                ? `radial-gradient(420px circle at ${sheen.x}% ${sheen.y}%, rgba(56, 189, 248, 0.14), transparent 55%)`
-                : `radial-gradient(420px circle at ${sheen.x}% ${sheen.y}%, rgba(29, 78, 216, 0.08), transparent 55%)`,
+                ? `radial-gradient(420px circle at ${sheen.x}% ${sheen.y}%, rgba(0, 171, 228, 0.16), transparent 55%)`
+                : `radial-gradient(420px circle at ${sheen.x}% ${sheen.y}%, rgba(0, 171, 228, 0.08), transparent 55%)`,
           }}
         />
       ) : null}

@@ -10,7 +10,7 @@ interface MagneticButtonProps {
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
-  variant?: "primary" | "glass" | "ghost";
+  variant?: "primary" | "glass" | "ghost" | "navy";
   className?: string;
   cursorLabel?: string;
   external?: boolean;
@@ -38,10 +38,10 @@ export function MagneticButton({
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (disabled || e.pointerType !== "mouse" || !wrapperRef.current) return;
     const rect = wrapperRef.current.getBoundingClientRect();
-    const offsetX = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
-    const offsetY = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
-    rawX.set(Math.max(-10, Math.min(10, offsetX)));
-    rawY.set(Math.max(-8, Math.min(8, offsetY)));
+    const offsetX = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+    const offsetY = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+    rawX.set(Math.max(-9, Math.min(9, offsetX)));
+    rawY.set(Math.max(-7, Math.min(7, offsetY)));
   };
 
   const handlePointerLeave = () => {
@@ -51,16 +51,18 @@ export function MagneticButton({
 
   const variantClasses =
     variant === "primary"
-      ? "bg-slate-950 text-white shadow-[0_12px_28px_-12px_rgba(15,23,42,0.45)] hover:bg-blue-700 active:scale-[0.98]"
-      : variant === "glass"
-        ? "glass-pill text-slate-900 hover:border-blue-700/35 hover:text-blue-700 active:scale-[0.98]"
-        : "border border-slate-900/12 bg-transparent text-slate-800 hover:bg-slate-900/5 active:scale-[0.98]";
+      ? "drone-cta-cyan font-display font-semibold tracking-[0.06em] uppercase"
+      : variant === "navy"
+        ? "bg-[#1e375a] text-white shadow-[0_20px_40px_0_rgba(30,55,90,0.22)] hover:bg-[#2364d2] font-display font-semibold tracking-[0.06em] uppercase"
+        : variant === "glass"
+          ? "glass-pill text-[#1e375a] hover:border-[#2364d2]/35 hover:text-[#2364d2] font-display font-semibold tracking-[0.04em]"
+          : "bg-transparent text-[#1e375a] hover:text-[#2364d2] font-display font-medium tracking-[0.04em]";
 
-  const sharedClasses = `tactile-press inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium tracking-[-0.01em] transition-colors duration-200 ${variantClasses} ${
+  const sharedClasses = `tactile-press inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-[6px] px-6 py-3 text-xs sm:text-[13px] transition-colors duration-200 ${variantClasses} ${
     disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer"
   } ${className}`;
 
-  const content = (
+  return (
     <motion.div
       ref={wrapperRef}
       style={{ x, y }}
@@ -98,6 +100,4 @@ export function MagneticButton({
       )}
     </motion.div>
   );
-
-  return content;
 }

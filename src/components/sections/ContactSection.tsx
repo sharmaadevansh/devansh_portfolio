@@ -11,6 +11,11 @@ import {
   Mail,
   Send,
 } from "lucide-react";
+import { SITE_CONFIG } from "@/config/site";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { GlassPanel } from "@/components/ui/GlassPanel";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { DroneWaveBand } from "@/components/ui/DroneHorizonBg";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -27,10 +32,6 @@ function LinkedInIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-import { SITE_CONFIG } from "@/config/site";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { GlassPanel } from "@/components/ui/GlassPanel";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export function ContactSection() {
   const { contact, services } = SITE_CONFIG;
@@ -159,9 +160,11 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative scroll-mt-24 px-4 py-20 sm:px-6 md:py-28"
+      className="relative isolate scroll-mt-24 overflow-hidden px-4 py-20 sm:px-6 md:py-28"
     >
-      <div className="mx-auto max-w-7xl">
+      <DroneWaveBand />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
         <SectionHeader
           index="07"
           eyebrow="Get in Touch"
@@ -174,7 +177,6 @@ export function ContactSection() {
         </h3>
 
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-          {/* Channels Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -183,12 +185,12 @@ export function ContactSection() {
             className="space-y-4 lg:col-span-5"
           >
             <GlassPanel variant="strong" className="p-6 sm:p-7">
-              <p className="font-mono text-[11px] font-semibold tracking-wider text-blue-700 uppercase">
+              <p className="text-eyebrow font-mono text-[11px] font-semibold text-[#00abe4] uppercase">
                 Direct Channels
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+              <p className="mt-1.5 text-sm leading-[1.6] text-[#1e375a]/75">
                 All social links and contact channels are managed from{" "}
-                <code className="rounded bg-slate-900/6 px-1.5 py-0.5 font-mono text-xs text-slate-800">
+                <code className="rounded bg-[#f5f9fe] px-1.5 py-0.5 font-mono text-xs text-[#1e375a]">
                   src/config/site.ts
                 </code>
                 .
@@ -202,17 +204,17 @@ export function ContactSection() {
                   return (
                     <div
                       key={channel.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-white/80 p-3.5"
+                      className="flex items-center justify-between gap-3 rounded-lg border border-[#1e375a]/10 bg-[#f5f9fe] p-3.5"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-900/10 bg-white text-blue-700">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1e375a]/10 bg-white text-[#2364d2]">
                           <Icon className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">
-                          <p className="font-display text-sm font-bold text-slate-950">
+                          <p className="font-display text-sm font-semibold text-[#1e375a]">
                             {channel.label}
                           </p>
-                          <p className="break-all font-mono text-[11px] leading-snug text-slate-600 sm:break-words">
+                          <p className="break-all font-mono text-[11px] leading-snug text-[#1e375a]/75 sm:break-words">
                             {channel.value}
                           </p>
                         </div>
@@ -225,7 +227,7 @@ export function ContactSection() {
                               type="button"
                               onClick={handleCopyEmail}
                               aria-label="Copy email address"
-                              className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-900/10 bg-white text-slate-700 hover:border-blue-700/35 hover:text-blue-700"
+                              className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#1e375a]/12 bg-white text-[#1e375a] hover:border-[#00abe4] hover:text-[#2364d2]"
                             >
                               {copiedEmail ? (
                                 <Check className="h-4 w-4 text-emerald-700" />
@@ -239,13 +241,13 @@ export function ContactSection() {
                             target={channel.external ? "_blank" : undefined}
                             rel={channel.external ? "noopener noreferrer" : undefined}
                             aria-label={`Open ${channel.label}`}
-                            className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-950 text-white hover:bg-blue-700"
+                            className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#00abe4] text-white hover:bg-[#2373ff]"
                           >
                             <ArrowUpRight className="h-4 w-4" />
                           </a>
                         </div>
                       ) : (
-                        <span className="shrink-0 rounded-full border border-slate-900/10 bg-slate-100 px-2.5 py-1 font-mono text-[11px] text-slate-600">
+                        <span className="shrink-0 rounded-full border border-[#1e375a]/12 bg-white px-2.5 py-1 font-mono text-[11px] text-[#1e375a]/65">
                           Awaiting URL
                         </span>
                       )}
@@ -271,7 +273,6 @@ export function ContactSection() {
             </GlassPanel>
           </motion.div>
 
-          {/* Inquiry Form Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -281,7 +282,6 @@ export function ContactSection() {
           >
             <GlassPanel variant="strong" className="p-6 sm:p-8">
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                {/* Honeypot */}
                 <input
                   type="text"
                   name="website"
@@ -293,9 +293,8 @@ export function ContactSection() {
                   aria-hidden="true"
                 />
 
-                {/* Inquiry Type Switcher */}
                 <div>
-                  <span className="block font-mono text-[11px] font-semibold tracking-wider text-slate-600 uppercase">
+                  <span className="text-eyebrow block font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase">
                     Inquiry Focus
                   </span>
                   <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -308,10 +307,10 @@ export function ContactSection() {
                           key={option}
                           type="button"
                           onClick={() => setInquiryType(option)}
-                          className={`min-h-[44px] rounded-xl border px-4 py-2 text-xs font-semibold transition-all ${
+                          className={`tactile-press min-h-[44px] rounded-[6px] border px-4 py-2 font-display text-xs font-semibold tracking-[0.04em] uppercase ${
                             active
-                              ? "border-blue-700 bg-blue-700 text-white shadow-xs"
-                              : "border-slate-900/12 bg-white/85 text-slate-700 hover:border-blue-700/35"
+                              ? "border-[#2364d2] bg-[#2364d2] text-white shadow-xs"
+                              : "border-[#1e375a]/15 bg-[#f5f9fe] text-[#1e375a] hover:border-[#00abe4]"
                           }`}
                         >
                           {option}
@@ -321,12 +320,11 @@ export function ContactSection() {
                   </div>
                 </div>
 
-                {/* Service Dropdown when Freelance Selected */}
                 {inquiryType === "Freelance Project" ? (
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="text-eyebrow block font-mono text-[11px] font-semibold text-slate-600 uppercase"
+                      className="text-eyebrow block font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase"
                     >
                       Service Required
                     </label>
@@ -334,7 +332,7 @@ export function ContactSection() {
                       id="contact-service"
                       value={selectedService}
                       onChange={(e) => setSelectedService(e.target.value)}
-                      className="mt-2 h-11 w-full rounded-xl border border-slate-900/12 bg-white/95 px-3.5 text-base text-slate-900 sm:text-sm"
+                      className="mt-2 h-11 w-full rounded-lg border border-[#1e375a]/15 bg-white px-3.5 text-base text-[#1e375a] sm:text-sm"
                     >
                       {services.map((s) => (
                         <option key={s.id} value={s.title}>
@@ -349,7 +347,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="text-eyebrow block font-mono text-[11px] font-semibold text-slate-600 uppercase"
+                      className="text-eyebrow block font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase"
                     >
                       Your Name
                     </label>
@@ -360,14 +358,14 @@ export function ContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Recruiter or client name"
-                      className="mt-2 h-11 w-full rounded-xl border border-slate-900/12 bg-white/95 px-3.5 text-base text-slate-950 placeholder:text-slate-500 sm:text-sm"
+                      className="mt-2 h-11 w-full rounded-lg border border-[#1e375a]/15 bg-white px-3.5 text-base text-[#1e375a] placeholder:text-[#1e375a]/45 sm:text-sm"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="text-eyebrow block font-mono text-[11px] font-semibold text-slate-600 uppercase"
+                      className="text-eyebrow block font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase"
                     >
                       Email Address
                     </label>
@@ -378,7 +376,7 @@ export function ContactSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="mt-2 h-11 w-full rounded-xl border border-slate-900/12 bg-white/95 px-3.5 text-base text-slate-950 placeholder:text-slate-500 sm:text-sm"
+                      className="mt-2 h-11 w-full rounded-lg border border-[#1e375a]/15 bg-white px-3.5 text-base text-[#1e375a] placeholder:text-[#1e375a]/45 sm:text-sm"
                     />
                   </div>
                 </div>
@@ -386,7 +384,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="text-eyebrow block font-mono text-[11px] font-semibold text-slate-600 uppercase"
+                    className="text-eyebrow block font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase"
                   >
                     Project Brief or Opportunity Details
                   </label>
@@ -397,14 +395,14 @@ export function ContactSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share role details, project scope, timeline, or questions…"
-                    className="mt-2 w-full rounded-xl border border-slate-900/12 bg-white/95 p-3.5 text-base leading-[1.55] text-slate-950 placeholder:text-slate-500 sm:text-sm"
+                    className="mt-2 w-full rounded-lg border border-[#1e375a]/15 bg-white p-3.5 text-base leading-[1.55] text-[#1e375a] placeholder:text-[#1e375a]/45 sm:text-sm"
                   />
                 </div>
 
                 {status.text ? (
                   <div
                     role="status"
-                    className={`rounded-xl border px-4 py-3 text-xs font-medium ${
+                    className={`rounded-lg border px-4 py-3 text-xs font-medium ${
                       status.state === "error"
                         ? "border-red-500/25 bg-red-50 text-red-700"
                         : "border-emerald-600/25 bg-emerald-50 text-emerald-800"
@@ -415,7 +413,7 @@ export function ContactSection() {
                 ) : null}
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <p className="font-mono text-[11px] text-slate-600">
+                  <p className="font-mono text-[11px] text-[#1e375a]/70">
                     Validated via Next.js Route Handler (/api/contact)
                   </p>
                   <MagneticButton

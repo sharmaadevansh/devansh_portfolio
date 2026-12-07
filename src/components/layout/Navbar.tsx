@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -24,11 +23,9 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") {
-      return;
-    }
+    if (pathname !== "/") return;
 
-    const ids = ["about", "skills", "projects", "credentials", "services", "contact"];
+    const ids = ["about", "skills", "projects", "achievements", "credentials", "services", "contact"];
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -66,14 +63,26 @@ export function Navbar() {
 
   const effectiveActiveSection = pathname === "/" ? activeSection : "";
 
-  const handleNavClick = () => {
-    setMobileOpen(false);
-  };
-
   return (
     <>
+      {/* Drone.io-style Top Announcement Bar */}
+      <div className="bg-[#00abe4] px-4 py-1.5 text-center text-xs font-medium text-white">
+        <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+          <span>
+            {SITE_CONFIG.contact.availabilityText} · B.Tech CSE at Lovely Professional University (CGPA{" "}
+            <span className="tabular-nums">{SITE_CONFIG.education.cgpa}</span>)
+          </span>
+          <Link
+            href="/#contact"
+            className="prose-link font-semibold underline decoration-white/70 underline-offset-2 hover:text-white/90"
+          >
+            Let&apos;s Collaborate →
+          </Link>
+        </span>
+      </div>
+
       <header
-        className="sticky top-0 z-40 w-full px-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:pt-4"
+        className="sticky top-0 z-40 w-full px-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] pt-[max(0.65rem,env(safe-area-inset-top))] sm:px-6 sm:pt-3.5"
       >
         <div
           aria-hidden="true"
@@ -81,28 +90,29 @@ export function Navbar() {
             scrolled ? "opacity-100" : "opacity-0"
           }`}
         />
+
         <div
           className={`mx-auto flex items-center justify-between transition-all duration-300 ease-out ${
             scrolled
-              ? "max-w-5xl rounded-full liquid-glass-nav px-3.5 py-2 sm:px-5"
-              : "max-w-7xl rounded-2xl border border-transparent bg-transparent px-2 py-2 sm:px-4"
+              ? "max-w-6xl rounded-xl liquid-glass-nav px-4 py-2.5 sm:px-6"
+              : "max-w-7xl rounded-xl border border-transparent bg-transparent px-2 py-2.5 sm:px-4"
           }`}
         >
-          {/* Brand Monogram */}
+          {/* Geometric Mark + Wordmark */}
           <Link
             href="/"
-            className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full pr-2"
+            className="group inline-flex min-h-[44px] items-center gap-3 pr-2"
             aria-label={`${SITE_CONFIG.brand.name} — Home`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-900/12 bg-white/85 font-mono text-xs font-semibold tracking-tight text-slate-950 shadow-sm transition-colors group-hover:border-blue-700/35 group-hover:text-blue-700">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1e375a] font-display text-sm font-bold tracking-wider text-white shadow-[0_10px_24px_-8px_rgba(30,55,90,0.4)] transition-colors group-hover:bg-[#2364d2]">
               {SITE_CONFIG.brand.initials}
             </span>
             <span className="flex flex-col leading-[1.15]">
-              <span className="font-display text-sm font-bold tracking-[-0.015em] text-slate-950">
+              <span className="font-display text-sm font-bold tracking-[0.08em] text-[#1e375a] uppercase">
                 {SITE_CONFIG.brand.name}
               </span>
-              <span className="hidden font-mono text-[11px] tracking-[0.02em] text-slate-600 sm:block">
-                CSE · Full-Stack &amp; Systems
+              <span className="hidden font-mono text-[11px] tracking-[0.02em] text-[#1e375a]/65 sm:block">
+                Full-Stack &amp; Systems
               </span>
             </span>
           </Link>
@@ -110,7 +120,7 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-1 rounded-full glass-pill p-1 lg:flex"
+            className="hidden items-center gap-1 lg:flex"
           >
             {SITE_CONFIG.navigation.map((item) => {
               const isCaseStudyProject =
@@ -121,15 +131,17 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative inline-flex min-h-[36px] items-center rounded-full px-3.5 py-1.5 text-xs font-medium tracking-tight transition-colors ${
-                    isActive ? "text-slate-950" : "text-slate-700 hover:text-slate-950"
+                  className={`relative inline-flex min-h-[38px] items-center rounded-md px-3.5 py-1.5 font-display text-[13px] font-medium tracking-[0.08em] uppercase transition-colors ${
+                    isActive
+                      ? "text-[#2364d2]"
+                      : "text-[#1e375a] hover:text-[#2364d2]"
                   }`}
                 >
                   {isActive ? (
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_2px_8px_-2px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/8"
+                      className="absolute inset-x-2 bottom-0.5 h-[2px] rounded-full bg-[#00abe4]"
                     />
                   ) : null}
                   {item.label}
@@ -138,19 +150,16 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Actions */}
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:block">
-              <MagneticButton
-                href="/#contact"
-                variant="primary"
-                className="!min-h-[38px] !px-4 !py-1.5 !text-xs"
-                cursorLabel="Connect"
-              >
-                <span>Collaborate</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </MagneticButton>
-            </div>
+          {/* Actions (Drone.io Elevated White Button) */}
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/#contact"
+              data-cursor="Connect"
+              className="tactile-press hidden min-h-[42px] items-center gap-2 rounded-[5px] bg-white px-5 py-2 font-display text-[13px] font-semibold tracking-[0.08em] text-[#1e375a] uppercase shadow-[0_20px_40px_0_rgba(165,179,212,0.28)] ring-1 ring-[#1e375a]/10 hover:text-[#2364d2] sm:inline-flex"
+            >
+              <span>Hire / Connect</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#00abe4]" />
+            </Link>
 
             <button
               type="button"
@@ -158,7 +167,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full glass-pill text-slate-900 transition-colors hover:border-blue-700/30 lg:hidden"
+              className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg glass-pill text-[#1e375a] hover:border-[#2364d2]/35 lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -166,7 +175,7 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile & Tablet Frosted Glass Navigation Drawer */}
+      {/* Mobile & Tablet Liquid Glass Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen ? (
           <motion.div
@@ -182,14 +191,14 @@ export function Navbar() {
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/12 bg-white font-mono text-xs font-semibold text-slate-950">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1e375a] font-display text-sm font-bold text-white">
                   {SITE_CONFIG.brand.initials}
                 </span>
                 <div>
-                  <p className="font-display text-sm font-bold text-slate-950">
+                  <p className="font-display text-sm font-bold tracking-[0.06em] text-[#1e375a] uppercase">
                     {SITE_CONFIG.brand.name}
                   </p>
-                  <p className="font-mono text-[11px] text-slate-600">
+                  <p className="font-mono text-[11px] text-[#1e375a]/70">
                     {SITE_CONFIG.contact.availabilityText}
                   </p>
                 </div>
@@ -198,42 +207,42 @@ export function Navbar() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full glass-panel-strong text-slate-950"
+                className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white text-[#1e375a] shadow-sm ring-1 ring-[#1e375a]/10"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <nav className="my-auto flex flex-col gap-2 py-6" aria-label="Mobile Links">
+            <nav className="my-auto flex flex-col gap-2.5 py-6" aria-label="Mobile Links">
               {SITE_CONFIG.navigation.map((item, idx) => (
                 <motion.div
                   key={item.href}
-                  initial={{ opacity: 0, x: -18 }}
+                  initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.04 * idx, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ delay: 0.04 * idx, duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <Link
                     href={item.href}
-                    onClick={handleNavClick}
-                    className="flex min-h-[52px] items-center justify-between rounded-2xl glass-panel px-5 py-3 font-display text-xl font-semibold text-slate-900 transition-colors active:bg-white"
+                    onClick={() => setMobileOpen(false)}
+                    className="tactile-press flex min-h-[52px] items-center justify-between rounded-xl border border-[#1e375a]/10 bg-white px-5 py-3 font-display text-xl font-medium tracking-[0.04em] text-[#1e375a] uppercase shadow-[0_14px_30px_-18px_rgba(30,55,90,0.2)] hover:text-[#2364d2]"
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono text-xs text-slate-400">0{idx + 1}</span>
+                    <span className="font-mono text-xs tabular-nums text-[#00abe4]">0{idx + 1}</span>
                   </Link>
                 </motion.div>
               ))}
             </nav>
 
-            <div className="space-y-3 border-t border-slate-900/10 pt-4">
+            <div className="space-y-3 border-t border-[#1e375a]/10 pt-4">
               <Link
                 href="/#contact"
-                onClick={handleNavClick}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-medium text-white"
+                onClick={() => setMobileOpen(false)}
+                className="tactile-press drone-cta-cyan flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[6px] px-5 py-3 font-display text-sm font-semibold tracking-[0.06em] uppercase"
               >
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <p className="text-center font-mono text-[11px] text-slate-600">
+              <p className="text-center font-mono text-[11px] text-[#1e375a]/70">
                 B.Tech CSE · Lovely Professional University · CGPA {SITE_CONFIG.education.cgpa}
               </p>
             </div>

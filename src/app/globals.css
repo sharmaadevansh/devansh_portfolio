@@ -1,44 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f6f5f0;
-  --bg-surface: #ffffff;
-  --bg-subtle: #edeae2;
-  --ink-primary: #0f172a;
-  --ink-secondary: #334155;
-  --ink-muted: #475569;
-  --accent-primary: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-soft: rgba(29, 78, 216, 0.08);
-  --accent-border: rgba(29, 78, 216, 0.24);
-  --emerald-live: #047857;
+  --bg-canvas: #ffffff;
+  --bg-ice: #eef5fc;
+  --bg-ice-deep: #d1e3f6;
+  --ink-primary: #1e375a;
+  --ink-secondary: rgba(30, 55, 90, 0.78);
+  --ink-muted: rgba(30, 55, 90, 0.64);
+  --accent-cyan: #00abe4;
+  --accent-cyan-hover: #2373ff;
+  --accent-cobalt: #2364d2;
+  --syntax-coral: #ed5267;
+  --syntax-slate: #92a4b4;
+  --emerald-live: #059669;
 
   /* Functional Layer: Liquid Glass (floating nav, sheets, transient controls) */
-  --liquid-glass-bg: rgba(255, 255, 255, 0.72);
-  --liquid-glass-sheet: rgba(246, 245, 240, 0.86);
-  --liquid-glass-border: rgba(15, 23, 42, 0.1);
-  --liquid-glass-highlight: rgba(255, 255, 255, 0.96);
+  --liquid-glass-bg: rgba(255, 255, 255, 0.8);
+  --liquid-glass-sheet: rgba(255, 255, 255, 0.94);
+  --liquid-glass-border: rgba(30, 55, 90, 0.1);
+  --liquid-glass-highlight: rgba(255, 255, 255, 0.98);
 
-  /* Content Layer: Standard Architectural Materials (no stacked blur over content) */
-  --material-bg: rgba(255, 255, 255, 0.86);
-  --material-bg-strong: rgba(255, 255, 255, 0.94);
-  --material-border: rgba(15, 23, 42, 0.09);
-  --material-highlight: rgba(255, 255, 255, 0.98);
-  --grid-line: rgba(15, 23, 42, 0.045);
-
-  /* Systems Island Material (used exclusively inside Windows IPC showcase) */
-  --sys-bg: rgba(15, 23, 42, 0.96);
-  --sys-panel: rgba(30, 41, 59, 0.82);
-  --sys-border: rgba(148, 163, 184, 0.22);
-  --sys-accent: #38bdf8;
+  /* Content Layer: Crisp Drone.io Cards & Atmospheric Shadows */
+  --material-bg: rgba(255, 255, 255, 0.92);
+  --material-bg-strong: #ffffff;
+  --material-border: rgba(30, 55, 90, 0.1);
+  --drone-shadow: 0 28px 65px -16px rgba(30, 55, 90, 0.11);
+  --drone-code-shadow: 0 30px 60px 0 rgba(170, 195, 225, 0.72);
 }
 
 @theme inline {
   --color-background: var(--bg-canvas);
   --color-foreground: var(--ink-primary);
-  --color-accent: var(--accent-primary);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-accent: var(--accent-cobalt);
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-kanit), var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -54,101 +49,92 @@ body {
   min-height: 100svh;
   overflow-x: clip;
   background-color: var(--bg-canvas);
-  color: var(--ink-primary);
+  color: var(--ink-secondary);
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.6;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   text-rendering: optimizeLegibility;
 }
 
-/* Architectural Drafting Grid */
-.bg-drafting-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-/* ==========================================================================
-   FUNCTIONAL LAYER — Liquid Glass (Navigation, Floating Toolbars, Sheets)
-   ========================================================================== */
+/* Functional Liquid Glass Layer */
 .liquid-glass-nav {
   background: var(--liquid-glass-bg);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
   border: 1px solid var(--liquid-glass-border);
   box-shadow:
     inset 0 1px 0 0 var(--liquid-glass-highlight),
-    0 4px 16px -4px rgba(15, 23, 42, 0.08),
-    0 20px 44px -26px rgba(15, 23, 42, 0.18);
+    0 24px 60px -10px rgba(30, 55, 90, 0.14);
 }
 
 .liquid-glass-sheet {
   background: var(--liquid-glass-sheet);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
-  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.82);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
   backdrop-filter: blur(14px) saturate(150%);
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(30, 55, 90, 0.11);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.94),
-    0 2px 10px -4px rgba(15, 23, 42, 0.08);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 14px 32px -14px rgba(165, 179, 212, 0.45);
 }
 
-/* Scroll Edge Fade beneath Floating Navbar */
 .scroll-edge-mask {
   background: linear-gradient(
     to bottom,
-    rgba(246, 245, 240, 0.85) 0%,
-    rgba(246, 245, 240, 0.45) 55%,
-    rgba(246, 245, 240, 0) 100%
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.45) 55%,
+    rgba(255, 255, 255, 0) 100%
   );
 }
 
-/* ==========================================================================
-   CONTENT LAYER — Standard Architectural Materials (High Contrast, No Blur Stack)
-   ========================================================================== */
+/* Content Layer Materials (Drone.io clean cards & deep navy code blocks) */
 .glass-panel {
   background: var(--material-bg);
   border: 1px solid var(--material-border);
-  box-shadow:
-    inset 0 1px 0 0 var(--material-highlight),
-    0 1px 3px rgba(15, 23, 42, 0.04),
-    0 18px 40px -26px rgba(15, 23, 42, 0.12);
+  box-shadow: var(--drone-shadow);
 }
 
 .glass-panel-strong {
   background: var(--material-bg-strong);
-  border: 1px solid rgba(15, 23, 42, 0.11);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
-    0 4px 14px -2px rgba(15, 23, 42, 0.06),
-    0 24px 48px -28px rgba(15, 23, 42, 0.15);
+  border: 1px solid rgba(30, 55, 90, 0.11);
+  box-shadow: var(--drone-shadow);
 }
 
 .glass-systems {
-  background: var(--sys-bg);
-  border: 1px solid var(--sys-border);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-    0 28px 60px -26px rgba(2, 6, 23, 0.45);
+  background: #1e375a;
+  border: 1px solid rgba(170, 195, 225, 0.24);
+  box-shadow: var(--drone-code-shadow);
 }
 
-/* Fallback for browsers without backdrop-filter support */
+.drone-code-surface {
+  background-color: #1e375a;
+  box-shadow: var(--drone-code-shadow);
+}
+
+.drone-cta-cyan {
+  background-color: #00abe4;
+  color: #ffffff;
+  box-shadow: 0 20px 40px 0 rgba(35, 100, 210, 0.22);
+}
+
+.drone-cta-cyan:hover {
+  background-color: #2373ff;
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .liquid-glass-nav,
   .liquid-glass-sheet,
   .glass-pill {
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.97);
   }
 }
 
-/* Mobile GPU optimization: moderate blur on functional layer */
 @media (max-width: 767px) {
   .liquid-glass-nav {
     -webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -164,7 +150,6 @@ body {
   }
 }
 
-/* Accessibility: Reduce Transparency */
 @media (prefers-reduced-transparency: reduce) {
   .liquid-glass-nav,
   .liquid-glass-sheet,
@@ -175,21 +160,20 @@ body {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  .glass-systems {
-    background: #0f172a !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
+  .glass-systems,
+  .drone-code-surface {
+    background: #1e375a !important;
   }
 }
 
-/* Accessibility: Increase Contrast */
 @media (prefers-contrast: more) {
   :root {
-    --ink-secondary: #0f172a;
-    --ink-muted: #1e293b;
-    --accent-primary: #1e3a8a;
-    --material-border: rgba(15, 23, 42, 0.32);
-    --liquid-glass-border: rgba(15, 23, 42, 0.36);
+    --ink-primary: #0f2342;
+    --ink-secondary: #1e375a;
+    --ink-muted: #1e375a;
+    --accent-cobalt: #1749a6;
+    --material-border: rgba(30, 55, 90, 0.34);
+    --liquid-glass-border: rgba(30, 55, 90, 0.38);
   }
   .liquid-glass-nav,
   .glass-pill,
@@ -198,29 +182,31 @@ body {
     background: #ffffff !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    border-color: rgba(15, 23, 42, 0.34) !important;
+    border-color: rgba(30, 55, 90, 0.34) !important;
   }
 }
 
-/* Fluid editorial display sizing (320px phone -> ultrawide) */
+/* Fluid Typography Hierarchy */
 .text-hero-display {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.9vw + 0.85rem, 4.65rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.25rem, 4.4vw + 0.85rem, 4.25rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .text-section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.7vw + 0.75rem, 2.95rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.75rem, 2.5vw + 0.75rem, 2.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 .text-eyebrow {
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
 }
 
 .badge-trim {
@@ -234,11 +220,10 @@ body {
 }
 
 ::target-text {
-  background-color: rgba(29, 78, 216, 0.16);
+  background-color: rgba(0, 171, 228, 0.18);
   color: var(--ink-primary);
 }
 
-/* Fine-pointer hover lift (never triggers sticky hover on touch devices) */
 @media (hover: hover) and (pointer: fine) {
   .hover-glass-lift {
     transition:
@@ -248,48 +233,43 @@ body {
   }
   .hover-glass-lift:hover {
     transform: translateY(-3px);
-    border-color: rgba(29, 78, 216, 0.28);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
-      0 18px 42px -20px rgba(15, 23, 42, 0.16);
+    border-color: rgba(35, 100, 210, 0.28);
+    box-shadow: 0 32px 72px -18px rgba(30, 55, 90, 0.18);
   }
 }
 
-/* Tactile press feedback for touch & pointer controls */
 .tactile-press {
   transition:
     transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 180ms ease,
     border-color 180ms ease,
-    color 180ms ease;
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
 .tactile-press:active:not(:disabled) {
   transform: scale(0.975);
 }
 
-/* Focus ring accessibility */
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--accent-cobalt);
   outline-offset: 3px;
 }
 
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
+  background: #ffffff;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.22);
+  background: rgba(30, 55, 90, 0.22);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 23, 42, 0.36);
+  background: rgba(30, 55, 90, 0.38);
 }
 
-/* Reduced motion guard */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

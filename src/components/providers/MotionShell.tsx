@@ -20,11 +20,11 @@ function ScrollProgressRuler() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] bg-slate-900/5"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] bg-[#1e375a]/5"
     >
       <motion.div
         style={{ scaleX, transformOrigin: "0% 50%" }}
-        className="h-full w-full bg-blue-700"
+        className="h-full w-full bg-[#00abe4]"
       />
     </div>
   );
@@ -124,17 +124,17 @@ function DesktopSmartCursor() {
     >
       {label ? (
         <div
-          className={`flex items-center gap-1.5 rounded-full border border-slate-900/15 bg-white/90 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-slate-900 shadow-lg backdrop-blur-md transition-transform duration-150 ${
+          className={`flex items-center gap-1.5 rounded-full border border-[#1e375a]/15 bg-white/95 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#1e375a] shadow-lg backdrop-blur-md transition-transform duration-150 ${
             pressed ? "scale-90" : "scale-100"
           }`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-blue-700" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#00abe4]" />
           <span>{label}</span>
         </div>
       ) : (
         <div
-          className={`h-5 w-5 rounded-full border border-slate-900/25 bg-white/25 backdrop-blur-[2px] transition-transform duration-150 ${
-            pressed ? "scale-75 border-blue-700/60" : "scale-100"
+          className={`h-5 w-5 rounded-full border border-[#1e375a]/28 bg-white/30 backdrop-blur-[2px] transition-transform duration-150 ${
+            pressed ? "scale-75 border-[#00abe4]/70" : "scale-100"
           }`}
         />
       )}

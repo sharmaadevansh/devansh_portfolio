@@ -36,7 +36,7 @@ function AnimatedStatValue({
         { value: 0 },
         {
           value: target,
-          duration: 1.4,
+          duration: 1.35,
           ease: "power3.out",
           scrollTrigger: {
             trigger: el,
@@ -72,7 +72,7 @@ export function AchievementsSection() {
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="relative scroll-mt-24 px-4 py-20 sm:px-6 md:py-28"
+      className="relative scroll-mt-24 bg-white px-4 py-20 sm:px-6 md:py-28"
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeader
@@ -86,7 +86,7 @@ export function AchievementsSection() {
           Key Achievements
         </h3>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {SITE_CONFIG.achievements.map((item, idx) => {
             const Icon =
               ACHIEVEMENT_ICONS[item.id as keyof typeof ACHIEVEMENT_ICONS] ?? Trophy;
@@ -94,11 +94,11 @@ export function AchievementsSection() {
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{
-                  duration: 0.52,
+                  duration: 0.5,
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
@@ -106,33 +106,33 @@ export function AchievementsSection() {
                 <GlassPanel variant="strong" className="hover-glass-lift flex h-full flex-col justify-between p-6 sm:p-8">
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="rounded-full border border-slate-900/10 bg-white/85 px-3 py-1 font-mono text-[11px] font-medium text-slate-600">
+                      <span className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-3 py-1 font-mono text-[11px] font-medium text-[#1e375a]">
                         {item.tag}
                       </span>
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-700/15 bg-blue-700/8 text-blue-700">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#00abe4]/12 text-[#00abe4]">
                         <Icon className="h-4 w-4" />
                       </span>
                     </div>
 
-                    <div className="mt-7 font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+                    <div className="mt-7 font-display text-4xl font-semibold tracking-tight text-[#1e375a] sm:text-5xl">
                       {item.value !== null ? (
                         <AnimatedStatValue
                           target={item.value}
                           suffix={"suffix" in item ? item.suffix : ""}
                         />
                       ) : (
-                        <span className="text-blue-700">
+                        <span className="text-[#2364d2]">
                           {"displayText" in item ? item.displayText : ""}
                         </span>
                       )}
                     </div>
 
-                    <h4 className="mt-3 font-display text-lg font-bold text-slate-900">
+                    <h4 className="mt-3 font-display text-lg font-medium text-[#1e375a]">
                       {item.label}
                     </h4>
                   </div>
 
-                  <p className="mt-4 border-t border-slate-900/8 pt-4 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-4 border-t border-[#1e375a]/10 pt-4 text-pretty text-sm leading-[1.6] text-[#1e375a]/75">
                     {item.detail}
                   </p>
                 </GlassPanel>

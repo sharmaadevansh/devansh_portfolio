@@ -8,7 +8,7 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative scroll-mt-24 px-4 py-20 sm:px-6 md:py-28"
+      className="relative scroll-mt-24 bg-white px-4 py-20 sm:px-6 md:py-28"
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeader

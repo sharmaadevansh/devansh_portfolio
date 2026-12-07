@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Kanit } from "next/font/google";
 import "./globals.css";
 import { MotionShell } from "@/components/providers/MotionShell";
 import { SITE_CONFIG } from "@/config/site";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const kanit = Kanit({
+  variable: "--font-kanit",
   subsets: ["latin"],
-  weight: "variable",
-  axes: ["opsz"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -61,32 +60,22 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f6f5f0",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${kanit.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="relative min-h-[100svh] flex flex-col bg-[#f6f5f0] text-slate-950 selection:bg-blue-700 selection:text-white">
+      <body className="relative flex min-h-[100svh] flex-col bg-white text-[#1e375a] selection:bg-[#00abe4] selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-full focus:bg-slate-950 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-md focus:bg-[#1e375a] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         >
           Skip to main content
         </a>
-
-        {/* Subtle Architectural Drafting Backdrop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 bg-drafting-grid opacity-80"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_15%_12%,rgba(29,78,216,0.06),transparent_42%),radial-gradient(circle_at_85%_18%,rgba(15,23,42,0.045),transparent_38%)]"
-        />
 
         <MotionShell>{children}</MotionShell>
       </body>
