@@ -95,11 +95,11 @@ export function WindowsIpcShowcase() {
           <div className="order-2 flex flex-col justify-between gap-5 lg:order-1 lg:col-span-7">
             <div className="rounded-[10px] border border-white/12 bg-[#162a47] p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                <div className="flex items-center gap-2 font-mono text-xs text-[#7dd3fc]">
+                <div className="flex items-center gap-2 font-display text-xs font-semibold tracking-[0.04em] text-[#7dd3fc]">
                   <Terminal className="h-3.5 w-3.5 text-[#00abe4]" />
                   <span>WIN32_IPC_ARCHITECTURE // INTERACTIVE_SPEC</span>
                 </div>
-                <span className="rounded bg-[#00abe4]/15 px-2.5 py-0.5 font-mono text-[11px] text-[#7dd3fc]">
+                <span className="rounded bg-[#00abe4]/15 px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#7dd3fc]">
                   C++ · CMake · Win32
                 </span>
               </div>
@@ -120,7 +120,7 @@ export function WindowsIpcShowcase() {
                       }`}
                     >
                       <div className="flex w-full items-center justify-between">
-                        <span className="text-eyebrow font-mono text-[11px] font-semibold tabular-nums text-[#7dd3fc] uppercase">
+                        <span className="text-eyebrow font-display text-[11px] font-semibold tabular-nums text-[#7dd3fc] uppercase">
                           STAGE {stage.step}
                         </span>
                         <Icon
@@ -132,7 +132,7 @@ export function WindowsIpcShowcase() {
                       <p className="mt-1.5 font-display text-sm font-semibold text-white">
                         {stage.title}
                       </p>
-                      <p className="mt-0.5 font-mono text-[11px] text-[#92a4b4]">
+                      <p className="mt-0.5 font-sans text-[11px] font-medium text-[#92a4b4]">
                         {stage.layer}
                       </p>
                     </button>
@@ -140,7 +140,7 @@ export function WindowsIpcShowcase() {
                 })}
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-1.5 rounded-lg border border-white/10 bg-[#11223a] px-3 py-2.5 font-mono text-[11px] text-[#cbd5e1]">
+              <div className="mt-4 flex flex-wrap items-center gap-1.5 rounded-lg border border-white/10 bg-[#11223a] px-3 py-2.5 font-sans text-[11px] font-medium text-[#cbd5e1]">
                 {IPC_STAGES.map((stage, idx) => (
                   <React.Fragment key={stage.id}>
                     <button
@@ -161,20 +161,20 @@ export function WindowsIpcShowcase() {
                 ))}
               </div>
 
-              <div className="mt-4 rounded-lg border border-white/10 bg-[#0e1b30] p-4 font-mono text-xs">
+              <div className="mt-4 rounded-lg border border-white/10 bg-[#0e1b30] p-4 font-sans text-xs">
                 <div className="mb-2.5 flex items-center justify-between border-b border-white/10 pb-2 text-[11px] text-[#92a4b4]">
-                  <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 font-medium">
                     <FileText className="h-3.5 w-3.5 text-[#00abe4]" />
                     <span>Subsystem Trace: {activeStage.title}</span>
                   </span>
-                  <span className="text-[#ed5267]">ACTIVE LAYER</span>
+                  <span className="font-display font-semibold text-[#ed5267]">ACTIVE LAYER</span>
                 </div>
 
                 <p className="mb-3 font-sans text-xs leading-[1.6] text-[#cbd5e1]">
                   {activeStage.summary}
                 </p>
 
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 font-mono">
                   {activeStage.trace.map((line, idx) => (
                     <div key={line} className="flex items-start gap-3 leading-relaxed text-[#7dd3fc]">
                       <span aria-hidden="true" className="select-none tabular-nums text-[#92a4b4]">
@@ -192,10 +192,10 @@ export function WindowsIpcShowcase() {
           <div className="order-1 flex flex-col justify-between space-y-6 lg:order-2 lg:col-span-5">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-[5px] bg-[#00abe4] px-3 py-1 font-mono text-[11px] font-semibold tabular-nums text-white uppercase">
+                <span className="rounded-[5px] bg-[#00abe4] px-3 py-1 font-display text-[11px] font-semibold tabular-nums text-white uppercase">
                   Project {project.index}
                 </span>
-                <span className="rounded-[5px] border border-white/15 bg-[#162a47] px-3 py-1 font-mono text-[11px] font-medium text-[#cbd5e1]">
+                <span className="rounded-[5px] border border-white/15 bg-[#162a47] px-3 py-1 font-sans text-[11px] font-medium text-[#cbd5e1]">
                   {project.category}
                 </span>
               </div>
@@ -215,7 +215,7 @@ export function WindowsIpcShowcase() {
                 {project.highlights.map((item) => (
                   <div
                     key={item}
-                    className="flex items-center gap-2 rounded-md border border-white/10 bg-[#162a47] px-3 py-2 font-mono text-xs text-white"
+                    className="flex items-center gap-2 rounded-md border border-white/10 bg-[#162a47] px-3 py-2 font-sans text-xs font-medium text-white"
                   >
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ed5267]" />
                     <span>{item}</span>
@@ -229,7 +229,7 @@ export function WindowsIpcShowcase() {
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-white/12 bg-[#162a47] px-2.5 py-1 font-mono text-[11px] text-[#7dd3fc]"
+                    className="rounded-md border border-white/12 bg-[#162a47] px-2.5 py-1 font-sans text-[11px] font-medium text-[#7dd3fc]"
                   >
                     {tech}
                   </span>

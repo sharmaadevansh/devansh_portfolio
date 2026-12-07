@@ -185,12 +185,12 @@ export function ContactSection() {
             className="space-y-4 lg:col-span-5"
           >
             <GlassPanel variant="strong" className="p-6 sm:p-7">
-              <p className="text-eyebrow font-mono text-[11px] font-semibold text-[#00abe4] uppercase">
+              <p className="text-eyebrow font-display text-[11px] font-semibold text-[#00abe4] uppercase">
                 Direct Channels
               </p>
               <p className="mt-1.5 text-sm leading-[1.6] text-[#1e375a]/75">
                 All social links and contact channels are managed from{" "}
-                <code className="rounded bg-[#f5f9fe] px-1.5 py-0.5 font-mono text-xs text-[#1e375a]">
+                <code className="rounded bg-[#f5f9fe] px-1.5 py-0.5 font-sans text-xs font-semibold text-[#2364d2]">
                   src/config/site.ts
                 </code>
                 .
@@ -214,7 +214,7 @@ export function ContactSection() {
                           <p className="font-display text-sm font-semibold text-[#1e375a]">
                             {channel.label}
                           </p>
-                          <p className="break-all font-mono text-[11px] leading-snug text-[#1e375a]/75 sm:break-words">
+                          <p className="break-all font-sans text-xs font-medium leading-snug text-[#1e375a]/75 sm:break-words">
                             {channel.value}
                           </p>
                         </div>
@@ -247,7 +247,7 @@ export function ContactSection() {
                           </a>
                         </div>
                       ) : (
-                        <span className="shrink-0 rounded-full border border-[#1e375a]/12 bg-white px-2.5 py-1 font-mono text-[11px] text-[#1e375a]/65">
+                        <span className="shrink-0 rounded-full border border-[#1e375a]/12 bg-white px-2.5 py-1 font-sans text-[11px] font-medium text-[#1e375a]/70">
                           Awaiting URL
                         </span>
                       )}
@@ -294,7 +294,7 @@ export function ContactSection() {
                 />
 
                 <div>
-                  <span className="text-eyebrow block font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase">
+                  <span className="text-eyebrow block font-display text-[11px] font-semibold text-[#1e375a]/80 uppercase">
                     Inquiry Focus
                   </span>
                   <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -324,7 +324,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="text-eyebrow block font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase"
+                      className="text-eyebrow block font-display text-[11px] font-semibold text-[#1e375a]/80 uppercase"
                     >
                       Service Required
                     </label>
@@ -347,7 +347,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="text-eyebrow block font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase"
+                      className="text-eyebrow block font-display text-[11px] font-semibold text-[#1e375a]/80 uppercase"
                     >
                       Your Name
                     </label>
@@ -365,7 +365,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="text-eyebrow block font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase"
+                      className="text-eyebrow block font-display text-[11px] font-semibold text-[#1e375a]/80 uppercase"
                     >
                       Email Address
                     </label>
@@ -384,7 +384,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="text-eyebrow block font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase"
+                    className="text-eyebrow block font-display text-[11px] font-semibold text-[#1e375a]/80 uppercase"
                   >
                     Project Brief or Opportunity Details
                   </label>
@@ -413,7 +413,7 @@ export function ContactSection() {
                 ) : null}
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <p className="font-mono text-[11px] text-[#1e375a]/70">
+                  <p className="font-sans text-xs font-medium text-[#1e375a]/70">
                     Validated via Next.js Route Handler (/api/contact)
                   </p>
                   <MagneticButton

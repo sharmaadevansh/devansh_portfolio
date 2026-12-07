@@ -111,7 +111,7 @@ export function Navbar() {
               <span className="font-display text-sm font-bold tracking-[0.08em] text-[#1e375a] uppercase">
                 {SITE_CONFIG.brand.name}
               </span>
-              <span className="hidden font-mono text-[11px] tracking-[0.02em] text-[#1e375a]/65 sm:block">
+              <span className="hidden font-sans text-[11px] font-medium tracking-[0.01em] text-[#1e375a]/70 sm:block">
                 Full-Stack &amp; Systems
               </span>
             </span>
@@ -198,7 +198,7 @@ export function Navbar() {
                   <p className="font-display text-sm font-bold tracking-[0.06em] text-[#1e375a] uppercase">
                     {SITE_CONFIG.brand.name}
                   </p>
-                  <p className="font-mono text-[11px] text-[#1e375a]/70">
+                  <p className="font-sans text-[11px] font-medium text-[#1e375a]/75">
                     {SITE_CONFIG.contact.availabilityText}
                   </p>
                 </div>
@@ -227,7 +227,7 @@ export function Navbar() {
                     className="tactile-press flex min-h-[52px] items-center justify-between rounded-xl border border-[#1e375a]/10 bg-white px-5 py-3 font-display text-xl font-medium tracking-[0.04em] text-[#1e375a] uppercase shadow-[0_14px_30px_-18px_rgba(30,55,90,0.2)] hover:text-[#2364d2]"
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono text-xs tabular-nums text-[#00abe4]">0{idx + 1}</span>
+                    <span className="font-display text-xs font-semibold tabular-nums text-[#00abe4]">0{idx + 1}</span>
                   </Link>
                 </motion.div>
               ))}
@@ -242,7 +242,7 @@ export function Navbar() {
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <p className="text-center font-mono text-[11px] text-[#1e375a]/70">
+              <p className="text-center font-sans text-[11px] font-medium text-[#1e375a]/75">
                 B.Tech CSE · Lovely Professional University · CGPA {SITE_CONFIG.education.cgpa}
               </p>
             </div>

@@ -56,11 +56,11 @@ export function CaseStudyTemplate({
             className={`p-6 sm:p-10 lg:p-12 ${isSystems ? "text-white" : "text-[#1e375a]"}`}
           >
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="rounded-[5px] bg-[#00abe4] px-3 py-1 font-mono text-[11px] font-semibold tabular-nums text-white uppercase">
+              <span className="rounded-[5px] bg-[#00abe4] px-3 py-1 font-display text-[11px] font-semibold tabular-nums text-white uppercase">
                 Case Study {project.index}
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 rounded-[5px] px-3 py-1 font-mono text-[11px] font-medium ${
+                className={`inline-flex items-center gap-1.5 rounded-[5px] px-3 py-1 font-sans text-[11px] font-medium ${
                   isSystems
                     ? "border border-white/15 bg-[#162a47] text-[#cbd5e1]"
                     : "border border-[#1e375a]/12 bg-[#f5f9fe] text-[#1e375a]"
@@ -97,7 +97,7 @@ export function CaseStudyTemplate({
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className={`rounded-md px-3 py-1 font-mono text-xs ${
+                  className={`rounded-md px-3 py-1 font-sans text-xs font-medium ${
                     isSystems
                       ? "border border-white/15 bg-[#162a47] text-[#7dd3fc]"
                       : "border border-[#1e375a]/12 bg-[#f5f9fe] text-[#1e375a]"
@@ -129,7 +129,7 @@ export function CaseStudyTemplate({
 
         <section className="grid gap-6 md:grid-cols-2" aria-label="Problem and Solution">
           <GlassPanel variant="strong" className="p-6 sm:p-8">
-            <p className="text-eyebrow font-mono text-[11px] font-semibold tabular-nums text-[#00abe4] uppercase">
+            <p className="text-eyebrow font-display text-[11px] font-semibold tabular-nums text-[#00abe4] uppercase">
               01 · Problem Statement
             </p>
             <h2 className="mt-2 font-display text-xl font-semibold text-[#1e375a]">
@@ -141,7 +141,7 @@ export function CaseStudyTemplate({
           </GlassPanel>
 
           <GlassPanel variant="strong" className="p-6 sm:p-8">
-            <p className="text-eyebrow font-mono text-[11px] font-semibold tabular-nums text-[#2364d2] uppercase">
+            <p className="text-eyebrow font-display text-[11px] font-semibold tabular-nums text-[#2364d2] uppercase">
               02 · Solution
             </p>
             <h2 className="mt-2 font-display text-xl font-semibold text-[#1e375a]">
@@ -160,7 +160,7 @@ export function CaseStudyTemplate({
           >
             <div className="max-w-3xl space-y-2">
               <p
-                className={`text-eyebrow font-mono text-[11px] font-semibold uppercase ${
+                className={`text-eyebrow font-display text-[11px] font-semibold uppercase ${
                   isSystems ? "text-[#7dd3fc]" : "text-[#00abe4]"
                 }`}
               >
@@ -197,7 +197,7 @@ export function CaseStudyTemplate({
                     }`}
                   >
                     <span
-                      className={`text-eyebrow font-mono text-[11px] font-semibold tabular-nums uppercase ${
+                      className={`text-eyebrow font-display text-[11px] font-semibold tabular-nums uppercase ${
                         isSystems
                           ? "text-[#7dd3fc]"
                           : isActive
@@ -225,7 +225,7 @@ export function CaseStudyTemplate({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
-                    className={`inline-flex items-center gap-2 font-mono text-xs font-semibold ${
+                    className={`inline-flex items-center gap-2 font-display text-sm font-semibold ${
                       isSystems ? "text-[#7dd3fc]" : "text-[#2364d2]"
                     }`}
                   >
@@ -233,7 +233,7 @@ export function CaseStudyTemplate({
                     <span>{activeNode.label}</span>
                   </span>
                   <span
-                    className={`font-mono text-[11px] ${
+                    className={`font-sans text-[11px] font-medium ${
                       isSystems ? "text-[#92a4b4]" : "text-[#1e375a]/70"
                     }`}
                   >
@@ -254,7 +254,7 @@ export function CaseStudyTemplate({
 
         <section className="space-y-6" aria-labelledby="implementation-heading">
           <div className="space-y-2">
-            <p className="text-eyebrow font-mono text-[11px] font-semibold text-[#00abe4] uppercase">
+            <p className="text-eyebrow font-display text-[11px] font-semibold text-[#00abe4] uppercase">
               04 · Technical Implementation
             </p>
             <h2
@@ -276,7 +276,7 @@ export function CaseStudyTemplate({
                   {detail.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-0.5 font-mono text-[11px] text-[#1e375a]"
+                      className="rounded border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#1e375a]"
                     >
                       {tag}
                     </span>
@@ -287,7 +287,7 @@ export function CaseStudyTemplate({
           </div>
 
           <GlassPanel className="p-6 sm:p-7">
-            <h3 className="text-eyebrow font-mono text-xs font-semibold text-[#1e375a] uppercase">
+            <h3 className="text-eyebrow font-display text-xs font-semibold text-[#1e375a] uppercase">
               Verified Feature Scope
             </h3>
             <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -303,7 +303,7 @@ export function CaseStudyTemplate({
 
         <section className="space-y-6" aria-labelledby="decisions-heading">
           <div className="space-y-2">
-            <p className="text-eyebrow font-mono text-[11px] font-semibold text-[#00abe4] uppercase">
+            <p className="text-eyebrow font-display text-[11px] font-semibold text-[#00abe4] uppercase">
               05 · Key Engineering Decisions
             </p>
             <h2
@@ -319,7 +319,7 @@ export function CaseStudyTemplate({
               <GlassPanel key={item.decision} variant="strong" className="p-6 sm:p-7">
                 <div className="grid gap-4 md:grid-cols-12 md:items-start">
                   <div className="md:col-span-4">
-                    <div className="text-eyebrow inline-flex items-center gap-2 font-mono text-[11px] text-[#00abe4] uppercase">
+                    <div className="text-eyebrow inline-flex items-center gap-2 font-display text-[11px] font-semibold text-[#00abe4] uppercase">
                       <GitFork className="h-3.5 w-3.5" />
                       <span>Decision</span>
                     </div>
@@ -329,14 +329,14 @@ export function CaseStudyTemplate({
                   </div>
 
                   <div className="space-y-1 md:col-span-4">
-                    <p className="text-eyebrow font-mono text-[11px] font-semibold text-[#1e375a]/65 uppercase">
+                    <p className="text-eyebrow font-display text-[11px] font-semibold text-[#1e375a]/65 uppercase">
                       Rationale
                     </p>
                     <p className="text-sm leading-[1.65] text-[#1e375a]/78">{item.rationale}</p>
                   </div>
 
                   <div className="space-y-1 md:col-span-4">
-                    <p className="text-eyebrow font-mono text-[11px] font-semibold text-[#1e375a]/65 uppercase">
+                    <p className="text-eyebrow font-display text-[11px] font-semibold text-[#1e375a]/65 uppercase">
                       Tradeoff Managed
                     </p>
                     <p className="text-sm leading-[1.65] text-[#1e375a]/78">{item.tradeoff}</p>
@@ -349,7 +349,7 @@ export function CaseStudyTemplate({
 
         <GlassPanel variant="strong" className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
-            <p className="text-eyebrow font-mono text-[11px] text-[#1e375a]/65 uppercase">
+            <p className="text-eyebrow font-display text-[11px] font-semibold text-[#1e375a]/65 uppercase">
               Explore Next Case Study
             </p>
             <h3 className="mt-1 font-display text-xl font-semibold text-[#1e375a]">

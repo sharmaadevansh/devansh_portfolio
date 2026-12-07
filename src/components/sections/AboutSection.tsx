@@ -89,7 +89,7 @@ export function AboutSection() {
               <MagneticButton href="/#projects" variant="primary" cursorLabel="Explore">
                 <span>View Case Studies</span>
               </MagneticButton>
-              <div className="inline-flex min-h-[46px] items-center gap-2.5 rounded-[6px] border border-[#1e375a]/12 bg-[#f5f9fe] px-4 py-2 font-mono text-xs text-[#1e375a]">
+              <div className="inline-flex min-h-[46px] items-center gap-2.5 rounded-[6px] border border-[#1e375a]/12 bg-[#f5f9fe] px-4 py-2 font-sans text-xs font-medium text-[#1e375a]">
                 <GraduationCap className="h-4 w-4 text-[#00abe4]" />
                 <span>
                   LPU · <strong className="tabular-nums text-[#2364d2]">{SITE_CONFIG.education.cgpa} CGPA</strong>
@@ -107,10 +107,10 @@ export function AboutSection() {
           >
             <div className="drone-code-surface overflow-hidden rounded-[10px] border border-[#aac3e1]/25 text-white">
               <div className="flex items-center justify-between border-b border-white/10 bg-[#172b47] px-5 py-3">
-                <span className="font-mono text-xs font-semibold text-white">
+                <span className="font-sans text-xs font-semibold text-white">
                   engineering_profile.yml
                 </span>
-                <span className="font-mono text-[11px] text-[#7dd3fc]">
+                <span className="font-sans text-[11px] font-medium text-[#7dd3fc]">
                   2024 – Present
                 </span>
               </div>
@@ -154,7 +154,7 @@ export function AboutSection() {
               <PillarEmblem id={interest.id} />
 
               <div className="space-y-1.5">
-                <p className="text-eyebrow font-mono text-[11px] font-semibold tabular-nums text-[#00abe4] uppercase">
+                <p className="text-eyebrow font-display text-[11px] font-semibold tabular-nums text-[#00abe4] uppercase">
                   {interest.index} · {interest.subtitle}
                 </p>
                 <h4 className="font-display text-2xl font-medium text-[#1e375a]">
@@ -170,7 +170,7 @@ export function AboutSection() {
                 {interest.focusTags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-mono text-xs text-[#1e375a]"
+                    className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-sans text-xs font-medium text-[#1e375a]"
                   >
                     {tag}
                   </span>

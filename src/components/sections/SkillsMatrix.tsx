@@ -46,7 +46,7 @@ export function SkillsMatrix() {
         {/* Project Usage Trace Controls */}
         <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
           <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-xl glass-pill p-1.5">
-            <span className="text-eyebrow px-2.5 font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase">
+            <span className="text-eyebrow px-2.5 font-display text-[11px] font-semibold text-[#1e375a]/75 uppercase">
               Trace Usage:
             </span>
             {(
@@ -63,7 +63,7 @@ export function SkillsMatrix() {
                   key={item.id}
                   type="button"
                   onClick={() => setProjectScope(item.id)}
-                  className={`tactile-press min-h-[38px] rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium ${
+                  className={`tactile-press min-h-[38px] rounded-lg px-3.5 py-1.5 font-sans text-xs font-medium ${
                     active
                       ? "bg-[#00abe4] text-white shadow-sm"
                       : "text-[#1e375a] hover:bg-[#1e375a]/5"
@@ -82,11 +82,11 @@ export function SkillsMatrix() {
           <div className="flex flex-1 flex-col justify-between bg-[#1e375a] p-5 text-white sm:p-8">
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
-                <div className="flex items-center gap-2 font-mono text-xs text-[#7dd3fc]">
+                <div className="flex items-center gap-2 font-sans text-xs font-medium text-[#7dd3fc]">
                   <Layers className="h-4 w-4 text-[#00abe4]" />
                   <span>stack/{activeGroup.id}.ts</span>
                 </div>
-                <span className="font-mono text-xs tabular-nums text-[#92a4b4]">
+                <span className="font-sans text-xs font-medium tabular-nums text-[#92a4b4]">
                   {activeGroup.items.length} technologies
                 </span>
               </div>
@@ -137,7 +137,7 @@ export function SkillsMatrix() {
                       layout
                       whileHover={{ y: -2 }}
                       transition={{ type: "spring", stiffness: 400, damping: 26 }}
-                      className={`inline-flex items-center gap-2 rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition-all ${
+                      className={`inline-flex items-center gap-2 rounded-md border px-3.5 py-2 font-sans text-xs font-medium transition-all ${
                         isHighlighted
                           ? "border-[#00abe4] bg-[#00abe4] text-white shadow-[0_8px_20px_-6px_rgba(0,171,228,0.55)]"
                           : isDimmed
@@ -221,7 +221,7 @@ export function SkillsMatrix() {
 
                     <span className="relative z-10 pr-2">{group.category}</span>
                     <span
-                      className={`relative z-10 font-mono text-xs tabular-nums ${
+                      className={`relative z-10 font-display text-xs font-medium tabular-nums ${
                         isActive ? "text-white/80" : "text-[#1e375a]/45"
                       }`}
                     >
@@ -255,7 +255,7 @@ export function SkillsMatrix() {
                   <h4 className="font-display text-lg font-medium text-[#1e375a]">
                     {group.category}
                   </h4>
-                  <span className="font-mono text-xs tabular-nums text-[#00abe4]">
+                  <span className="font-display text-xs font-semibold tabular-nums text-[#00abe4]">
                     {group.items.length}
                   </span>
                 </div>
@@ -272,7 +272,7 @@ export function SkillsMatrix() {
                     return (
                       <span
                         key={skill.name}
-                        className={`rounded-md border px-2.5 py-1 font-mono text-xs ${
+                        className={`rounded-md border px-2.5 py-1 font-sans text-xs font-medium ${
                           isHighlighted
                             ? "border-[#00abe4] bg-[#00abe4] text-white"
                             : isDimmed

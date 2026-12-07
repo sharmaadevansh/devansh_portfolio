@@ -43,13 +43,13 @@ export function CredentialsSection() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#00abe4]/12 text-[#00abe4]">
                     <GraduationCap className="h-5 w-5" />
                   </div>
-                  <span className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-3 py-1 font-mono text-[11px] font-medium text-[#1e375a]">
+                  <span className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-3 py-1 font-sans text-[11px] font-medium tabular-nums text-[#1e375a]">
                     {SITE_CONFIG.education.duration}
                   </span>
                 </div>
 
                 <div>
-                  <p className="text-eyebrow font-mono text-[11px] font-semibold text-[#00abe4] uppercase">
+                  <p className="text-eyebrow font-display text-[11px] font-semibold text-[#00abe4] uppercase">
                     Undergraduate Degree
                   </p>
                   <h4 className="mt-1.5 font-display text-xl font-semibold text-[#1e375a] sm:text-2xl">
@@ -61,7 +61,7 @@ export function CredentialsSection() {
                 </div>
 
                 <div className="inline-flex items-baseline gap-2.5 rounded-lg border border-[#1e375a]/12 bg-[#f5f9fe] px-4 py-3">
-                  <span className="font-mono text-xs text-[#1e375a]/70 uppercase">CGPA</span>
+                  <span className="font-display text-xs font-medium text-[#1e375a]/70 uppercase">CGPA</span>
                   <span className="font-display text-2xl font-semibold tabular-nums text-[#2364d2]">
                     {SITE_CONFIG.education.cgpa}
                   </span>
@@ -69,7 +69,7 @@ export function CredentialsSection() {
               </div>
 
               <div className="mt-8 rounded-lg border border-[#1e375a]/10 bg-[#f5f9fe] p-5">
-                <div className="text-eyebrow flex items-center gap-2 font-mono text-[11px] font-semibold text-[#1e375a]/75 uppercase">
+                <div className="text-eyebrow flex items-center gap-2 font-display text-[11px] font-semibold text-[#1e375a]/75 uppercase">
                   <BookOpenCheck className="h-3.5 w-3.5 text-[#00abe4]" />
                   <span>Summer Training</span>
                 </div>
@@ -102,7 +102,7 @@ export function CredentialsSection() {
                 <GlassPanel className="hover-glass-lift flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-eyebrow rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-mono text-[11px] font-medium text-[#1e375a] uppercase">
+                      <span className="text-eyebrow rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-display text-[11px] font-medium text-[#1e375a] uppercase">
                         {cert.domain}
                       </span>
                       <ShieldCheck className="h-4 w-4 text-[#00abe4]" />
@@ -113,7 +113,7 @@ export function CredentialsSection() {
                     </h4>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#1e375a]/10 pt-4 font-mono text-xs text-[#1e375a]/70">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#1e375a]/10 pt-4 font-sans text-xs text-[#1e375a]/70">
                     <span>Issued by</span>
                     <span className="font-semibold text-[#1e375a]">{cert.issuer}</span>
                   </div>

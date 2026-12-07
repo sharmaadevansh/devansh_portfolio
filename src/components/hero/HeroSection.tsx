@@ -140,7 +140,7 @@ export function HeroSection() {
                 <span>{SITE_CONFIG.contact.availabilityText}</span>
               </span>
 
-              <span className="badge-trim inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 font-mono text-xs font-medium text-[#1e375a]/80">
+              <span className="badge-trim inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 font-sans text-xs font-medium text-[#1e375a]/85">
                 <span>B.Tech CSE · LPU</span>
                 <span className="h-3 w-px bg-[#1e375a]/20" />
                 <span className="font-semibold tabular-nums text-[#2364d2]">
@@ -158,7 +158,7 @@ export function HeroSection() {
               <p className="font-display text-lg font-semibold tracking-[0.02em] text-[#2364d2] sm:text-xl">
                 {SITE_CONFIG.brand.name}
               </p>
-              <p className="font-mono text-xs tracking-[0.02em] text-[#1e375a]/75 sm:text-[13px]">
+              <p className="font-sans text-sm font-medium tracking-[0.01em] text-[#1e375a]/78">
                 {SITE_CONFIG.brand.heroSubtitle}
               </p>
             </motion.div>
@@ -228,7 +228,7 @@ export function HeroSection() {
                           key={tab.id}
                           type="button"
                           onClick={() => setActiveTabId(tab.id)}
-                          className={`tactile-press min-h-[36px] shrink-0 rounded-md px-3 py-1 font-mono text-xs transition-colors ${
+                          className={`tactile-press min-h-[36px] shrink-0 rounded-md px-3 py-1 font-sans text-xs transition-colors ${
                             active
                               ? "bg-[#2364d2] font-semibold text-white"
                               : "text-[#92a4b4] hover:bg-white/5 hover:text-white"
@@ -239,7 +239,7 @@ export function HeroSection() {
                       );
                     })}
                   </div>
-                  <span className="hidden shrink-0 rounded bg-[#00abe4]/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#7dd3fc] sm:inline-block">
+                  <span className="hidden shrink-0 rounded bg-[#00abe4]/15 px-2.5 py-0.5 font-display text-[11px] font-medium tracking-[0.04em] text-[#7dd3fc] sm:inline-block">
                     {activeTab.badge}
                   </span>
                 </div>
@@ -292,7 +292,7 @@ export function HeroSection() {
                   <p className="font-display text-xl font-semibold tabular-nums text-[#1e375a]">
                     450+
                   </p>
-                  <p className="text-eyebrow mt-0.5 font-mono text-[11px] text-[#1e375a]/70 uppercase">
+                  <p className="text-eyebrow mt-0.5 font-display text-[11px] font-medium text-[#1e375a]/75 uppercase">
                     LeetCode
                   </p>
                 </div>
@@ -301,7 +301,7 @@ export function HeroSection() {
                   <p className="font-display text-xl font-semibold tabular-nums text-[#1e375a]">
                     1490
                   </p>
-                  <p className="text-eyebrow mt-0.5 font-mono text-[11px] text-[#1e375a]/70 uppercase">
+                  <p className="text-eyebrow mt-0.5 font-display text-[11px] font-medium text-[#1e375a]/75 uppercase">
                     Peak Rating
                   </p>
                 </div>
@@ -310,7 +310,7 @@ export function HeroSection() {
                   <p className="font-display text-xl font-semibold tabular-nums text-[#2364d2]">
                     8.27
                   </p>
-                  <p className="text-eyebrow mt-0.5 font-mono text-[11px] text-[#1e375a]/70 uppercase">
+                  <p className="text-eyebrow mt-0.5 font-display text-[11px] font-medium text-[#1e375a]/75 uppercase">
                     B.Tech CGPA
                   </p>
                 </div>

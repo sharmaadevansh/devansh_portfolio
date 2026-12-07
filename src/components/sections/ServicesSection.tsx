@@ -57,10 +57,10 @@ export function ServicesSection() {
               <GlassPanel className="hover-glass-lift flex h-full flex-col justify-between p-6">
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs font-semibold tabular-nums text-[#00abe4]">
+                    <span className="font-display text-xs font-semibold tabular-nums text-[#00abe4]">
                       {service.index}
                     </span>
-                    <span className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-0.5 font-mono text-[11px] text-[#1e375a]">
+                    <span className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#1e375a]">
                       Custom Build
                     </span>
                   </div>
@@ -77,7 +77,7 @@ export function ServicesSection() {
                     {service.deliverables.map((deliverable) => (
                       <li
                         key={deliverable}
-                        className="flex items-center gap-2 font-mono text-xs text-[#1e375a]/85"
+                        className="flex items-center gap-2 font-sans text-xs font-medium text-[#1e375a]/85"
                       >
                         <Check className="h-3.5 w-3.5 text-[#00abe4]" />
                         <span>{deliverable}</span>
@@ -112,7 +112,7 @@ export function ServicesSection() {
           <div className="drone-code-surface overflow-hidden rounded-[10px] border border-[#aac3e1]/25 p-6 text-white sm:p-8 lg:p-10">
             <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
               <div className="space-y-2.5 lg:col-span-8">
-                <div className="text-eyebrow inline-flex items-center gap-2 font-mono text-[11px] font-semibold text-[#7dd3fc] uppercase">
+                <div className="text-eyebrow inline-flex items-center gap-2 font-display text-[11px] font-semibold text-[#7dd3fc] uppercase">
                   <Sparkles className="h-3.5 w-3.5 text-[#00abe4]" />
                   <span>Hiring or Launching a Product?</span>
                 </div>

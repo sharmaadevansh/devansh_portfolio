@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Kanit } from "next/font/google";
+import { Inter, Kanit } from "next/font/google";
 import "./globals.css";
 import { MotionShell } from "@/components/providers/MotionShell";
 import { SITE_CONFIG } from "@/config/site";
@@ -18,12 +18,6 @@ const inter = Inter({
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: "variable",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -67,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${kanit.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${kanit.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-[100svh] flex-col bg-white text-[#1e375a] selection:bg-[#00abe4] selection:text-white">
         <a

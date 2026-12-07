@@ -101,14 +101,14 @@ export function ProjectsSection() {
           <div className="mt-14 space-y-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-[#1e375a]/10 pt-10">
               <div>
-                <p className="text-eyebrow font-mono text-[11px] font-semibold text-[#00abe4] uppercase">
+                <p className="text-eyebrow font-display text-[11px] font-semibold text-[#00abe4] uppercase">
                   Additional Repositories
                 </p>
                 <h3 className="mt-1 font-display text-2xl font-medium text-[#1e375a]">
                   Monorepo &amp; Browser Extension Work
                 </h3>
               </div>
-              <span className="font-mono text-xs text-[#1e375a]/65">
+              <span className="font-sans text-xs font-medium text-[#1e375a]/70">
                 Synced from github.com/sharmaadevansh
               </span>
             </div>
@@ -130,14 +130,14 @@ export function ProjectsSection() {
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="rounded-[5px] bg-[#1e375a] px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-white uppercase">
+                          <span className="rounded-[5px] bg-[#1e375a] px-2.5 py-1 font-display text-[11px] font-semibold tabular-nums text-white uppercase">
                             Project {repo.index}
                           </span>
-                          <span className="rounded-[5px] border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-mono text-[11px] font-medium text-[#1e375a]">
+                          <span className="rounded-[5px] border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1e375a]">
                             {repo.category}
                           </span>
                         </div>
-                        <span className="font-mono text-[11px] text-[#2364d2]">
+                        <span className="font-sans text-[11px] font-semibold text-[#2364d2]">
                           {repo.repoName}
                         </span>
                       </div>
@@ -165,7 +165,7 @@ export function ProjectsSection() {
                         {repo.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-mono text-[11px] font-medium text-[#1e375a]"
+                            className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1e375a]"
                           >
                             {tech}
                           </span>

@@ -106,7 +106,7 @@ export function AchievementsSection() {
                 <GlassPanel variant="strong" className="hover-glass-lift flex h-full flex-col justify-between p-6 sm:p-8">
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-3 py-1 font-mono text-[11px] font-medium text-[#1e375a]">
+                      <span className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-3 py-1 font-sans text-[11px] font-semibold text-[#1e375a]">
                         {item.tag}
                       </span>
                       <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#00abe4]/12 text-[#00abe4]">

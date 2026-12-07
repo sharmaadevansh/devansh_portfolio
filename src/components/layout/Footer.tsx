@@ -26,7 +26,7 @@ export function Footer() {
                 <p className="font-display text-base font-bold tracking-[0.06em] text-[#1e375a] uppercase">
                   {brand.name}
                 </p>
-                <p className="font-mono text-[11px] text-[#1e375a]/70">{brand.heroSubtitle}</p>
+                <p className="font-sans text-xs font-medium text-[#1e375a]/75">{brand.heroSubtitle}</p>
               </div>
             </div>
             <p className="max-w-md text-sm leading-[1.65] text-[#1e375a]/75">
@@ -94,7 +94,7 @@ export function Footer() {
                         title="Add link in src/config/site.ts"
                       >
                         <span>{channel.label}</span>
-                        <span className="rounded bg-[#1e375a]/8 px-1.5 py-0.5 font-mono text-[11px] text-[#1e375a]/70">
+                        <span className="rounded bg-[#1e375a]/8 px-1.5 py-0.5 font-sans text-[11px] font-medium text-[#1e375a]/75">
                           pending
                         </span>
                       </Link>
@@ -118,7 +118,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-[#1e375a]/10 pt-6 text-xs text-[#1e375a]/70 sm:flex-row sm:items-center sm:justify-between">
           <p>{brand.name} · B.Tech Computer Science &amp; Engineering, Lovely Professional University</p>
-          <p className="font-mono text-[11px]">Next.js App Router · Tailwind CSS · Motion · GSAP · Lenis</p>
+          <p className="font-sans text-xs font-medium">Next.js App Router · Tailwind CSS · Motion · GSAP · Lenis</p>
         </div>
       </div>
     </footer>

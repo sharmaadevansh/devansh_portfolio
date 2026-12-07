@@ -18,7 +18,7 @@ export function SectionHeader({
   if (align === "center") {
     return (
       <div className="mx-auto mb-12 max-w-2xl space-y-4 text-center md:mb-14">
-        <div className="badge-trim text-eyebrow inline-flex items-center gap-2.5 rounded-full glass-pill px-4 py-1.5 font-mono text-xs font-medium text-[#1e375a] uppercase">
+        <div className="badge-trim text-eyebrow inline-flex items-center gap-2.5 rounded-full glass-pill px-4 py-1.5 font-display text-xs font-semibold text-[#1e375a] uppercase">
           <span className="tabular-nums text-[#00abe4]">{index}</span>
           <span className="h-3 w-px bg-[#1e375a]/15" />
           <span>{eyebrow}</span>
@@ -42,7 +42,7 @@ export function SectionHeader({
       }
     >
       <div className={align === "split" ? "space-y-4 lg:col-span-7" : "space-y-4"}>
-        <div className="badge-trim text-eyebrow inline-flex items-center gap-2.5 rounded-full glass-pill px-3.5 py-1.5 font-mono text-xs font-medium text-[#1e375a] uppercase">
+        <div className="badge-trim text-eyebrow inline-flex items-center gap-2.5 rounded-full glass-pill px-3.5 py-1.5 font-display text-xs font-semibold text-[#1e375a] uppercase">
           <span className="tabular-nums text-[#00abe4]">{index}</span>
           <span className="h-3 w-px bg-[#1e375a]/15" />
           <span>{eyebrow}</span>
