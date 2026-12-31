@@ -4,14 +4,16 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { useProjectCart } from "@/lib/project-cart-store";
 
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { count: shortlistCount, openSheet } = useProjectCart();
 
   useEffect(() => {
     const onScroll = () => {
@@ -101,14 +103,14 @@ export function Navbar() {
           {/* Geometric Mark + Wordmark */}
           <Link
             href="/"
-            className="group inline-flex min-h-[44px] items-center gap-3 pr-2"
+            className="group inline-flex min-h-[44px] min-w-0 items-center gap-2.5 pr-2 sm:gap-3"
             aria-label={`${SITE_CONFIG.brand.name} — Home`}
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1e375a] font-display text-sm font-bold tracking-wider text-white shadow-[0_10px_24px_-8px_rgba(30,55,90,0.4)] transition-colors group-hover:bg-[#2364d2]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1e375a] font-display text-sm font-bold tracking-wider text-white shadow-[0_10px_24px_-8px_rgba(30,55,90,0.4)] transition-colors group-hover:bg-[#2364d2]">
               {SITE_CONFIG.brand.initials}
             </span>
-            <span className="flex flex-col leading-[1.15]">
-              <span className="font-display text-sm font-bold tracking-[0.08em] text-[#1e375a] uppercase">
+            <span className="flex min-w-0 flex-col leading-[1.15]">
+              <span className="truncate font-display text-[13px] font-bold tracking-[0.06em] text-[#1e375a] uppercase sm:text-sm sm:tracking-[0.08em]">
                 {SITE_CONFIG.brand.name}
               </span>
               <span className="hidden font-sans text-[11px] font-medium tracking-[0.01em] text-[#1e375a]/70 sm:block">
@@ -150,8 +152,32 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Actions (Drone.io Elevated White Button) */}
-          <div className="flex items-center gap-2.5">
+          {/* Actions (Shortlist Drawer Trigger + Drone.io Elevated White Button) */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openSheet}
+              aria-label={`Open project shortlist (${shortlistCount} selected)`}
+              data-cursor="Shortlist"
+              className={`tactile-press inline-flex min-h-[42px] items-center gap-2 rounded-full px-3 py-2 font-display text-xs font-semibold tracking-[0.05em] uppercase transition-colors sm:px-3.5 ${
+                shortlistCount > 0
+                  ? "drone-cta-cyan text-white"
+                  : "glass-pill text-[#1e375a] hover:border-[#00abe4] hover:text-[#2364d2]"
+              }`}
+            >
+              <ShoppingBag className="h-4 w-4" />
+              <span className="hidden sm:inline">Shortlist</span>
+              <span
+                className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 text-[11px] font-bold tabular-nums ${
+                  shortlistCount > 0
+                    ? "bg-white text-[#2364d2]"
+                    : "bg-[#1e375a]/10 text-[#1e375a]"
+                }`}
+              >
+                {shortlistCount}
+              </span>
+            </button>
+
             <Link
               href="/#contact"
               data-cursor="Connect"

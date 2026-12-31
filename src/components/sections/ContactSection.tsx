@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -10,8 +10,12 @@ import {
   FileDown,
   Mail,
   Send,
+  ShoppingBag,
+  X,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { getAllCatalogProjects } from "@/lib/projects-catalog";
+import { useProjectCart } from "@/lib/project-cart-store";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -35,6 +39,22 @@ function LinkedInIcon({ className }: { className?: string }) {
 
 export function ContactSection() {
   const { contact, services } = SITE_CONFIG;
+  const allCatalogProjects = useMemo(() => getAllCatalogProjects(), []);
+  const {
+    selectedIds,
+    attachedToInquiry,
+    removeProject,
+    detachFromInquiry,
+    openSheet,
+  } = useProjectCart();
+
+  const attachedProjects = useMemo(
+    () =>
+      attachedToInquiry
+        ? allCatalogProjects.filter((p) => selectedIds.includes(p.id))
+        : [],
+    [allCatalogProjects, attachedToInquiry, selectedIds]
+  );
 
   const [inquiryType, setInquiryType] = useState<"Internship / Placement" | "Freelance Project">(
     "Internship / Placement"
@@ -63,6 +83,21 @@ export function ContactSection() {
     return () => window.removeEventListener("portfolio:select-service", handleServiceSelect);
   }, []);
 
+  useEffect(() => {
+    const handleAttachProjects = (event: Event) => {
+      const custom = event as CustomEvent<string[]>;
+      const titles = custom.detail;
+      if (!titles || titles.length === 0) return;
+      setMessage((prev) =>
+        prev.trim().length > 0
+          ? prev
+          : `Hi Devansh, I shortlisted these projects for discussion: ${titles.join(", ")}. `
+      );
+    };
+    window.addEventListener("portfolio:attach-projects", handleAttachProjects);
+    return () => window.removeEventListener("portfolio:attach-projects", handleAttachProjects);
+  }, []);
+
   const handleCopyEmail = async () => {
     if (!contact.email) return;
     try {
@@ -78,6 +113,15 @@ export function ContactSection() {
     e.preventDefault();
     setStatus({ state: "submitting" });
 
+    const attachedLine =
+      attachedProjects.length > 0
+        ? `[Shortlisted Projects: ${attachedProjects.map((p) => p.title).join(", ")}]\n\n`
+        : "";
+    const composedMessage =
+      attachedLine && !message.includes("[Shortlisted Projects:")
+        ? `${attachedLine}${message}`
+        : message;
+
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -87,7 +131,7 @@ export function ContactSection() {
           email,
           inquiryType,
           service: inquiryType === "Freelance Project" ? selectedService : undefined,
-          message,
+          message: composedMessage,
           website,
         }),
       });
@@ -113,6 +157,7 @@ export function ContactSection() {
       setName("");
       setEmail("");
       setMessage("");
+      detachFromInquiry();
     } catch {
       setStatus({
         state: "error",
@@ -282,6 +327,53 @@ export function ContactSection() {
           >
             <GlassPanel variant="strong" className="p-6 sm:p-8">
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                {attachedProjects.length > 0 ? (
+                  <div className="rounded-lg border border-[#00abe4]/35 bg-[#eef5fc] p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-[0.04em] text-[#1e375a] uppercase">
+                        <ShoppingBag className="h-3.5 w-3.5 text-[#00abe4]" />
+                        <span>
+                          Shortlisted Projects Attached ({attachedProjects.length})
+                        </span>
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={openSheet}
+                          className="text-xs font-semibold text-[#2364d2] hover:underline"
+                        >
+                          Edit List
+                        </button>
+                        <button
+                          type="button"
+                          onClick={detachFromInquiry}
+                          className="text-xs font-medium text-[#1e375a]/65 hover:text-[#1e375a]"
+                        >
+                          Detach
+                        </button>
+                      </div>
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {attachedProjects.map((proj) => (
+                        <span
+                          key={proj.id}
+                          className="inline-flex items-center gap-1 rounded-full border border-[#2364d2]/25 bg-white px-2.5 py-1 text-xs font-medium text-[#1e375a]"
+                        >
+                          <span>{proj.title}</span>
+                          <button
+                            type="button"
+                            onClick={() => removeProject(proj.id)}
+                            aria-label={`Remove ${proj.title} from inquiry`}
+                            className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[#1e375a]/65 hover:bg-[#1e375a]/10 hover:text-[#1e375a]"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
                 <input
                   type="text"
                   name="website"

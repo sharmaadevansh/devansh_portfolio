@@ -11,6 +11,7 @@ import { TextReveal } from "@/components/ui/TextReveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { DroneHeroHorizon } from "@/components/ui/DroneHorizonBg";
 import { InteractiveLightField } from "@/components/hero/InteractiveLightField";
+import { HeroProjectCartShowcase } from "@/components/projects/HeroProjectCartShowcase";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -318,6 +319,9 @@ export function HeroSection() {
             </motion.div>
           </div>
         </div>
+
+        {/* Full-Width E-Commerce Style Project Showcase & Shortlist Band */}
+        <HeroProjectCartShowcase />
 
         {/* Drone.io Ecosystem / Core Stack Strip */}
         <div className="mt-14 border-t border-[#1e375a]/10 pt-8 sm:mt-16">

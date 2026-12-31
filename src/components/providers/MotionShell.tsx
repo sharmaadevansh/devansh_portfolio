@@ -6,6 +6,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
+import { ProjectCartSheet } from "@/components/projects/ProjectCartSheet";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -238,6 +239,7 @@ export function MotionShell({ children }: { children: React.ReactNode }) {
     <MotionConfig reducedMotion="user">
       <ScrollProgressRuler />
       <DesktopSmartCursor />
+      <ProjectCartSheet />
       {children}
     </MotionConfig>
   );
