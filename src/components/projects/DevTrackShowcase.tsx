@@ -154,7 +154,15 @@ export function DevTrackShowcase() {
                 id="project-devtrack-title"
                 className="font-display text-2xl font-semibold tracking-[-0.015em] text-[#1c120b] sm:text-3xl"
               >
-                {project.title}
+                <a
+                  href={project.liveUrl || project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-[#d94f00]"
+                >
+                  <span>{project.title}</span>
+                  <ArrowUpRight className="h-5 w-5 text-[#ff6b00]" />
+                </a>
               </h3>
 
               <p className="text-pretty text-sm leading-[1.65] text-[#1c120b]/78 sm:text-base">

@@ -16,6 +16,8 @@ export interface ProjectConfig {
   category: string;
   filterGroup: "fullstack" | "systems";
   aesthetic: "saas" | "systems" | "architecture";
+  previewImage: string;
+  previewSpec: string;
   tagline: string;
   description: string;
   highlights: string[];
@@ -50,7 +52,10 @@ export interface AdditionalRepoProject {
   index: string;
   title: string;
   category: string;
-  filterGroup: "fullstack" | "extension";
+  filterGroup: "fullstack" | "systems" | "extension";
+  previewImage: string;
+  previewSpec: string;
+  isDemoTile?: boolean;
   repoName: string;
   repoUrl: string;
   liveUrl?: string;
@@ -212,6 +217,8 @@ export const SITE_CONFIG = {
       category: "Full-Stack Development",
       filterGroup: "fullstack",
       aesthetic: "saas",
+      previewImage: "/projects/devtrack-ai.svg",
+      previewSpec: "5 APIs  |  Recharts",
       tagline: "Unified Multi-Platform Coding Analytics & Developer Intelligence Platform",
       description:
         "A developer analytics dashboard that integrates multiple coding platforms to help developers track their coding activity, explore repositories and manage projects.",
@@ -328,6 +335,8 @@ export const SITE_CONFIG = {
       category: "Systems Programming",
       filterGroup: "systems",
       aesthetic: "systems",
+      previewImage: "/projects/windows-ipc.svg",
+      previewSpec: "C++17  |  Win32",
       tagline: "C++17 Windows Inter-Process Communication, Synchronization & Secure Server",
       description:
         "A Windows-based inter-process communication framework designed to explore low-level communication, synchronization and secure client-server interactions.",
@@ -445,6 +454,8 @@ export const SITE_CONFIG = {
       category: "Full-Stack & Caching",
       filterGroup: "fullstack",
       aesthetic: "architecture",
+      previewImage: "/projects/linkforge.svg",
+      previewSpec: "Redis  |  302 Cache",
       tagline: "URL Shortener & Click Analytics Platform with Redis Cache & Async Worker",
       description:
         "A full-stack JavaScript URL shortening and click analytics platform built as a modular monorepo with Next.js 14, Express, MongoDB Atlas, and Redis.",
@@ -561,6 +572,8 @@ export const SITE_CONFIG = {
       title: "Sākṣātkār AI Interviewer",
       category: "Full-Stack Monorepo",
       filterGroup: "fullstack",
+      previewImage: "/projects/sakshatkar-ai.svg",
+      previewSpec: "Turborepo  |  TS",
       repoName: "sharmaadevansh/sakshatkar-ai--interviewer-",
       repoUrl: "https://github.com/sharmaadevansh/sakshatkar-ai--interviewer-",
       description:
@@ -578,6 +591,8 @@ export const SITE_CONFIG = {
       title: "YouTube Study Mode Extension",
       category: "Chrome Extension (MV3)",
       filterGroup: "extension",
+      previewImage: "/projects/youtube-study-mode.svg",
+      previewSpec: "MV3  |  Focus UI",
       repoName: "sharmaadevansh/study-mode-exten..",
       repoUrl: "https://github.com/sharmaadevansh/study-mode-exten..",
       description:
@@ -588,6 +603,73 @@ export const SITE_CONFIG = {
         "Popup controller (popup.html + popup.js) with integrated study timer.",
       ],
       techStack: ["JavaScript", "Chrome MV3", "Content Scripts", "HTML", "CSS"],
+    },
+  ] satisfies AdditionalRepoProject[],
+
+  // Placeholder / template tiles — replace title, liveUrl, repoUrl, and previewImage anytime
+  demoProjects: [
+    {
+      id: "demo-project-06",
+      index: "06",
+      title: "PulseBoard Workspace",
+      category: "Full-Stack SaaS Slot",
+      filterGroup: "fullstack",
+      previewImage: "/projects/demo-slot-06.svg",
+      previewSpec: "Demo 06  |  Next.js",
+      isDemoTile: true,
+      repoName: "sharmaadevansh · Demo Slot 06",
+      repoUrl: "https://github.com/sharmaadevansh?tab=repositories",
+      liveUrl: "",
+      description:
+        "Editable placeholder project tile reserved for an upcoming full-stack web build — update liveUrl and previewImage in src/config/site.ts.",
+      highlights: [
+        "Configurable preview thumbnail and live deployment URL in site.ts.",
+        "Supports full-bleed screenshot swap under /public/projects/.",
+        "Ready for React, Next.js, or SaaS product walkthrough links.",
+      ],
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "REST API"],
+    },
+    {
+      id: "demo-project-07",
+      index: "07",
+      title: "API Forge Telemetry",
+      category: "Systems & API Slot",
+      filterGroup: "systems",
+      previewImage: "/projects/demo-slot-07.svg",
+      previewSpec: "Demo 07  |  Node API",
+      isDemoTile: true,
+      repoName: "sharmaadevansh · Demo Slot 07",
+      repoUrl: "https://github.com/sharmaadevansh?tab=repositories",
+      liveUrl: "",
+      description:
+        "Editable placeholder project tile reserved for a backend service, CLI tool, or distributed systems benchmark — configure in src/config/site.ts.",
+      highlights: [
+        "Supports liveUrl and source repository routing out of the box.",
+        "Designed for backend API benchmarks or systems tooling demos.",
+        "Drop a custom screenshot into public/projects/ anytime.",
+      ],
+      techStack: ["Node.js", "Express.js", "PostgreSQL", "Docker"],
+    },
+    {
+      id: "demo-project-08",
+      index: "08",
+      title: "MotionCraft Studio",
+      category: "Creative UI Slot",
+      filterGroup: "extension",
+      previewImage: "/projects/demo-slot-08.svg",
+      previewSpec: "Demo 08  |  Motion UI",
+      isDemoTile: true,
+      repoName: "sharmaadevansh · Demo Slot 08",
+      repoUrl: "https://github.com/sharmaadevansh?tab=repositories",
+      liveUrl: "",
+      description:
+        "Editable placeholder project tile reserved for a browser extension, animation study, or interactive frontend experiment in src/config/site.ts.",
+      highlights: [
+        "Built for interactive UI experiments, Chrome tools, or micro-apps.",
+        "Direct card-level click navigation once liveUrl is configured.",
+        "Shortlistable & comparable inside the Project Cart Sheet.",
+      ],
+      techStack: ["React.js", "Motion", "GSAP", "TypeScript"],
     },
   ] satisfies AdditionalRepoProject[],
 

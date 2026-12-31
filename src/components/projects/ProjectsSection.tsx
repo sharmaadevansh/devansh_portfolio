@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowUpRight, CheckCircle2, FolderGit2 } from "lucide-react";
-import { SITE_CONFIG } from "@/config/site";
+import { AdditionalRepoProject, SITE_CONFIG } from "@/config/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { DevTrackShowcase } from "@/components/projects/DevTrackShowcase";
 import { WindowsIpcShowcase } from "@/components/projects/WindowsIpcShowcase";
@@ -20,9 +21,9 @@ export function ProjectsSection() {
   const showWindowsIpc = filter === "all" || filter === "systems";
   const showLinkForge = filter === "all" || filter === "fullstack";
 
-  const filteredAdditional = SITE_CONFIG.additionalProjects.filter(
-    (item) => filter === "all" || item.filterGroup === filter
-  );
+  const filteredAdditional = (
+    SITE_CONFIG.additionalProjects as AdditionalRepoProject[]
+  ).filter((item) => filter === "all" || item.filterGroup === filter);
 
   return (
     <section
@@ -114,7 +115,9 @@ export function ProjectsSection() {
             </div>
 
             <div className="grid gap-6 md:grid-cols-2">
-              {filteredAdditional.map((repo, idx) => (
+              {filteredAdditional.map((repo, idx) => {
+                const targetHref = repo.liveUrl || repo.repoUrl;
+                return (
                 <motion.article
                   key={repo.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -126,68 +129,104 @@ export function ProjectsSection() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <GlassPanel variant="strong" className="hover-glass-lift flex h-full flex-col justify-between p-6 sm:p-8">
-                    <div className="space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="rounded-[5px] bg-[#1c120b] px-2.5 py-1 font-display text-[11px] font-semibold tabular-nums text-white uppercase">
-                            Project {repo.index}
-                          </span>
-                          <span className="rounded-[5px] border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1c120b]">
-                            {repo.category}
+                  <GlassPanel variant="strong" className="hover-glass-lift flex h-full flex-col justify-between overflow-hidden">
+                    {/* Clickable Preview Image Banner directly linking to Live/Repo */}
+                    <a
+                      href={targetHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${repo.title} live link`}
+                      className="group/preview relative block aspect-[16/9] w-full overflow-hidden border-b border-[#1c120b]/10 bg-[#fff5ea]"
+                    >
+                      <Image
+                        src={repo.previewImage}
+                        alt={`${repo.title} preview`}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 767px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-500 group-hover/preview:scale-[1.03]"
+                      />
+                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-md border border-[#1c120b]/10 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#1c120b] shadow-xs backdrop-blur-sm">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#ff6b00]" />
+                        <span>{repo.previewSpec}</span>
+                      </span>
+                      <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-[#1c120b]/90 px-2.5 py-1 text-[11px] font-semibold text-white">
+                        <span>{repo.liveUrl ? "Open Live" : "Open Repo"}</span>
+                        <ArrowUpRight className="h-3 w-3 text-[#ff8c1a]" />
+                      </span>
+                    </a>
+
+                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="rounded-[5px] bg-[#1c120b] px-2.5 py-1 font-display text-[11px] font-semibold tabular-nums text-white uppercase">
+                              Project {repo.index}
+                            </span>
+                            <span className="rounded-[5px] border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1c120b]">
+                              {repo.category}
+                            </span>
+                          </div>
+                          <span className="font-sans text-[11px] font-semibold text-[#d94f00]">
+                            {repo.repoName}
                           </span>
                         </div>
-                        <span className="font-sans text-[11px] font-semibold text-[#d94f00]">
-                          {repo.repoName}
-                        </span>
-                      </div>
 
-                      <h4 className="font-display text-2xl font-semibold text-[#1c120b]">
-                        {repo.title}
-                      </h4>
-
-                      <p className="text-pretty text-sm leading-[1.65] text-[#1c120b]/78 sm:text-base">
-                        {repo.description}
-                      </p>
-
-                      <ul className="space-y-2 pt-1">
-                        {repo.highlights.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 text-sm text-[#1c120b]/85">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6b00]" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-6 space-y-5 border-t border-[#1c120b]/10 pt-5">
-                      <div className="flex flex-wrap gap-1.5">
-                        {repo.techStack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-md border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1c120b]"
+                        <h4 className="font-display text-2xl font-semibold text-[#1c120b]">
+                          <a
+                            href={targetHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-[#d94f00]"
                           >
-                            {tech}
-                          </span>
-                        ))}
+                            {repo.title}
+                          </a>
+                        </h4>
+
+                        <p className="text-pretty text-sm leading-[1.65] text-[#1c120b]/78 sm:text-base">
+                          {repo.description}
+                        </p>
+
+                        <ul className="space-y-2 pt-1">
+                          {repo.highlights.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5 text-sm text-[#1c120b]/85">
+                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6b00]" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3">
-                        <MagneticButton
-                          href={repo.repoUrl}
-                          external
-                          variant="primary"
-                          cursorLabel="GitHub"
-                          className="w-full sm:w-auto"
-                        >
-                          <span>View on GitHub</span>
-                          <ArrowUpRight className="h-4 w-4" />
-                        </MagneticButton>
+                      <div className="mt-6 space-y-5 border-t border-[#1c120b]/10 pt-5">
+                        <div className="flex flex-wrap gap-1.5">
+                          {repo.techStack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-md border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1c120b]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-3">
+                          <MagneticButton
+                            href={targetHref}
+                            external
+                            variant="primary"
+                            cursorLabel={repo.liveUrl ? "Live" : "GitHub"}
+                            className="w-full sm:w-auto"
+                          >
+                            <span>{repo.liveUrl ? "Open Live Site" : "View on GitHub"}</span>
+                            <ArrowUpRight className="h-4 w-4" />
+                          </MagneticButton>
+                        </div>
                       </div>
                     </div>
                   </GlassPanel>
                 </motion.article>
-              ))}
+                );
+              })}
             </div>
           </div>
         ) : null}
