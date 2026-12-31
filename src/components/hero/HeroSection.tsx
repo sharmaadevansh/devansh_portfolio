@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import gsap from "gsap";
@@ -210,80 +211,49 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right Column: Espresso Code Surface + Warm Amber Highlights */}
+          {/* Right Column: Framed Portrait Showcase + Compact Proof Strip */}
           <div className="lg:col-span-6" data-hero-parallax>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-4"
+              className="mx-auto w-full max-w-[460px] space-y-4 lg:ml-auto lg:mr-0"
             >
-              <div className="drone-code-surface overflow-hidden rounded-[10px] border border-[#ffb366]/25 text-white">
-                {/* Tab Bar */}
-                <div className="flex items-center justify-between gap-2 overflow-x-auto border-b border-white/10 bg-[#271910] px-4 py-2.5">
-                  <div className="flex items-center gap-1.5">
-                    {HERO_TABS.map((tab) => {
-                      const active = tab.id === activeTab.id;
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onClick={() => setActiveTabId(tab.id)}
-                          className={`tactile-press min-h-[36px] shrink-0 rounded-md px-3 py-1 font-sans text-xs transition-colors ${
-                            active
-                              ? "bg-[#ff6b00] font-semibold text-white"
-                              : "text-[#c4b5a5] hover:bg-white/8 hover:text-white"
-                          }`}
-                        >
-                          {tab.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <span className="hidden shrink-0 rounded bg-[#ff8c1a]/20 px-2.5 py-0.5 font-display text-[11px] font-medium tracking-[0.04em] text-[#ffb347] sm:inline-block">
-                    {activeTab.badge}
-                  </span>
-                </div>
+              <div className="relative">
+                {/* Creative Orange Studio Offset Frame Accent */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-2.5 -bottom-2.5 h-full w-full rounded-[16px] bg-gradient-to-br from-[#ff9f1c]/25 via-[#ff6b00]/20 to-[#d94f00]/15 sm:-right-3.5 sm:-bottom-3.5"
+                />
 
-                {/* Syntax Highlighted Spec with Warm Line Numbers */}
-                <div className="overflow-x-auto px-4 py-5 font-mono text-xs leading-[1.9] sm:px-5 sm:text-[13px]">
-                  <div className="space-y-1">
-                    {activeTab.lines.map((line, idx) => (
-                      <div key={line.key} className="flex items-start gap-4">
-                        <span
-                          aria-hidden="true"
-                          className="w-6 shrink-0 border-r border-white/10 pr-3 text-right tabular-nums text-[#a8988a]"
-                        >
-                          {idx + 1}
-                        </span>
-                        <div className="min-w-0 break-words">
-                          <span className="text-[#ff7b54]">{line.key}</span>{" "}
-                          <span className="text-[#fffaf5]">{line.value}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <div className="relative overflow-hidden rounded-[14px] border-[1.5px] border-[#1c120b]/15 bg-white shadow-[0_28px_65px_-16px_rgba(230,120,20,0.28)]">
+                  <div className="h-1.5 w-full bg-gradient-to-r from-[#ff6b00] via-[#ff9f1c] to-[#d94f00]" />
 
-                {/* Code Block Action Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#271910]/85 px-4 py-3 sm:px-5">
-                  <div className="flex items-center gap-3 text-xs text-[#c4b5a5]">
-                    <span className="inline-flex items-center gap-1.5">
-                      {activeTab.id === "winipc" ? (
-                        <Terminal className="h-3.5 w-3.5 text-[#ff8c1a]" />
-                      ) : (
-                        <Layers className="h-3.5 w-3.5 text-[#ff8c1a]" />
-                      )}
-                      <span>Interactive Architecture Preview</span>
+                  <div className="relative aspect-square w-full overflow-hidden bg-[#eaeaea]">
+                    <Image
+                      src="/devansh-portrait.jpg"
+                      alt="Devansh Sharma — Full-Stack Developer and Systems Programming Enthusiast"
+                      fill
+                      priority
+                      sizes="(max-width: 639px) 92vw, (max-width: 1023px) 460px, 460px"
+                      className="object-cover object-[50%_18%]"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1c120b]/10 bg-[#fffaf3] px-4 py-3">
+                    <div>
+                      <p className="font-display text-sm font-semibold text-[#1c120b]">
+                        {SITE_CONFIG.brand.name}
+                      </p>
+                      <p className="text-xs text-[#1c120b]/70">
+                        {SITE_CONFIG.education.institution}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff6b00]/30 bg-white px-3 py-1 text-[11px] font-semibold text-[#d94f00]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#ff6b00]" />
+                      <span>Full-Stack · Systems</span>
                     </span>
                   </div>
-                  <Link
-                    href={activeTab.route}
-                    className="inline-flex items-center gap-1 font-display text-xs font-semibold tracking-[0.05em] text-[#ffb347] uppercase hover:text-white"
-                  >
-                    <span>{activeTab.cta}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
                 </div>
               </div>
 
@@ -322,6 +292,105 @@ export function HeroSection() {
 
         {/* Full-Width E-Commerce Style Project Showcase & Shortlist Band */}
         <HeroProjectCartShowcase />
+
+        {/* Repositioned Interactive Architecture Terminal Band */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-14 border-t border-[#1c120b]/10 pt-10 sm:mt-16"
+          aria-labelledby="hero-terminal-heading"
+        >
+          <div className="mx-auto max-w-5xl space-y-5">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 rounded-full glass-pill px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-[#1c120b] uppercase">
+                  <Terminal className="h-3.5 w-3.5 text-[#ff6b00]" />
+                  <span>Live Engineering Spec</span>
+                </div>
+                <h2
+                  id="hero-terminal-heading"
+                  className="font-display text-xl font-semibold tracking-[-0.015em] text-[#1c120b] sm:text-2xl"
+                >
+                  Interactive Architecture Terminal
+                </h2>
+              </div>
+              <p className="max-w-[44ch] text-xs leading-[1.55] text-[#1c120b]/70 sm:text-sm">
+                Switch files below to inspect profile metadata and core system architectures.
+              </p>
+            </div>
+
+            <div className="drone-code-surface overflow-hidden rounded-[10px] border border-[#ffb366]/25 text-white">
+              {/* Tab Bar */}
+              <div className="flex items-center justify-between gap-2 overflow-x-auto border-b border-white/10 bg-[#271910] px-4 py-2.5">
+                <div className="flex items-center gap-1.5">
+                  {HERO_TABS.map((tab) => {
+                    const active = tab.id === activeTab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setActiveTabId(tab.id)}
+                        className={`tactile-press min-h-[36px] shrink-0 rounded-md px-3 py-1 font-sans text-xs transition-colors ${
+                          active
+                            ? "bg-[#ff6b00] font-semibold text-white"
+                            : "text-[#c4b5a5] hover:bg-white/8 hover:text-white"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="hidden shrink-0 rounded bg-[#ff8c1a]/20 px-2.5 py-0.5 font-display text-[11px] font-medium tracking-[0.04em] text-[#ffb347] sm:inline-block">
+                  {activeTab.badge}
+                </span>
+              </div>
+
+              {/* Syntax Highlighted Spec with Warm Line Numbers */}
+              <div className="overflow-x-auto px-4 py-5 font-mono text-xs leading-[1.9] sm:px-5 sm:text-[13px]">
+                <div className="space-y-1">
+                  {activeTab.lines.map((line, idx) => (
+                    <div key={line.key} className="flex items-start gap-4">
+                      <span
+                        aria-hidden="true"
+                        className="w-6 shrink-0 border-r border-white/10 pr-3 text-right tabular-nums text-[#a8988a]"
+                      >
+                        {idx + 1}
+                      </span>
+                      <div className="min-w-0 break-words">
+                        <span className="text-[#ff7b54]">{line.key}</span>{" "}
+                        <span className="text-[#fffaf5]">{line.value}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Code Block Action Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#271910]/85 px-4 py-3 sm:px-5">
+                <div className="flex items-center gap-3 text-xs text-[#c4b5a5]">
+                  <span className="inline-flex items-center gap-1.5">
+                    {activeTab.id === "winipc" ? (
+                      <Terminal className="h-3.5 w-3.5 text-[#ff8c1a]" />
+                    ) : (
+                      <Layers className="h-3.5 w-3.5 text-[#ff8c1a]" />
+                    )}
+                    <span>Interactive Architecture Preview</span>
+                  </span>
+                </div>
+                <Link
+                  href={activeTab.route}
+                  className="inline-flex items-center gap-1 font-display text-xs font-semibold tracking-[0.05em] text-[#ffb347] uppercase hover:text-white"
+                >
+                  <span>{activeTab.cta}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
         {/* Creative Stack Ecosystem Strip */}
         <div className="mt-14 border-t border-[#1c120b]/10 pt-8 sm:mt-16">
