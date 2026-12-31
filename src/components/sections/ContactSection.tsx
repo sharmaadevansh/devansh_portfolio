@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -54,12 +54,11 @@ interface ApiResponseActions {
 }
 
 export function ContactSection() {
-  const { contact, services } = SITE_CONFIG;
+  const { contact } = SITE_CONFIG;
 
   const [inquiryType, setInquiryType] = useState<"Internship / Placement" | "Freelance Project">(
     "Internship / Placement"
   );
-  const [selectedService, setSelectedService] = useState<string>(services[0].title);
   const [channelMode, setChannelMode] = useState<ContactChannelMode>("whatsapp");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -74,18 +73,6 @@ export function ContactSection() {
     actions?: ApiResponseActions;
   }>({ state: "idle" });
 
-  useEffect(() => {
-    const handleServiceSelect = (event: Event) => {
-      const custom = event as CustomEvent<string>;
-      if (custom.detail) {
-        setInquiryType("Freelance Project");
-        setSelectedService(custom.detail);
-      }
-    };
-    window.addEventListener("portfolio:select-service", handleServiceSelect);
-    return () => window.removeEventListener("portfolio:select-service", handleServiceSelect);
-  }, []);
-
   const buildClientPayloadText = () =>
     [
       "Hi Devansh,",
@@ -93,12 +80,10 @@ export function ContactSection() {
       `Name: ${name.trim() || "Portfolio Visitor"}`,
       `Email: ${email.trim() || "Not provided"}`,
       `Inquiry Type: ${inquiryType}`,
-      inquiryType === "Freelance Project" ? `Service: ${selectedService}` : null,
       "",
       "Message:",
       message.trim() || "Hello! I'd like to connect regarding an opportunity or project.",
     ]
-      .filter((line): line is string => line !== null)
       .join("\n");
 
   const liveWhatsAppUrl = `${contact.whatsappUrl}?text=${encodeURIComponent(
@@ -143,7 +128,6 @@ export function ContactSection() {
           name,
           email,
           inquiryType,
-          service: inquiryType === "Freelance Project" ? selectedService : undefined,
           channel: channelMode,
           message,
           website,
@@ -239,7 +223,7 @@ export function ContactSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <SectionHeader
-          index="06"
+          index="05"
           eyebrow="Get in Touch"
           title="Connect Directly on WhatsApp, Instagram or Mail."
           description="Reach out directly via WhatsApp, Instagram DM, or email for internships, placements, and freelance projects."
@@ -416,29 +400,6 @@ export function ContactSection() {
                     })}
                   </div>
                 </div>
-
-                {inquiryType === "Freelance Project" ? (
-                  <div>
-                    <label
-                      htmlFor="contact-service"
-                      className="text-eyebrow block font-display text-[11px] font-semibold text-[#1c120b]/80 uppercase"
-                    >
-                      Service Required
-                    </label>
-                    <select
-                      id="contact-service"
-                      value={selectedService}
-                      onChange={(e) => setSelectedService(e.target.value)}
-                      className="mt-2 h-11 w-full rounded-lg border border-[#1c120b]/15 bg-white px-3.5 text-base text-[#1c120b] sm:text-sm"
-                    >
-                      {services.map((s) => (
-                        <option key={s.id} value={s.title}>
-                          {s.title}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                ) : null}
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>

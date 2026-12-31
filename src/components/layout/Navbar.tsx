@@ -25,7 +25,7 @@ export function Navbar() {
   useEffect(() => {
     if (pathname !== "/") return;
 
-    const ids = ["about", "skills", "projects", "achievements", "credentials", "services", "contact"];
+    const ids = ["about", "skills", "projects", "achievements", "credentials", "contact"];
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));

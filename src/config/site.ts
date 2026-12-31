@@ -116,7 +116,6 @@ export const SITE_CONFIG = {
     { label: "Skills", href: "/#skills" },
     { label: "Projects", href: "/#projects" },
     { label: "Credentials", href: "/#credentials" },
-    { label: "Services", href: "/#services" },
     { label: "Contact", href: "/#contact" },
   ],
 
@@ -749,57 +748,6 @@ export const SITE_CONFIG = {
       title: "Programming using C",
       issuer: "CodingTantra",
       domain: "Low-Level Foundations",
-    },
-  ],
-
-  services: [
-    {
-      id: "business-web",
-      index: "01",
-      title: "Business Website Development",
-      description:
-        "Fast, credible, mobile-first company websites designed to communicate clear value and convert visitors into inquiries.",
-      deliverables: ["Responsive Layout", "SEO Foundations", "Lead Capture"],
-    },
-    {
-      id: "landing-page",
-      index: "02",
-      title: "Landing Page Development",
-      description:
-        "High-clarity product or campaign landing pages with intentional motion, crisp visual hierarchy, and sub-second perceived load.",
-      deliverables: ["Conversion Focus", "Interactive Motion", "Cross-Device QA"],
-    },
-    {
-      id: "portfolio",
-      index: "03",
-      title: "Personal Portfolio Development",
-      description:
-        "Bespoke interactive developer, designer, or founder portfolios tailored around real work instead of generic templates.",
-      deliverables: ["Custom Identity", "Case Study Views", "Accessible UI"],
-    },
-    {
-      id: "react-app",
-      index: "04",
-      title: "React Application Development",
-      description:
-        "Interactive client dashboards, state-driven workflows, and data visualization interfaces built with React.js and TypeScript.",
-      deliverables: ["Modular Components", "API Integration", "Clean State Flow"],
-    },
-    {
-      id: "fullstack",
-      index: "05",
-      title: "Full-Stack Web Development",
-      description:
-        "End-to-end Next.js, Node.js, and Express.js applications backed by MongoDB or PostgreSQL with clean REST architecture.",
-      deliverables: ["Backend APIs", "Database Modeling", "Production Deploy"],
-    },
-    {
-      id: "redesign",
-      index: "06",
-      title: "Website Redesign",
-      description:
-        "Modernizing dated sites for sharper typography, responsive glassmorphic polish, accessibility compliance, and Lighthouse speed.",
-      deliverables: ["UI Overhaul", "Performance Tune", "Mobile Compatibility"],
     },
   ],
 } as const;
