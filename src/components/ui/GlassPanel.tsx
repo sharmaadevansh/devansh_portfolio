@@ -61,8 +61,8 @@ export function GlassPanel({
             opacity: sheen.active ? 1 : 0,
             background:
               variant === "systems"
-                ? `radial-gradient(420px circle at ${sheen.x}% ${sheen.y}%, rgba(0, 171, 228, 0.16), transparent 55%)`
-                : `radial-gradient(420px circle at ${sheen.x}% ${sheen.y}%, rgba(0, 171, 228, 0.08), transparent 55%)`,
+                ? `radial-gradient(420px circle at ${sheen.x}% ${sheen.y}%, rgba(255, 136, 17, 0.18), transparent 55%)`
+                : `radial-gradient(420px circle at ${sheen.x}% ${sheen.y}%, rgba(255, 107, 0, 0.08), transparent 55%)`,
           }}
         />
       ) : null}

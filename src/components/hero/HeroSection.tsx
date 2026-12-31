@@ -133,7 +133,7 @@ export function HeroSection() {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap items-center gap-2.5"
             >
-              <span className="badge-trim inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 text-xs font-medium text-[#1e375a]">
+              <span className="badge-trim inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 text-xs font-medium text-[#1c120b]">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
@@ -141,10 +141,10 @@ export function HeroSection() {
                 <span>{SITE_CONFIG.contact.availabilityText}</span>
               </span>
 
-              <span className="badge-trim inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 font-sans text-xs font-medium text-[#1e375a]/85">
+              <span className="badge-trim inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 font-sans text-xs font-medium text-[#1c120b]/85">
                 <span>B.Tech CSE · LPU</span>
-                <span className="h-3 w-px bg-[#1e375a]/20" />
-                <span className="font-semibold tabular-nums text-[#2364d2]">
+                <span className="h-3 w-px bg-[#1c120b]/20" />
+                <span className="font-semibold tabular-nums text-[#d94f00]">
                   CGPA {SITE_CONFIG.education.cgpa}
                 </span>
               </span>
@@ -156,10 +156,10 @@ export function HeroSection() {
               transition={{ duration: 0.48, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-1"
             >
-              <p className="font-display text-lg font-semibold tracking-[0.02em] text-[#2364d2] sm:text-xl">
+              <p className="font-display text-lg font-semibold tracking-[0.02em] text-[#d94f00] sm:text-xl">
                 {SITE_CONFIG.brand.name}
               </p>
-              <p className="font-sans text-sm font-medium tracking-[0.01em] text-[#1e375a]/78">
+              <p className="font-sans text-sm font-medium tracking-[0.01em] text-[#1c120b]/78">
                 {SITE_CONFIG.brand.heroSubtitle}
               </p>
             </motion.div>
@@ -169,14 +169,14 @@ export function HeroSection() {
               text={SITE_CONFIG.brand.heroHeading}
               delay={0.14}
               stagger={0.05}
-              className="text-hero-display text-[#1e375a]"
+              className="text-hero-display text-[#1c120b]"
             />
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-[50ch] text-pretty text-base leading-[1.67] text-[#1e375a]/78 sm:text-[18px]"
+              className="max-w-[50ch] text-pretty text-base leading-[1.67] text-[#1c120b]/78 sm:text-[18px]"
             >
               {SITE_CONFIG.brand.heroSupporting}
             </motion.p>
@@ -205,12 +205,12 @@ export function HeroSection() {
                 className="w-full sm:w-auto"
               >
                 <span>Let&apos;s Collaborate</span>
-                <ChevronRight className="h-4 w-4 text-[#00abe4]" />
+                <ChevronRight className="h-4 w-4 text-[#d94f00]" />
               </MagneticButton>
             </motion.div>
           </div>
 
-          {/* Right Column: Signature Drone.io Navy Code Block + Floating Glass Chips */}
+          {/* Right Column: Espresso Code Surface + Warm Amber Highlights */}
           <div className="lg:col-span-6" data-hero-parallax>
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -218,9 +218,9 @@ export function HeroSection() {
               transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-4"
             >
-              <div className="drone-code-surface overflow-hidden rounded-[10px] border border-[#aac3e1]/25 text-white">
+              <div className="drone-code-surface overflow-hidden rounded-[10px] border border-[#ffb366]/25 text-white">
                 {/* Tab Bar */}
-                <div className="flex items-center justify-between gap-2 overflow-x-auto border-b border-white/10 bg-[#172b47] px-4 py-2.5">
+                <div className="flex items-center justify-between gap-2 overflow-x-auto border-b border-white/10 bg-[#271910] px-4 py-2.5">
                   <div className="flex items-center gap-1.5">
                     {HERO_TABS.map((tab) => {
                       const active = tab.id === activeTab.id;
@@ -231,8 +231,8 @@ export function HeroSection() {
                           onClick={() => setActiveTabId(tab.id)}
                           className={`tactile-press min-h-[36px] shrink-0 rounded-md px-3 py-1 font-sans text-xs transition-colors ${
                             active
-                              ? "bg-[#2364d2] font-semibold text-white"
-                              : "text-[#92a4b4] hover:bg-white/5 hover:text-white"
+                              ? "bg-[#ff6b00] font-semibold text-white"
+                              : "text-[#c4b5a5] hover:bg-white/8 hover:text-white"
                           }`}
                         >
                           {tab.label}
@@ -240,25 +240,25 @@ export function HeroSection() {
                       );
                     })}
                   </div>
-                  <span className="hidden shrink-0 rounded bg-[#00abe4]/15 px-2.5 py-0.5 font-display text-[11px] font-medium tracking-[0.04em] text-[#7dd3fc] sm:inline-block">
+                  <span className="hidden shrink-0 rounded bg-[#ff8c1a]/20 px-2.5 py-0.5 font-display text-[11px] font-medium tracking-[0.04em] text-[#ffb347] sm:inline-block">
                     {activeTab.badge}
                   </span>
                 </div>
 
-                {/* Syntax Highlighted Spec with Drone.io Line Numbers */}
+                {/* Syntax Highlighted Spec with Warm Line Numbers */}
                 <div className="overflow-x-auto px-4 py-5 font-mono text-xs leading-[1.9] sm:px-5 sm:text-[13px]">
                   <div className="space-y-1">
                     {activeTab.lines.map((line, idx) => (
                       <div key={line.key} className="flex items-start gap-4">
                         <span
                           aria-hidden="true"
-                          className="w-6 shrink-0 border-r border-white/8 pr-3 text-right tabular-nums text-[#92a4b4]"
+                          className="w-6 shrink-0 border-r border-white/10 pr-3 text-right tabular-nums text-[#a8988a]"
                         >
                           {idx + 1}
                         </span>
                         <div className="min-w-0 break-words">
-                          <span className="text-[#ed5267]">{line.key}</span>{" "}
-                          <span className="text-white">{line.value}</span>
+                          <span className="text-[#ff7b54]">{line.key}</span>{" "}
+                          <span className="text-[#fffaf5]">{line.value}</span>
                         </div>
                       </div>
                     ))}
@@ -266,20 +266,20 @@ export function HeroSection() {
                 </div>
 
                 {/* Code Block Action Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#172b47]/80 px-4 py-3 sm:px-5">
-                  <div className="flex items-center gap-3 text-xs text-[#92a4b4]">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#271910]/85 px-4 py-3 sm:px-5">
+                  <div className="flex items-center gap-3 text-xs text-[#c4b5a5]">
                     <span className="inline-flex items-center gap-1.5">
                       {activeTab.id === "winipc" ? (
-                        <Terminal className="h-3.5 w-3.5 text-[#00abe4]" />
+                        <Terminal className="h-3.5 w-3.5 text-[#ff8c1a]" />
                       ) : (
-                        <Layers className="h-3.5 w-3.5 text-[#00abe4]" />
+                        <Layers className="h-3.5 w-3.5 text-[#ff8c1a]" />
                       )}
                       <span>Interactive Architecture Preview</span>
                     </span>
                   </div>
                   <Link
                     href={activeTab.route}
-                    className="inline-flex items-center gap-1 font-display text-xs font-semibold tracking-[0.05em] text-[#7dd3fc] uppercase hover:text-white"
+                    className="inline-flex items-center gap-1 font-display text-xs font-semibold tracking-[0.05em] text-[#ffb347] uppercase hover:text-white"
                   >
                     <span>{activeTab.cta}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -290,28 +290,28 @@ export function HeroSection() {
               {/* Compact Liquid-Glass Verified Proof Strip */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="rounded-xl glass-pill p-3.5 text-center sm:p-4">
-                  <p className="font-display text-xl font-semibold tabular-nums text-[#1e375a]">
+                  <p className="font-display text-xl font-semibold tabular-nums text-[#1c120b]">
                     450+
                   </p>
-                  <p className="text-eyebrow mt-0.5 font-display text-[11px] font-medium text-[#1e375a]/75 uppercase">
+                  <p className="text-eyebrow mt-0.5 font-display text-[11px] font-medium text-[#1c120b]/75 uppercase">
                     LeetCode
                   </p>
                 </div>
 
                 <div className="rounded-xl glass-pill p-3.5 text-center sm:p-4">
-                  <p className="font-display text-xl font-semibold tabular-nums text-[#1e375a]">
+                  <p className="font-display text-xl font-semibold tabular-nums text-[#1c120b]">
                     1490
                   </p>
-                  <p className="text-eyebrow mt-0.5 font-display text-[11px] font-medium text-[#1e375a]/75 uppercase">
+                  <p className="text-eyebrow mt-0.5 font-display text-[11px] font-medium text-[#1c120b]/75 uppercase">
                     Peak Rating
                   </p>
                 </div>
 
                 <div className="rounded-xl glass-pill p-3.5 text-center sm:p-4">
-                  <p className="font-display text-xl font-semibold tabular-nums text-[#2364d2]">
+                  <p className="font-display text-xl font-semibold tabular-nums text-[#d94f00]">
                     8.27
                   </p>
-                  <p className="text-eyebrow mt-0.5 font-display text-[11px] font-medium text-[#1e375a]/75 uppercase">
+                  <p className="text-eyebrow mt-0.5 font-display text-[11px] font-medium text-[#1c120b]/75 uppercase">
                     B.Tech CGPA
                   </p>
                 </div>
@@ -323,13 +323,13 @@ export function HeroSection() {
         {/* Full-Width E-Commerce Style Project Showcase & Shortlist Band */}
         <HeroProjectCartShowcase />
 
-        {/* Drone.io Ecosystem / Core Stack Strip */}
-        <div className="mt-14 border-t border-[#1e375a]/10 pt-8 sm:mt-16">
+        {/* Creative Stack Ecosystem Strip */}
+        <div className="mt-14 border-t border-[#1c120b]/10 pt-8 sm:mt-16">
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:justify-between">
             {ECOSYSTEM_MARKS.map((mark) => (
               <span
                 key={mark}
-                className="font-display text-sm font-semibold tracking-[0.08em] text-[#1e55a5]/45 uppercase sm:text-base"
+                className="font-display text-sm font-semibold tracking-[0.08em] text-[#d94f00]/55 uppercase sm:text-base"
               >
                 {mark}
               </span>

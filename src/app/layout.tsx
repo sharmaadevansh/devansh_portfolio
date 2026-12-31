@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#ff6b00",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -63,10 +63,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${kanit.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="relative flex min-h-[100svh] flex-col bg-white text-[#1e375a] selection:bg-[#00abe4] selection:text-white">
+      <body className="relative flex min-h-[100svh] flex-col bg-white text-[#1c120b] selection:bg-[#ff6b00] selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-md focus:bg-[#1e375a] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-md focus:bg-[#1c120b] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         >
           Skip to main content
         </a>

@@ -72,9 +72,9 @@ export function InteractiveLightField() {
         smoothY += (pointerY - smoothY) * 0.09;
 
         const grad = ctx.createRadialGradient(smoothX, smoothY, 10, smoothX, smoothY, 250);
-        grad.addColorStop(0, "rgba(0, 171, 228, 0.12)");
-        grad.addColorStop(0.55, "rgba(35, 100, 210, 0.04)");
-        grad.addColorStop(1, "rgba(0, 171, 228, 0)");
+        grad.addColorStop(0, "rgba(255, 107, 0, 0.14)");
+        grad.addColorStop(0.55, "rgba(255, 159, 28, 0.05)");
+        grad.addColorStop(1, "rgba(255, 107, 0, 0)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
       }
@@ -106,8 +106,8 @@ export function InteractiveLightField() {
 
         ctx.fillStyle =
           alpha > 0.28
-            ? `rgba(0, 171, 228, ${alpha.toFixed(3)})`
-            : `rgba(30, 85, 165, ${alpha.toFixed(3)})`;
+            ? `rgba(255, 107, 0, ${alpha.toFixed(3)})`
+            : `rgba(180, 95, 25, ${alpha.toFixed(3)})`;
 
         ctx.beginPath();
         ctx.arc(x, y, n.radius, 0, Math.PI * 2);

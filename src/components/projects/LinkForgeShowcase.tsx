@@ -89,29 +89,29 @@ export function LinkForgeShowcase() {
           <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-[5px] bg-[#00abe4] px-3 py-1 font-display text-[11px] font-semibold tabular-nums text-white uppercase">
+                <span className="rounded-[5px] bg-[#ff6b00] px-3 py-1 font-display text-[11px] font-semibold tabular-nums text-white uppercase">
                   Project {project.index}
                 </span>
-                <span className="rounded-[5px] border border-[#1e375a]/12 bg-[#f5f9fe] px-3 py-1 font-sans text-[11px] font-medium text-[#1e375a]">
+                <span className="rounded-[5px] border border-[#1c120b]/12 bg-[#fff7ed] px-3 py-1 font-sans text-[11px] font-medium text-[#1c120b]">
                   {project.category}
                 </span>
               </div>
 
               <h3
                 id="project-linkforge-title"
-                className="font-display text-2xl font-semibold tracking-[-0.015em] text-[#1e375a] sm:text-3xl"
+                className="font-display text-2xl font-semibold tracking-[-0.015em] text-[#1c120b] sm:text-3xl"
               >
                 {project.title}
               </h3>
 
-              <p className="text-pretty text-sm leading-[1.65] text-[#1e375a]/78 sm:text-base">
+              <p className="text-pretty text-sm leading-[1.65] text-[#1c120b]/78 sm:text-base">
                 {project.description}
               </p>
 
               <ul className="space-y-2 pt-1">
                 {project.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-[#1e375a]/85">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00abe4]" />
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-[#1c120b]/85">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6b00]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -123,7 +123,7 @@ export function LinkForgeShowcase() {
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1e375a]"
+                    className="rounded-md border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1c120b]"
                   >
                     {tech}
                   </span>
@@ -170,13 +170,13 @@ export function LinkForgeShowcase() {
 
           {/* Interactive Distributed Request & API Blueprint */}
           <div className="lg:col-span-7">
-            <div className="drone-code-surface flex h-full flex-col overflow-hidden rounded-[10px] border border-[#aac3e1]/25 text-white">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#172b47] px-4 py-3 sm:px-5">
-                <div className="flex items-center gap-2 font-display text-xs font-semibold tracking-[0.04em] text-[#7dd3fc]">
-                  <Link2 className="h-3.5 w-3.5 text-[#00abe4]" />
+            <div className="drone-code-surface flex h-full flex-col overflow-hidden rounded-[10px] border border-[#ffb366]/25 text-white">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#271910] px-4 py-3 sm:px-5">
+                <div className="flex items-center gap-2 font-display text-xs font-semibold tracking-[0.04em] text-[#ffb347]">
+                  <Link2 className="h-3.5 w-3.5 text-[#ff8c1a]" />
                   <span>LINKFORGE // CACHE &amp; WORKER TOPOLOGY</span>
                 </div>
-                <span className="rounded bg-[#00abe4]/15 px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#7dd3fc]">
+                <span className="rounded bg-[#ff8c1a]/20 px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#ffb347]">
                   Vercel + Render + Atlas
                 </span>
               </div>
@@ -187,8 +187,8 @@ export function LinkForgeShowcase() {
                   onClick={() => setSubTab("pipeline")}
                   className={`tactile-press inline-flex min-h-[38px] items-center gap-1.5 rounded-md px-3.5 py-1.5 font-display text-xs font-medium ${
                     subTab === "pipeline"
-                      ? "bg-[#2364d2] text-white"
-                      : "text-[#92a4b4] hover:bg-white/5 hover:text-white"
+                      ? "bg-[#ff6b00] text-white"
+                      : "text-[#c4b5a5] hover:bg-white/8 hover:text-white"
                   }`}
                 >
                   <Zap className="h-3.5 w-3.5" />
@@ -199,8 +199,8 @@ export function LinkForgeShowcase() {
                   onClick={() => setSubTab("endpoints")}
                   className={`tactile-press inline-flex min-h-[38px] items-center gap-1.5 rounded-md px-3.5 py-1.5 font-display text-xs font-medium ${
                     subTab === "endpoints"
-                      ? "bg-[#2364d2] text-white"
-                      : "text-[#92a4b4] hover:bg-white/5 hover:text-white"
+                      ? "bg-[#ff6b00] text-white"
+                      : "text-[#c4b5a5] hover:bg-white/8 hover:text-white"
                   }`}
                 >
                   <Activity className="h-3.5 w-3.5" />
@@ -223,13 +223,13 @@ export function LinkForgeShowcase() {
                         return (
                           <div
                             key={node.label}
-                            className="rounded-lg border border-white/10 bg-[#162a47] p-3"
+                            className="rounded-lg border border-white/10 bg-[#2a1c12] p-3"
                           >
-                            <Icon className="h-4 w-4 text-[#00abe4]" />
+                            <Icon className="h-4 w-4 text-[#ff8c1a]" />
                             <p className="mt-1.5 font-display text-xs font-semibold text-white">
                               {node.label}
                             </p>
-                            <p className="font-sans text-[11px] font-medium text-[#92a4b4]">{node.sub}</p>
+                            <p className="font-sans text-[11px] font-medium text-[#c4b5a5]">{node.sub}</p>
                           </div>
                         );
                       })}
@@ -246,8 +246,8 @@ export function LinkForgeShowcase() {
                             onClick={() => setScenarioId(sc.id)}
                             className={`tactile-press min-h-[38px] rounded-md border px-3 py-1.5 font-sans text-xs font-medium ${
                               active
-                                ? "border-[#00abe4] bg-[#00abe4] font-semibold text-white"
-                                : "border-white/12 bg-[#162a47] text-[#cbd5e1] hover:border-white/30"
+                                ? "border-[#ff6b00] bg-[#ff6b00] font-semibold text-white"
+                                : "border-white/12 bg-[#2a1c12] text-[#f5ebe0] hover:border-white/30"
                             }`}
                           >
                             {sc.label}
@@ -257,23 +257,23 @@ export function LinkForgeShowcase() {
                     </div>
 
                     {/* Active Scenario Trace */}
-                    <div className="rounded-lg border border-white/10 bg-[#0e1b30] p-4 font-sans text-xs">
+                    <div className="rounded-lg border border-white/10 bg-[#140d08] p-4 font-sans text-xs">
                       <div className="mb-2.5 flex items-center justify-between border-b border-white/10 pb-2">
-                        <span className="font-medium text-[#92a4b4]">Execution Sequence</span>
-                        <span className="rounded bg-[#ed5267]/15 px-2 py-0.5 font-display text-[11px] font-semibold text-[#ed5267]">
+                        <span className="font-medium text-[#c4b5a5]">Execution Sequence</span>
+                        <span className="rounded bg-[#ff7b54]/20 px-2 py-0.5 font-display text-[11px] font-semibold text-[#ff7b54]">
                           {activeScenario.status}
                         </span>
                       </div>
-                      <p className="mb-3 font-sans text-xs leading-[1.6] text-[#cbd5e1]">
+                      <p className="mb-3 font-sans text-xs leading-[1.6] text-[#f5ebe0]">
                         {activeScenario.detail}
                       </p>
                       <div className="space-y-1.5">
                         {activeScenario.steps.map((step, i) => (
-                          <div key={step} className="flex items-start gap-3 text-[#7dd3fc]">
-                            <span aria-hidden="true" className="tabular-nums text-[#92a4b4]">
+                          <div key={step} className="flex items-start gap-3 text-[#ffb347]">
+                            <span aria-hidden="true" className="tabular-nums text-[#a8988a]">
                               0{i + 1}
                             </span>
-                            <ArrowRight className="mt-1 h-3 w-3 shrink-0 text-[#00abe4]" />
+                            <ArrowRight className="mt-1 h-3 w-3 shrink-0 text-[#ff8c1a]" />
                             <span className="font-medium">{step}</span>
                           </div>
                         ))}
@@ -285,21 +285,21 @@ export function LinkForgeShowcase() {
                     {API_ENDPOINTS.map((ep) => (
                       <div
                         key={ep.path}
-                        className="flex flex-col gap-1.5 rounded-lg border border-white/10 bg-[#162a47] p-3.5 sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-1.5 rounded-lg border border-white/10 bg-[#2a1c12] p-3.5 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="flex items-center gap-2.5">
                           <span
                             className={`rounded px-2 py-0.5 text-[11px] font-semibold ${
                               ep.method === "POST"
-                                ? "bg-[#ed5267]/20 text-[#ed5267]"
-                                : "bg-[#00abe4]/20 text-[#7dd3fc]"
+                                ? "bg-[#ff7b54]/20 text-[#ff7b54]"
+                                : "bg-[#ff8c1a]/20 text-[#ffb347]"
                             }`}
                           >
                             {ep.method}
                           </span>
                           <span className="font-semibold text-white">{ep.path}</span>
                         </div>
-                        <span className="font-sans text-xs text-[#cbd5e1]">{ep.note}</span>
+                        <span className="font-sans text-xs text-[#f5ebe0]">{ep.note}</span>
                       </div>
                     ))}
                   </div>

@@ -38,22 +38,22 @@ function ProjectCardPreviewBanner({ project }: { project: CatalogProject }) {
     <div
       className={`relative overflow-hidden border-b px-4 py-3.5 ${
         isSystems
-          ? "border-white/10 bg-[#1e375a] text-white"
-          : "border-[#1e375a]/10 bg-gradient-to-br from-[#eef5fc] via-[#f7fbff] to-[#ddecfb] text-[#1e375a]"
+          ? "border-white/10 bg-[#1c120b] text-white"
+          : "border-[#1c120b]/10 bg-gradient-to-br from-[#fff2e2] via-[#fffaf3] to-[#ffe1bf] text-[#1c120b]"
       }`}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <span
             className={`inline-flex h-6 shrink-0 items-center rounded-[5px] px-2 font-display text-[11px] font-semibold tabular-nums uppercase ${
-              isSystems ? "bg-[#00abe4] text-white" : "bg-[#1e375a] text-white"
+              isSystems ? "bg-[#ff6b00] text-white" : "bg-[#1c120b] text-white"
             }`}
           >
             {project.index}
           </span>
           <span
             className={`truncate text-[11px] font-medium ${
-              isSystems ? "text-[#cbd5e1]" : "text-[#1e375a]/75"
+              isSystems ? "text-[#f5ebe0]" : "text-[#1c120b]/75"
             }`}
           >
             {project.category}
@@ -75,8 +75,8 @@ function ProjectCardPreviewBanner({ project }: { project: CatalogProject }) {
           <span
             className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
               isSystems
-                ? "bg-white/10 text-[#7dd3fc]"
-                : "border border-[#1e375a]/12 bg-white text-[#2364d2]"
+                ? "bg-white/10 text-[#ffb347]"
+                : "border border-[#1c120b]/12 bg-white text-[#d94f00]"
             }`}
           >
             {isSystems ? (
@@ -96,8 +96,8 @@ function ProjectCardPreviewBanner({ project }: { project: CatalogProject }) {
             key={badge}
             className={`max-w-full truncate rounded-md px-2 py-0.5 text-[11px] font-medium ${
               isSystems
-                ? "border border-white/12 bg-[#162a47] text-[#7dd3fc]"
-                : "border border-[#1e375a]/10 bg-white/90 text-[#1e375a]/85"
+                ? "border border-white/12 bg-[#2a1c12] text-[#ffb347]"
+                : "border border-[#1c120b]/10 bg-white/95 text-[#1c120b]/85"
             }`}
           >
             {badge}
@@ -145,27 +145,27 @@ export function HeroProjectCartShowcase() {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className="mt-12 border-t border-[#1e375a]/10 pt-10 sm:mt-14"
+      className="mt-12 border-t border-[#1c120b]/10 pt-10 sm:mt-14"
       aria-labelledby="hero-storefront-heading"
     >
       {/* Storefront Header Row */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 rounded-full glass-pill px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-[#1e375a] uppercase">
-            <Sparkles className="h-3.5 w-3.5 text-[#00abe4]" />
+          <div className="inline-flex items-center gap-2 rounded-full glass-pill px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-[#1c120b] uppercase">
+            <Sparkles className="h-3.5 w-3.5 text-[#ff6b00]" />
             <span>Interactive Project Catalog</span>
-            <span className="h-3 w-px bg-[#1e375a]/15" />
-            <span className="tabular-nums text-[#2364d2]">
+            <span className="h-3 w-px bg-[#1c120b]/15" />
+            <span className="tabular-nums text-[#d94f00]">
               {allProjects.length} Verified Builds
             </span>
           </div>
           <h2
             id="hero-storefront-heading"
-            className="font-display text-xl font-semibold tracking-[-0.015em] text-[#1e375a] sm:text-2xl"
+            className="font-display text-xl font-semibold tracking-[-0.015em] text-[#1c120b] sm:text-2xl"
           >
             Select &amp; Shortlist Engineering Projects
           </h2>
-          <p className="max-w-[62ch] text-sm leading-[1.55] text-[#1e375a]/75">
+          <p className="max-w-[62ch] text-sm leading-[1.55] text-[#1c120b]/75">
             Add projects to your shortlist to compare architectures side-by-side or bundle selected builds directly into one inquiry.
           </p>
         </div>
@@ -177,7 +177,7 @@ export function HeroProjectCartShowcase() {
               type="button"
               onClick={() => scrollRail(-1)}
               aria-label="Scroll project cards left"
-              className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-full glass-pill text-[#1e375a] hover:border-[#00abe4] hover:text-[#2364d2]"
+              className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-full glass-pill text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -185,7 +185,7 @@ export function HeroProjectCartShowcase() {
               type="button"
               onClick={() => scrollRail(1)}
               aria-label="Scroll project cards right"
-              className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-full glass-pill text-[#1e375a] hover:border-[#00abe4] hover:text-[#2364d2]"
+              className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-full glass-pill text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -198,7 +198,7 @@ export function HeroProjectCartShowcase() {
             className={`tactile-press inline-flex min-h-[44px] items-center gap-2.5 rounded-full px-4 py-2 font-display text-xs font-semibold tracking-[0.05em] uppercase transition-all ${
               count > 0
                 ? "drone-cta-cyan text-white"
-                : "glass-pill text-[#1e375a] hover:border-[#00abe4] hover:text-[#2364d2]"
+                : "glass-pill text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
             }`}
           >
             <ShoppingBag className="h-4 w-4" />
@@ -206,8 +206,8 @@ export function HeroProjectCartShowcase() {
             <span
               className={`inline-flex h-6 min-w-[24px] items-center justify-center rounded-full px-1.5 text-xs font-bold tabular-nums ${
                 count > 0
-                  ? "bg-white text-[#2364d2]"
-                  : "bg-[#1e375a]/10 text-[#1e375a]"
+                  ? "bg-white text-[#d94f00]"
+                  : "bg-[#1c120b]/10 text-[#1c120b]"
               }`}
             >
               {count}
@@ -239,12 +239,12 @@ export function HeroProjectCartShowcase() {
                 onClick={() => setFilter(option.id)}
                 className={`tactile-press min-h-[40px] shrink-0 rounded-[6px] border px-3.5 py-1.5 font-display text-xs font-medium tracking-[0.04em] uppercase transition-colors ${
                   active
-                    ? "border-[#2364d2] bg-[#2364d2] text-white shadow-xs"
-                    : "border-[#1e375a]/12 bg-white/90 text-[#1e375a] hover:border-[#00abe4]"
+                    ? "border-[#d94f00] bg-[#d94f00] text-white shadow-xs"
+                    : "border-[#1c120b]/12 bg-white/95 text-[#1c120b] hover:border-[#ff6b00]"
                 }`}
               >
                 {option.label}{" "}
-                <span className={`tabular-nums ${active ? "text-white/85" : "text-[#1e375a]/60"}`}>
+                <span className={`tabular-nums ${active ? "text-white/85" : "text-[#1c120b]/60"}`}>
                   ({totalForOption})
                 </span>
               </button>
@@ -254,7 +254,7 @@ export function HeroProjectCartShowcase() {
 
         <Link
           href="/#projects"
-          className="inline-flex min-h-[40px] items-center gap-1.5 font-display text-xs font-semibold tracking-[0.05em] text-[#2364d2] uppercase hover:text-[#00abe4]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 font-display text-xs font-semibold tracking-[0.05em] text-[#d94f00] uppercase hover:text-[#ff6b00]"
         >
           <span>Full Deep Dives Below</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -277,7 +277,7 @@ export function HeroProjectCartShowcase() {
               key={project.id}
               className={`hover-glass-lift flex w-[84vw] max-w-[332px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[12px] glass-panel-strong transition-all sm:w-[345px] lg:w-[calc((100%-2rem)/3)] lg:max-w-none ${
                 inCart
-                  ? "ring-2 ring-[#2364d2] ring-offset-2 ring-offset-[#eef5fc]"
+                  ? "ring-2 ring-[#d94f00] ring-offset-2 ring-offset-[#fff5ea]"
                   : ""
               }`}
             >
@@ -286,10 +286,10 @@ export function HeroProjectCartShowcase() {
 
                 <div className="space-y-3 p-5">
                   <div>
-                    <h3 className="font-display text-lg font-semibold leading-snug text-[#1e375a]">
+                    <h3 className="font-display text-lg font-semibold leading-snug text-[#1c120b]">
                       {project.title}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 text-sm leading-[1.55] text-[#1e375a]/75">
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-[1.55] text-[#1c120b]/75">
                       {project.description}
                     </p>
                   </div>
@@ -298,13 +298,13 @@ export function HeroProjectCartShowcase() {
                     {visibleStack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-0.5 text-[11px] font-medium text-[#1e375a]"
+                        className="rounded-md border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-0.5 text-[11px] font-medium text-[#1c120b]"
                       >
                         {tech}
                       </span>
                     ))}
                     {extraCount > 0 ? (
-                      <span className="rounded-md border border-[#1e375a]/10 bg-white px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#2364d2]">
+                      <span className="rounded-md border border-[#1c120b]/10 bg-white px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#d94f00]">
                         +{extraCount}
                       </span>
                     ) : null}
@@ -313,15 +313,15 @@ export function HeroProjectCartShowcase() {
               </div>
 
               {/* Card Action Footer: Prominent Cart Toggle + Quick Secondary Links */}
-              <div className="flex items-center gap-2 border-t border-[#1e375a]/8 bg-[#f9fcff] px-4 py-3.5">
+              <div className="flex items-center gap-2 border-t border-[#1c120b]/8 bg-[#fffaf3] px-4 py-3.5">
                 <button
                   type="button"
                   onClick={() => toggleProject(project.id)}
                   aria-pressed={inCart}
                   className={`tactile-press group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[7px] px-3.5 py-2 font-display text-xs font-semibold tracking-[0.04em] uppercase transition-colors ${
                     inCart
-                      ? "bg-[#2364d2] text-white shadow-xs hover:bg-[#1e375a]"
-                      : "border border-[#00abe4]/45 bg-white text-[#1e375a] hover:border-[#00abe4] hover:bg-[#00abe4] hover:text-white"
+                      ? "bg-[#d94f00] text-white shadow-xs hover:bg-[#1c120b]"
+                      : "border border-[#ff6b00]/45 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:bg-[#ff6b00] hover:text-white"
                   }`}
                 >
                   {inCart ? (
@@ -331,7 +331,7 @@ export function HeroProjectCartShowcase() {
                     </>
                   ) : (
                     <>
-                      <Plus className="h-3.5 w-3.5 text-[#00abe4] group-hover:text-white" />
+                      <Plus className="h-3.5 w-3.5 text-[#ff6b00] group-hover:text-white" />
                       <span>Add to Shortlist</span>
                     </>
                   )}
@@ -344,7 +344,7 @@ export function HeroProjectCartShowcase() {
                     rel="noopener noreferrer"
                     title={`Open live demo of ${project.title}`}
                     aria-label={`Open live demo of ${project.title}`}
-                    className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1e375a]/12 bg-white text-[#1e375a] hover:border-[#00abe4] hover:text-[#2364d2]"
+                    className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1c120b]/12 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
                   >
                     <ExternalLink className="h-4 w-4" />
                   </a>
@@ -355,7 +355,7 @@ export function HeroProjectCartShowcase() {
                     rel="noopener noreferrer"
                     title={`Open source code for ${project.title}`}
                     aria-label={`Open GitHub repository for ${project.title}`}
-                    className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1e375a]/12 bg-white text-[#1e375a] hover:border-[#00abe4] hover:text-[#2364d2]"
+                    className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1c120b]/12 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
                   >
                     <Code2 className="h-4 w-4" />
                   </a>
@@ -365,7 +365,7 @@ export function HeroProjectCartShowcase() {
                   href={project.detailHref}
                   title={`${project.detailLabel} — ${project.title}`}
                   aria-label={`${project.detailLabel} for ${project.title}`}
-                  className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1e375a]/12 bg-white text-[#1e375a] hover:border-[#00abe4] hover:text-[#2364d2]"
+                  className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1c120b]/12 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
                 >
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
@@ -383,20 +383,20 @@ export function HeroProjectCartShowcase() {
           className="mt-3 flex flex-col gap-3 rounded-xl glass-pill p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4"
         >
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-xs font-semibold tracking-[0.04em] text-[#1e375a] uppercase">
+            <span className="font-display text-xs font-semibold tracking-[0.04em] text-[#1c120b] uppercase">
               Shortlisted ({selectedProjects.length}):
             </span>
             {selectedProjects.map((item) => (
               <span
                 key={item.id}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#2364d2]/25 bg-white px-3 py-1 text-xs font-medium text-[#1e375a]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#d94f00]/25 bg-white px-3 py-1 text-xs font-medium text-[#1c120b]"
               >
                 <span>{item.title}</span>
                 <button
                   type="button"
                   onClick={() => removeProject(item.id)}
                   aria-label={`Remove ${item.title} from shortlist`}
-                  className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[#1e375a]/65 hover:bg-[#1e375a]/10 hover:text-[#1e375a]"
+                  className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[#1c120b]/65 hover:bg-[#1c120b]/10 hover:text-[#1c120b]"
                 >
                   <X className="h-3 w-3" />
                 </button>

@@ -57,29 +57,29 @@ export function ServicesSection() {
               <GlassPanel className="hover-glass-lift flex h-full flex-col justify-between p-6">
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-display text-xs font-semibold tabular-nums text-[#00abe4]">
+                    <span className="font-display text-xs font-semibold tabular-nums text-[#d94f00]">
                       {service.index}
                     </span>
-                    <span className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#1e375a]">
+                    <span className="rounded-md border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#1c120b]">
                       Custom Build
                     </span>
                   </div>
 
-                  <h4 className="mt-4 font-display text-lg font-medium text-[#1e375a] sm:text-xl">
+                  <h4 className="mt-4 font-display text-lg font-medium text-[#1c120b] sm:text-xl">
                     {service.title}
                   </h4>
 
-                  <p className="mt-2.5 text-pretty text-sm leading-[1.6] text-[#1e375a]/75">
+                  <p className="mt-2.5 text-pretty text-sm leading-[1.6] text-[#1c120b]/75">
                     {service.description}
                   </p>
 
-                  <ul className="mt-4 space-y-1.5 border-t border-[#1e375a]/10 pt-4">
+                  <ul className="mt-4 space-y-1.5 border-t border-[#1c120b]/10 pt-4">
                     {service.deliverables.map((deliverable) => (
                       <li
                         key={deliverable}
-                        className="flex items-center gap-2 font-sans text-xs font-medium text-[#1e375a]/85"
+                        className="flex items-center gap-2 font-sans text-xs font-medium text-[#1c120b]/85"
                       >
-                        <Check className="h-3.5 w-3.5 text-[#00abe4]" />
+                        <Check className="h-3.5 w-3.5 text-[#ff6b00]" />
                         <span>{deliverable}</span>
                       </li>
                     ))}
@@ -90,7 +90,7 @@ export function ServicesSection() {
                   <button
                     type="button"
                     onClick={() => handleSelectService(service.title)}
-                    className="tactile-press inline-flex min-h-[44px] w-full items-center justify-between rounded-[6px] border border-[#1e375a]/15 bg-[#f5f9fe] px-4 py-2.5 font-display text-xs font-semibold tracking-[0.04em] text-[#1e375a] uppercase hover:border-[#00abe4] hover:bg-[#00abe4] hover:text-white"
+                    className="tactile-press inline-flex min-h-[44px] w-full items-center justify-between rounded-[6px] border border-[#1c120b]/15 bg-[#fff7ed] px-4 py-2.5 font-display text-xs font-semibold tracking-[0.04em] text-[#1c120b] uppercase hover:border-[#ff6b00] hover:bg-[#ff6b00] hover:text-white"
                   >
                     <span>Inquire About This Service</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -101,7 +101,7 @@ export function ServicesSection() {
           ))}
         </div>
 
-        {/* Drone.io-style Navy Conversion Callout Banner */}
+        {/* Espresso & Orange Conversion Callout Banner */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -109,17 +109,17 @@ export function ServicesSection() {
           transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
           className="mt-12"
         >
-          <div className="drone-code-surface overflow-hidden rounded-[10px] border border-[#aac3e1]/25 p-6 text-white sm:p-8 lg:p-10">
+          <div className="drone-code-surface overflow-hidden rounded-[10px] border border-[#ffb366]/25 p-6 text-white sm:p-8 lg:p-10">
             <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
               <div className="space-y-2.5 lg:col-span-8">
-                <div className="text-eyebrow inline-flex items-center gap-2 font-display text-[11px] font-semibold text-[#7dd3fc] uppercase">
-                  <Sparkles className="h-3.5 w-3.5 text-[#00abe4]" />
+                <div className="text-eyebrow inline-flex items-center gap-2 font-display text-[11px] font-semibold text-[#ffb347] uppercase">
+                  <Sparkles className="h-3.5 w-3.5 text-[#ff8c1a]" />
                   <span>Hiring or Launching a Product?</span>
                 </div>
                 <h4 className="font-display text-2xl font-medium text-white sm:text-3xl">
                   Ready to contribute to engineering teams or ship your next web application.
                 </h4>
-                <p className="max-w-[56ch] text-pretty text-sm leading-[1.65] text-[#cbd5e1] sm:text-base">
+                <p className="max-w-[56ch] text-pretty text-sm leading-[1.65] text-[#f5ebe0] sm:text-base">
                   Whether you are evaluating candidates for software engineering internships and placements or scoping a React, Next.js, or full-stack web build, let&apos;s connect directly.
                 </p>
               </div>

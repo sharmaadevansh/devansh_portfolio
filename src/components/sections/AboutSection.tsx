@@ -11,14 +11,14 @@ function PillarEmblem({ id }: { id: string }) {
   if (id === "web-dev") {
     return (
       <svg viewBox="0 0 88 76" aria-hidden="true" className="h-20 w-24">
-        <rect x="10" y="14" width="68" height="48" rx="8" fill="#e7ecfb" />
-        <rect x="16" y="20" width="56" height="36" rx="6" fill="#ffffff" stroke="#1e375a" strokeWidth="2" />
-        <path d="M16 30 H72" stroke="#d1e3f6" strokeWidth="2" />
-        <circle cx="23" cy="25" r="2" fill="#ed5267" />
-        <circle cx="30" cy="25" r="2" fill="#00abe4" />
-        <rect x="24" y="36" width="22" height="12" rx="3" fill="#00abe4" opacity="0.9" />
-        <rect x="50" y="36" width="14" height="5" rx="2" fill="#1e375a" opacity="0.25" />
-        <rect x="50" y="44" width="14" height="4" rx="2" fill="#2364d2" opacity="0.55" />
+        <rect x="10" y="14" width="68" height="48" rx="8" fill="#ffe8cc" />
+        <rect x="16" y="20" width="56" height="36" rx="6" fill="#ffffff" stroke="#1c120b" strokeWidth="2" />
+        <path d="M16 30 H72" stroke="#ffd8a8" strokeWidth="2" />
+        <circle cx="23" cy="25" r="2" fill="#ff7b54" />
+        <circle cx="30" cy="25" r="2" fill="#ff6b00" />
+        <rect x="24" y="36" width="22" height="12" rx="3" fill="#ff6b00" opacity="0.92" />
+        <rect x="50" y="36" width="14" height="5" rx="2" fill="#1c120b" opacity="0.25" />
+        <rect x="50" y="44" width="14" height="4" rx="2" fill="#d94f00" opacity="0.6" />
       </svg>
     );
   }
@@ -26,19 +26,19 @@ function PillarEmblem({ id }: { id: string }) {
   if (id === "systems") {
     return (
       <svg viewBox="0 0 88 76" aria-hidden="true" className="h-20 w-24">
-        <polygon points="44,8 74,24 44,40 14,24" fill="#00abe4" opacity="0.88" />
-        <polygon points="14,34 44,50 74,34 74,44 44,60 14,44" fill="#2364d2" opacity="0.85" />
-        <polygon points="14,46 44,62 74,46 74,54 44,70 14,54" fill="#1e375a" opacity="0.9" />
+        <polygon points="44,8 74,24 44,40 14,24" fill="#ff8c1a" opacity="0.92" />
+        <polygon points="14,34 44,50 74,34 74,44 44,60 14,44" fill="#d94f00" opacity="0.88" />
+        <polygon points="14,46 44,62 74,46 74,54 44,70 14,54" fill="#1c120b" opacity="0.92" />
       </svg>
     );
   }
 
   return (
     <svg viewBox="0 0 88 76" aria-hidden="true" className="h-20 w-24">
-      <circle cx="24" cy="48" r="10" fill="#d1e3f6" stroke="#1e375a" strokeWidth="2" />
-      <circle cx="64" cy="48" r="10" fill="#d1e3f6" stroke="#1e375a" strokeWidth="2" />
-      <circle cx="44" cy="20" r="12" fill="#00abe4" />
-      <path d="M35 28 L27 39 M53 28 L61 39 M34 48 H54" stroke="#2364d2" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="24" cy="48" r="10" fill="#ffd8a8" stroke="#1c120b" strokeWidth="2" />
+      <circle cx="64" cy="48" r="10" fill="#ffd8a8" stroke="#1c120b" strokeWidth="2" />
+      <circle cx="44" cy="20" r="12" fill="#ff6b00" />
+      <path d="M35 28 L27 39 M53 28 L61 39 M34 48 H54" stroke="#d94f00" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
   );
 }
@@ -79,7 +79,7 @@ export function AboutSection() {
             <h3 id="about-heading" className="sr-only">
               Development Philosophy
             </h3>
-            <div className="max-w-[54ch] space-y-5 text-pretty text-base leading-[1.7] text-[#1e375a]/78 sm:text-[18px]">
+            <div className="max-w-[54ch] space-y-5 text-pretty text-base leading-[1.7] text-[#1c120b]/78 sm:text-[18px]">
               {SITE_CONFIG.brand.aboutParagraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
@@ -89,10 +89,10 @@ export function AboutSection() {
               <MagneticButton href="/#projects" variant="primary" cursorLabel="Explore">
                 <span>View Case Studies</span>
               </MagneticButton>
-              <div className="inline-flex min-h-[46px] items-center gap-2.5 rounded-[6px] border border-[#1e375a]/12 bg-[#f5f9fe] px-4 py-2 font-sans text-xs font-medium text-[#1e375a]">
-                <GraduationCap className="h-4 w-4 text-[#00abe4]" />
+              <div className="inline-flex min-h-[46px] items-center gap-2.5 rounded-[6px] border border-[#1c120b]/12 bg-[#fff7ed] px-4 py-2 font-sans text-xs font-medium text-[#1c120b]">
+                <GraduationCap className="h-4 w-4 text-[#ff6b00]" />
                 <span>
-                  LPU · <strong className="tabular-nums text-[#2364d2]">{SITE_CONFIG.education.cgpa} CGPA</strong>
+                  LPU · <strong className="tabular-nums text-[#d94f00]">{SITE_CONFIG.education.cgpa} CGPA</strong>
                 </span>
               </div>
             </div>
@@ -105,12 +105,12 @@ export function AboutSection() {
             transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <div className="drone-code-surface overflow-hidden rounded-[10px] border border-[#aac3e1]/25 text-white">
-              <div className="flex items-center justify-between border-b border-white/10 bg-[#172b47] px-5 py-3">
+            <div className="drone-code-surface overflow-hidden rounded-[10px] border border-[#ffb366]/25 text-white">
+              <div className="flex items-center justify-between border-b border-white/10 bg-[#271910] px-5 py-3">
                 <span className="font-sans text-xs font-semibold text-white">
                   engineering_profile.yml
                 </span>
-                <span className="font-sans text-[11px] font-medium text-[#7dd3fc]">
+                <span className="font-sans text-[11px] font-medium text-[#ffb347]">
                   2024 – Present
                 </span>
               </div>
@@ -120,13 +120,13 @@ export function AboutSection() {
                     <div key={line.key} className="flex items-start gap-4">
                       <span
                         aria-hidden="true"
-                        className="w-6 shrink-0 border-r border-white/8 pr-3 text-right tabular-nums text-[#92a4b4]"
+                        className="w-6 shrink-0 border-r border-white/10 pr-3 text-right tabular-nums text-[#a8988a]"
                       >
                         {idx + 1}
                       </span>
                       <div className="min-w-0 break-words">
-                        <span className="text-[#ed5267]">{line.key}</span>{" "}
-                        <span className="text-white">{line.value}</span>
+                        <span className="text-[#ff7b54]">{line.key}</span>{" "}
+                        <span className="text-[#fffaf5]">{line.value}</span>
                       </div>
                     </div>
                   ))}
@@ -136,8 +136,8 @@ export function AboutSection() {
           </motion.div>
         </div>
 
-        {/* Drone.io 3-Column Feature Pillars */}
-        <div className="mt-20 grid gap-10 border-t border-[#1e375a]/10 pt-16 md:grid-cols-3 md:gap-8">
+        {/* Creative 3-Column Feature Pillars */}
+        <div className="mt-20 grid gap-10 border-t border-[#1c120b]/10 pt-16 md:grid-cols-3 md:gap-8">
           {SITE_CONFIG.interests.map((interest, idx) => (
             <motion.div
               key={interest.id}
@@ -154,15 +154,15 @@ export function AboutSection() {
               <PillarEmblem id={interest.id} />
 
               <div className="space-y-1.5">
-                <p className="text-eyebrow font-display text-[11px] font-semibold tabular-nums text-[#00abe4] uppercase">
+                <p className="text-eyebrow font-display text-[11px] font-semibold tabular-nums text-[#d94f00] uppercase">
                   {interest.index} · {interest.subtitle}
                 </p>
-                <h4 className="font-display text-2xl font-medium text-[#1e375a]">
+                <h4 className="font-display text-2xl font-medium text-[#1c120b]">
                   {interest.title}
                 </h4>
               </div>
 
-              <p className="max-w-[36ch] text-pretty text-base leading-[1.7] text-[#1e375a]/75">
+              <p className="max-w-[36ch] text-pretty text-base leading-[1.7] text-[#1c120b]/75">
                 {interest.description}
               </p>
 
@@ -170,7 +170,7 @@ export function AboutSection() {
                 {interest.focusTags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-sans text-xs font-medium text-[#1e375a]"
+                    className="rounded-md border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-1 font-sans text-xs font-medium text-[#1c120b]"
                   >
                     {tag}
                   </span>

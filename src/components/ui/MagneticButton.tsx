@@ -53,10 +53,10 @@ export function MagneticButton({
     variant === "primary"
       ? "drone-cta-cyan font-display font-semibold tracking-[0.06em] uppercase"
       : variant === "navy"
-        ? "bg-[#1e375a] text-white shadow-[0_20px_40px_0_rgba(30,55,90,0.22)] hover:bg-[#2364d2] font-display font-semibold tracking-[0.06em] uppercase"
+        ? "bg-[#1c120b] text-white shadow-[0_20px_40px_0_rgba(28,18,11,0.22)] hover:bg-[#d94f00] font-display font-semibold tracking-[0.06em] uppercase"
         : variant === "glass"
-          ? "glass-pill text-[#1e375a] hover:border-[#2364d2]/35 hover:text-[#2364d2] font-display font-semibold tracking-[0.04em]"
-          : "bg-transparent text-[#1e375a] hover:text-[#2364d2] font-display font-medium tracking-[0.04em]";
+          ? "glass-pill text-[#1c120b] hover:border-[#d94f00]/40 hover:text-[#d94f00] font-display font-semibold tracking-[0.04em]"
+          : "bg-transparent text-[#1c120b] hover:text-[#d94f00] font-display font-medium tracking-[0.04em]";
 
   const sharedClasses = `tactile-press inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-[6px] px-6 py-3 text-xs sm:text-[13px] transition-colors duration-200 ${variantClasses} ${
     disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer"

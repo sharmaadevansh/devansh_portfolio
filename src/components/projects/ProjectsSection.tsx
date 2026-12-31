@@ -67,8 +67,8 @@ export function ProjectsSection() {
                   onClick={() => setFilter(tab.id)}
                   className={`tactile-press min-h-[40px] shrink-0 rounded-[6px] border px-4 py-2 font-display text-xs font-medium tracking-[0.04em] uppercase ${
                     active
-                      ? "border-[#2364d2] bg-[#2364d2] text-white shadow-xs"
-                      : "border-[#1e375a]/12 bg-[#f5f9fe] text-[#1e375a] hover:border-[#00abe4]"
+                      ? "border-[#d94f00] bg-[#d94f00] text-white shadow-xs"
+                      : "border-[#1c120b]/12 bg-[#fff7ed] text-[#1c120b] hover:border-[#ff6b00]"
                   }`}
                 >
                   {tab.label}
@@ -81,9 +81,9 @@ export function ProjectsSection() {
             href={`${SITE_CONFIG.contact.github}?tab=repositories`}
             target="_blank"
             rel="noopener noreferrer"
-            className="tactile-press inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-[6px] border border-[#1e375a]/15 bg-white px-4 py-2 font-display text-xs font-semibold tracking-[0.05em] text-[#1e375a] uppercase hover:border-[#00abe4] hover:text-[#2364d2]"
+            className="tactile-press inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-[6px] border border-[#1c120b]/15 bg-white px-4 py-2 font-display text-xs font-semibold tracking-[0.05em] text-[#1c120b] uppercase hover:border-[#ff6b00] hover:text-[#d94f00]"
           >
-            <FolderGit2 className="h-4 w-4 text-[#00abe4]" />
+            <FolderGit2 className="h-4 w-4 text-[#ff6b00]" />
             <span>All GitHub Repositories</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
@@ -99,16 +99,16 @@ export function ProjectsSection() {
         {/* Tier 2: Additional Verified GitHub Repositories */}
         {filteredAdditional.length > 0 ? (
           <div className="mt-14 space-y-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-[#1e375a]/10 pt-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-[#1c120b]/10 pt-10">
               <div>
-                <p className="text-eyebrow font-display text-[11px] font-semibold text-[#00abe4] uppercase">
+                <p className="text-eyebrow font-display text-[11px] font-semibold text-[#d94f00] uppercase">
                   Additional Repositories
                 </p>
-                <h3 className="mt-1 font-display text-2xl font-medium text-[#1e375a]">
+                <h3 className="mt-1 font-display text-2xl font-medium text-[#1c120b]">
                   Monorepo &amp; Browser Extension Work
                 </h3>
               </div>
-              <span className="font-sans text-xs font-medium text-[#1e375a]/70">
+              <span className="font-sans text-xs font-medium text-[#1c120b]/70">
                 Synced from github.com/sharmaadevansh
               </span>
             </div>
@@ -130,42 +130,42 @@ export function ProjectsSection() {
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="rounded-[5px] bg-[#1e375a] px-2.5 py-1 font-display text-[11px] font-semibold tabular-nums text-white uppercase">
+                          <span className="rounded-[5px] bg-[#1c120b] px-2.5 py-1 font-display text-[11px] font-semibold tabular-nums text-white uppercase">
                             Project {repo.index}
                           </span>
-                          <span className="rounded-[5px] border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1e375a]">
+                          <span className="rounded-[5px] border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1c120b]">
                             {repo.category}
                           </span>
                         </div>
-                        <span className="font-sans text-[11px] font-semibold text-[#2364d2]">
+                        <span className="font-sans text-[11px] font-semibold text-[#d94f00]">
                           {repo.repoName}
                         </span>
                       </div>
 
-                      <h4 className="font-display text-2xl font-semibold text-[#1e375a]">
+                      <h4 className="font-display text-2xl font-semibold text-[#1c120b]">
                         {repo.title}
                       </h4>
 
-                      <p className="text-pretty text-sm leading-[1.65] text-[#1e375a]/78 sm:text-base">
+                      <p className="text-pretty text-sm leading-[1.65] text-[#1c120b]/78 sm:text-base">
                         {repo.description}
                       </p>
 
                       <ul className="space-y-2 pt-1">
                         {repo.highlights.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 text-sm text-[#1e375a]/85">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00abe4]" />
+                          <li key={item} className="flex items-start gap-2.5 text-sm text-[#1c120b]/85">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6b00]" />
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="mt-6 space-y-5 border-t border-[#1e375a]/10 pt-5">
+                    <div className="mt-6 space-y-5 border-t border-[#1c120b]/10 pt-5">
                       <div className="flex flex-wrap gap-1.5">
                         {repo.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1e375a]"
+                            className="rounded-md border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-1 font-sans text-[11px] font-medium text-[#1c120b]"
                           >
                             {tech}
                           </span>

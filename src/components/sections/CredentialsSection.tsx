@@ -40,46 +40,46 @@ export function CredentialsSection() {
             <GlassPanel variant="strong" className="flex h-full flex-col justify-between p-6 sm:p-8">
               <div className="space-y-6">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#00abe4]/12 text-[#00abe4]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#ff6b00]/12 text-[#d94f00]">
                     <GraduationCap className="h-5 w-5" />
                   </div>
-                  <span className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-3 py-1 font-sans text-[11px] font-medium tabular-nums text-[#1e375a]">
+                  <span className="rounded-md border border-[#1c120b]/12 bg-[#fff7ed] px-3 py-1 font-sans text-[11px] font-medium tabular-nums text-[#1c120b]">
                     {SITE_CONFIG.education.duration}
                   </span>
                 </div>
 
                 <div>
-                  <p className="text-eyebrow font-display text-[11px] font-semibold text-[#00abe4] uppercase">
+                  <p className="text-eyebrow font-display text-[11px] font-semibold text-[#d94f00] uppercase">
                     Undergraduate Degree
                   </p>
-                  <h4 className="mt-1.5 font-display text-xl font-semibold text-[#1e375a] sm:text-2xl">
+                  <h4 className="mt-1.5 font-display text-xl font-semibold text-[#1c120b] sm:text-2xl">
                     {SITE_CONFIG.education.degree}
                   </h4>
-                  <p className="mt-1 text-sm font-medium text-[#1e375a]/75">
+                  <p className="mt-1 text-sm font-medium text-[#1c120b]/75">
                     {SITE_CONFIG.education.institution}
                   </p>
                 </div>
 
-                <div className="inline-flex items-baseline gap-2.5 rounded-lg border border-[#1e375a]/12 bg-[#f5f9fe] px-4 py-3">
-                  <span className="font-display text-xs font-medium text-[#1e375a]/70 uppercase">CGPA</span>
-                  <span className="font-display text-2xl font-semibold tabular-nums text-[#2364d2]">
+                <div className="inline-flex items-baseline gap-2.5 rounded-lg border border-[#1c120b]/12 bg-[#fff7ed] px-4 py-3">
+                  <span className="font-display text-xs font-medium text-[#1c120b]/70 uppercase">CGPA</span>
+                  <span className="font-display text-2xl font-semibold tabular-nums text-[#d94f00]">
                     {SITE_CONFIG.education.cgpa}
                   </span>
                 </div>
               </div>
 
-              <div className="mt-8 rounded-lg border border-[#1e375a]/10 bg-[#f5f9fe] p-5">
-                <div className="text-eyebrow flex items-center gap-2 font-display text-[11px] font-semibold text-[#1e375a]/75 uppercase">
-                  <BookOpenCheck className="h-3.5 w-3.5 text-[#00abe4]" />
+              <div className="mt-8 rounded-lg border border-[#1c120b]/10 bg-[#fff7ed] p-5">
+                <div className="text-eyebrow flex items-center gap-2 font-display text-[11px] font-semibold text-[#1c120b]/75 uppercase">
+                  <BookOpenCheck className="h-3.5 w-3.5 text-[#ff6b00]" />
                   <span>Summer Training</span>
                 </div>
-                <p className="mt-2 font-display text-base font-semibold text-[#1e375a]">
+                <p className="mt-2 font-display text-base font-semibold text-[#1c120b]">
                   {SITE_CONFIG.training.title}
                 </p>
-                <p className="text-xs font-medium text-[#2364d2]">
+                <p className="text-xs font-medium text-[#d94f00]">
                   {SITE_CONFIG.training.provider}
                 </p>
-                <p className="mt-2 text-pretty text-xs leading-[1.6] text-[#1e375a]/75">
+                <p className="mt-2 text-pretty text-xs leading-[1.6] text-[#1c120b]/75">
                   {SITE_CONFIG.training.focus}
                 </p>
               </div>
@@ -102,20 +102,20 @@ export function CredentialsSection() {
                 <GlassPanel className="hover-glass-lift flex h-full flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-eyebrow rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-2.5 py-1 font-display text-[11px] font-medium text-[#1e375a] uppercase">
+                      <span className="text-eyebrow rounded-md border border-[#1c120b]/12 bg-[#fff7ed] px-2.5 py-1 font-display text-[11px] font-medium text-[#1c120b] uppercase">
                         {cert.domain}
                       </span>
-                      <ShieldCheck className="h-4 w-4 text-[#00abe4]" />
+                      <ShieldCheck className="h-4 w-4 text-[#ff6b00]" />
                     </div>
 
-                    <h4 className="mt-5 font-display text-lg font-medium leading-snug text-[#1e375a]">
+                    <h4 className="mt-5 font-display text-lg font-medium leading-snug text-[#1c120b]">
                       {cert.title}
                     </h4>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#1e375a]/10 pt-4 font-sans text-xs text-[#1e375a]/70">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#1c120b]/10 pt-4 font-sans text-xs text-[#1c120b]/70">
                     <span>Issued by</span>
-                    <span className="font-semibold text-[#1e375a]">{cert.issuer}</span>
+                    <span className="font-semibold text-[#1c120b]">{cert.issuer}</span>
                   </div>
                 </GlassPanel>
               </motion.div>

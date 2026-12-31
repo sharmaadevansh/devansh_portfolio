@@ -106,33 +106,33 @@ export function AchievementsSection() {
                 <GlassPanel variant="strong" className="hover-glass-lift flex h-full flex-col justify-between p-6 sm:p-8">
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="rounded-md border border-[#1e375a]/12 bg-[#f5f9fe] px-3 py-1 font-sans text-[11px] font-semibold text-[#1e375a]">
+                      <span className="rounded-md border border-[#1c120b]/12 bg-[#fff7ed] px-3 py-1 font-sans text-[11px] font-semibold text-[#1c120b]">
                         {item.tag}
                       </span>
-                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#00abe4]/12 text-[#00abe4]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#ff6b00]/12 text-[#d94f00]">
                         <Icon className="h-4 w-4" />
                       </span>
                     </div>
 
-                    <div className="mt-7 font-display text-4xl font-semibold tracking-tight text-[#1e375a] sm:text-5xl">
+                    <div className="mt-7 font-display text-4xl font-semibold tracking-tight text-[#1c120b] sm:text-5xl">
                       {item.value !== null ? (
                         <AnimatedStatValue
                           target={item.value}
                           suffix={"suffix" in item ? item.suffix : ""}
                         />
                       ) : (
-                        <span className="text-[#2364d2]">
+                        <span className="text-[#d94f00]">
                           {"displayText" in item ? item.displayText : ""}
                         </span>
                       )}
                     </div>
 
-                    <h4 className="mt-3 font-display text-lg font-medium text-[#1e375a]">
+                    <h4 className="mt-3 font-display text-lg font-medium text-[#1c120b]">
                       {item.label}
                     </h4>
                   </div>
 
-                  <p className="mt-4 border-t border-[#1e375a]/10 pt-4 text-pretty text-sm leading-[1.6] text-[#1e375a]/75">
+                  <p className="mt-4 border-t border-[#1c120b]/10 pt-4 text-pretty text-sm leading-[1.6] text-[#1c120b]/75">
                     {item.detail}
                   </p>
                 </GlassPanel>
