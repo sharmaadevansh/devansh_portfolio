@@ -7,10 +7,10 @@ export function Footer() {
   const { contact, brand, navigation, projects } = SITE_CONFIG;
 
   const externalChannels = [
-    { label: "GitHub", href: contact.github },
-    { label: "LinkedIn", href: contact.linkedin },
-    { label: "LeetCode", href: contact.leetcode },
+    { label: "WhatsApp", href: contact.whatsappUrl },
+    { label: "Instagram", href: contact.instagram },
     { label: "Email", href: contact.email ? `mailto:${contact.email}` : "" },
+    { label: "GitHub", href: contact.github },
   ];
 
   return (

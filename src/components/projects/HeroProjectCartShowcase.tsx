@@ -6,24 +6,19 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
-  Check,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Heart,
+  FileText,
   LayoutGrid,
-  Plus,
-  ShoppingBag,
   Sparkles,
   StretchHorizontal,
-  X,
 } from "lucide-react";
 import {
   CatalogFilterGroup,
   CatalogProject,
   getAllCatalogProjects,
 } from "@/lib/projects-catalog";
-import { useProjectCart } from "@/lib/project-cart-store";
 import { SITE_CONFIG } from "@/config/site";
 
 const FILTER_OPTIONS: { id: CatalogFilterGroup; label: string }[] = [
@@ -38,7 +33,6 @@ function MyntraProjectPreview({ project }: { project: CatalogProject }) {
 
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#1c120b]/10 bg-[#fff5ea]">
-      {/* Real preview image slot (swap /public/projects/*.svg with screenshots anytime) */}
       <Image
         src={project.previewImage}
         alt={`${project.title} preview showcase`}
@@ -71,13 +65,13 @@ function MyntraProjectPreview({ project }: { project: CatalogProject }) {
         {project.index}
       </span>
 
-      {/* Bottom-Left Signature Myntra Frosted Spec Pill */}
+      {/* Bottom-Left Frosted Spec Pill */}
       <div className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-md border border-[#1c120b]/10 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#1c120b] shadow-sm backdrop-blur-sm">
         <span className="h-1.5 w-1.5 rounded-full bg-[#ff6b00]" />
         <span>{project.previewSpec}</span>
       </div>
 
-      {/* Hover Reveal Action Ribbon (Classic Myntra Quick-Open Slide-Up) */}
+      {/* Hover Reveal Action Ribbon */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between bg-[#1c120b]/92 px-3.5 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-white uppercase transition-transform duration-200 ease-out group-hover/link:translate-y-0">
         <span>{isLive ? "Open Live Site" : "Open Live Repository"}</span>
         <ExternalLink className="h-3.5 w-3.5 text-[#ff8c1a]" />
@@ -91,13 +85,6 @@ export function HeroProjectCartShowcase() {
   const [filter, setFilter] = useState<CatalogFilterGroup>("all");
   const [layoutMode, setLayoutMode] = useState<"grid" | "carousel">("grid");
   const railRef = useRef<HTMLDivElement | null>(null);
-  const {
-    selectedIds,
-    count,
-    toggleProject,
-    removeProject,
-    openSheet,
-  } = useProjectCart();
 
   const visibleProjects = useMemo(
     () =>
@@ -105,11 +92,6 @@ export function HeroProjectCartShowcase() {
         ? allProjects
         : allProjects.filter((project) => project.filterGroup === filter),
     [allProjects, filter]
-  );
-
-  const selectedProjects = useMemo(
-    () => allProjects.filter((p) => selectedIds.includes(p.id)),
-    [allProjects, selectedIds]
   );
 
   const scrollRail = (direction: -1 | 1) => {
@@ -143,14 +125,14 @@ export function HeroProjectCartShowcase() {
             id="hero-storefront-heading"
             className="font-display text-xl font-semibold tracking-[-0.015em] text-[#1c120b] sm:text-2xl"
           >
-            Browse, Preview &amp; Shortlist Projects
+            Browse, Preview &amp; Launch Featured Projects
           </h2>
           <p className="max-w-[64ch] text-sm leading-[1.55] text-[#1c120b]/75">
-            Click any project preview tile to launch it live directly, or shortlist builds into your cart to compare architectures and inquire together.
+            Click any project tile to open the live deployment or inspect its source repository directly.
           </p>
         </div>
 
-        {/* Layout Toggle + Cart Trigger */}
+        {/* Layout Toggle & Shelf Arrows */}
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="hidden items-center rounded-full glass-pill p-1 sm:inline-flex">
             <button
@@ -201,29 +183,6 @@ export function HeroProjectCartShowcase() {
               </button>
             </div>
           ) : null}
-
-          <button
-            type="button"
-            onClick={openSheet}
-            data-cursor="Shortlist"
-            className={`tactile-press inline-flex min-h-[44px] items-center gap-2.5 rounded-full px-4 py-2 font-display text-xs font-semibold tracking-[0.05em] uppercase transition-all ${
-              count > 0
-                ? "drone-cta-cyan text-white"
-                : "glass-pill text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
-            }`}
-          >
-            <ShoppingBag className="h-4 w-4" />
-            <span>Shortlist</span>
-            <span
-              className={`inline-flex h-6 min-w-[24px] items-center justify-center rounded-full px-1.5 text-xs font-bold tabular-nums ${
-                count > 0
-                  ? "bg-white text-[#d94f00]"
-                  : "bg-[#1c120b]/10 text-[#1c120b]"
-              }`}
-            >
-              {count}
-            </span>
-          </button>
         </div>
       </div>
 
@@ -274,7 +233,7 @@ export function HeroProjectCartShowcase() {
         </a>
       </div>
 
-      {/* Myntra-Style Clickable Product Cards (Grid on Desktop/Tablet, Swipe Shelf on Mobile or Carousel Mode) */}
+      {/* Myntra-Style Clickable Product Cards */}
       <div
         ref={railRef}
         aria-label="Clickable project tiles"
@@ -285,12 +244,12 @@ export function HeroProjectCartShowcase() {
         }
       >
         {visibleProjects.map((project) => {
-          const inCart = selectedIds.includes(project.id);
           const visibleStack = project.techStack.slice(0, 3);
           const extraCount = Math.max(0, project.techStack.length - 3);
           const liveTitle = project.liveUrl
             ? `Open live site: ${project.title}`
             : `Open repository: ${project.title}`;
+          const hasCaseStudy = !project.detailHref.startsWith("http");
 
           return (
             <article
@@ -299,13 +258,8 @@ export function HeroProjectCartShowcase() {
                 layoutMode === "grid"
                   ? "w-[82vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none"
                   : "w-[82vw] max-w-[300px] shrink-0 snap-start sm:w-[295px] lg:w-[calc((100%-3rem)/4)] lg:max-w-none"
-              } ${
-                inCart
-                  ? "ring-2 ring-[#d94f00] ring-offset-2 ring-offset-[#fff5ea]"
-                  : ""
               }`}
             >
-              {/* Directly Clickable Myntra-Style Image + Metadata Link */}
               <a
                 href={project.primaryHref}
                 target="_blank"
@@ -350,97 +304,33 @@ export function HeroProjectCartShowcase() {
                 </div>
               </a>
 
-              {/* Sibling Action Footer: Myntra Wishlist/Shortlist + Deep Dive Link */}
+              {/* Direct Live Launch + Optional Case Study Row */}
               <div className="flex items-center gap-2 border-t border-[#1c120b]/8 bg-[#fffaf3] px-3.5 py-3">
-                <button
-                  type="button"
-                  onClick={() => toggleProject(project.id)}
-                  aria-pressed={inCart}
-                  className={`tactile-press group inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[7px] px-3 py-2 font-display text-xs font-semibold tracking-[0.04em] uppercase transition-colors ${
-                    inCart
-                      ? "bg-[#d94f00] text-white shadow-xs hover:bg-[#1c120b]"
-                      : "border border-[#1c120b]/15 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:bg-[#ff6b00] hover:text-white"
-                  }`}
+                <a
+                  href={project.primaryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tactile-press inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[7px] bg-[#ff6b00] px-3 py-2 font-display text-xs font-semibold tracking-[0.04em] text-white uppercase shadow-xs transition-colors hover:bg-[#d94f00]"
                 >
-                  {inCart ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Shortlisted</span>
-                    </>
-                  ) : (
-                    <>
-                      <Heart className="h-3.5 w-3.5 text-[#ff6b00] group-hover:text-white" />
-                      <span>Shortlist</span>
-                    </>
-                  )}
-                </button>
+                  <span>{project.liveUrl ? "Open Live Site" : "Open Repository"}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
 
-                {project.detailHref.startsWith("http") ? (
-                  <a
-                    href={project.detailHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={`${project.detailLabel} — ${project.title}`}
-                    aria-label={`${project.detailLabel} for ${project.title}`}
-                    className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1c120b]/12 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </a>
-                ) : (
+                {hasCaseStudy ? (
                   <Link
                     href={project.detailHref}
-                    title={`${project.detailLabel} — ${project.title}`}
-                    aria-label={`${project.detailLabel} for ${project.title}`}
+                    title={`Case Study — ${project.title}`}
+                    aria-label={`Read case study for ${project.title}`}
                     className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1c120b]/12 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
                   >
-                    <Plus className="h-4 w-4" />
+                    <FileText className="h-4 w-4" />
                   </Link>
-                )}
+                ) : null}
               </div>
             </article>
           );
         })}
       </div>
-
-      {/* Live Shortlist Summary Bar */}
-      {selectedProjects.length > 0 ? (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mt-4 flex flex-col gap-3 rounded-xl glass-pill p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4"
-        >
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-xs font-semibold tracking-[0.04em] text-[#1c120b] uppercase">
-              Shortlisted ({selectedProjects.length}):
-            </span>
-            {selectedProjects.map((item) => (
-              <span
-                key={item.id}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#d94f00]/25 bg-white px-3 py-1 text-xs font-medium text-[#1c120b]"
-              >
-                <span>{item.title}</span>
-                <button
-                  type="button"
-                  onClick={() => removeProject(item.id)}
-                  aria-label={`Remove ${item.title} from shortlist`}
-                  className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[#1c120b]/65 hover:bg-[#1c120b]/10 hover:text-[#1c120b]"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              </span>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={openSheet}
-            className="tactile-press drone-cta-cyan inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[6px] px-4 py-2 font-display text-xs font-semibold tracking-[0.05em] uppercase"
-          >
-            <span>Compare &amp; Inquire</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </button>
-        </motion.div>
-      ) : null}
     </motion.div>
   );
 }

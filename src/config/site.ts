@@ -1,5 +1,11 @@
 export interface ContactConfig {
   email: string;
+  phone: string;
+  whatsappNumber: string;
+  whatsappUrl: string;
+  instagramHandle: string;
+  instagram: string;
+  instagramDmUrl: string;
   github: string;
   linkedin: string;
   leetcode: string;
@@ -91,6 +97,12 @@ export const SITE_CONFIG = {
 
   contact: {
     email: "devanshpaulistya@gmail.com",
+    phone: "+91 70278 20848",
+    whatsappNumber: "917027820848",
+    whatsappUrl: "https://wa.me/917027820848",
+    instagramHandle: "sharmaadevansh",
+    instagram: "https://www.instagram.com/sharmaadevansh/",
+    instagramDmUrl: "https://ig.me/m/sharmaadevansh",
     github: "https://github.com/sharmaadevansh",
     linkedin: "",
     leetcode: "",
@@ -667,7 +679,7 @@ export const SITE_CONFIG = {
       highlights: [
         "Built for interactive UI experiments, Chrome tools, or micro-apps.",
         "Direct card-level click navigation once liveUrl is configured.",
-        "Shortlistable & comparable inside the Project Cart Sheet.",
+        "Includes clickable preview artwork and source repository link.",
       ],
       techStack: ["React.js", "Motion", "GSAP", "TypeScript"],
     },

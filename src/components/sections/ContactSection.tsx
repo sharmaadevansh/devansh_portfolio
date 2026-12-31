@@ -1,21 +1,17 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
   Check,
-  Code2,
   Copy,
   FileDown,
   Mail,
+  MessageCircle,
   Send,
-  ShoppingBag,
-  X,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
-import { getAllCatalogProjects } from "@/lib/projects-catalog";
-import { useProjectCart } from "@/lib/project-cart-store";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -29,46 +25,53 @@ function GitHubIcon({ className }: { className?: string }) {
   );
 }
 
-function LinkedInIcon({ className }: { className?: string }) {
+function InstagramIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
     </svg>
   );
 }
 
+type ContactChannelMode = "mail" | "whatsapp" | "instagram";
+
+interface ApiResponseActions {
+  whatsappUrl: string;
+  instagramUrl: string;
+  mailtoUrl: string;
+  formattedText: string;
+}
+
 export function ContactSection() {
   const { contact, services } = SITE_CONFIG;
-  const allCatalogProjects = useMemo(() => getAllCatalogProjects(), []);
-  const {
-    selectedIds,
-    attachedToInquiry,
-    removeProject,
-    detachFromInquiry,
-    openSheet,
-  } = useProjectCart();
-
-  const attachedProjects = useMemo(
-    () =>
-      attachedToInquiry
-        ? allCatalogProjects.filter((p) => selectedIds.includes(p.id))
-        : [],
-    [allCatalogProjects, attachedToInquiry, selectedIds]
-  );
 
   const [inquiryType, setInquiryType] = useState<"Internship / Placement" | "Freelance Project">(
     "Internship / Placement"
   );
   const [selectedService, setSelectedService] = useState<string>(services[0].title);
+  const [channelMode, setChannelMode] = useState<ContactChannelMode>("whatsapp");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedForIg, setCopiedForIg] = useState(false);
 
   const [status, setStatus] = useState<{
     state: "idle" | "submitting" | "success" | "error";
     text?: string;
+    actions?: ApiResponseActions;
   }>({ state: "idle" });
 
   useEffect(() => {
@@ -83,44 +86,54 @@ export function ContactSection() {
     return () => window.removeEventListener("portfolio:select-service", handleServiceSelect);
   }, []);
 
-  useEffect(() => {
-    const handleAttachProjects = (event: Event) => {
-      const custom = event as CustomEvent<string[]>;
-      const titles = custom.detail;
-      if (!titles || titles.length === 0) return;
-      setMessage((prev) =>
-        prev.trim().length > 0
-          ? prev
-          : `Hi Devansh, I shortlisted these projects for discussion: ${titles.join(", ")}. `
-      );
-    };
-    window.addEventListener("portfolio:attach-projects", handleAttachProjects);
-    return () => window.removeEventListener("portfolio:attach-projects", handleAttachProjects);
-  }, []);
+  const buildClientPayloadText = () =>
+    [
+      "Hi Devansh,",
+      "",
+      `Name: ${name.trim() || "Portfolio Visitor"}`,
+      `Email: ${email.trim() || "Not provided"}`,
+      `Inquiry Type: ${inquiryType}`,
+      inquiryType === "Freelance Project" ? `Service: ${selectedService}` : null,
+      "",
+      "Message:",
+      message.trim() || "Hello! I'd like to connect regarding an opportunity or project.",
+    ]
+      .filter((line): line is string => line !== null)
+      .join("\n");
 
-  const handleCopyEmail = async () => {
-    if (!contact.email) return;
+  const liveWhatsAppUrl = `${contact.whatsappUrl}?text=${encodeURIComponent(
+    buildClientPayloadText()
+  )}`;
+  const liveMailtoUrl = `mailto:${contact.email}?subject=${encodeURIComponent(
+    `[Portfolio · ${inquiryType}] Inquiry${name.trim() ? ` from ${name.trim()}` : ""}`
+  )}&body=${encodeURIComponent(buildClientPayloadText())}`;
+
+  const handleCopyText = async (id: string, value: string) => {
+    if (!value) return;
     try {
-      await navigator.clipboard.writeText(contact.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2200);
+      await navigator.clipboard.writeText(value);
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId(null), 2200);
     } catch {
-      setCopiedEmail(false);
+      setCopiedId(null);
+    }
+  };
+
+  const handleCopyForInstagram = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        status.actions?.formattedText || buildClientPayloadText()
+      );
+      setCopiedForIg(true);
+      window.setTimeout(() => setCopiedForIg(false), 2600);
+    } catch {
+      setCopiedForIg(false);
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus({ state: "submitting" });
-
-    const attachedLine =
-      attachedProjects.length > 0
-        ? `[Shortlisted Projects: ${attachedProjects.map((p) => p.title).join(", ")}]\n\n`
-        : "";
-    const composedMessage =
-      attachedLine && !message.includes("[Shortlisted Projects:")
-        ? `${attachedLine}${message}`
-        : message;
 
     try {
       const response = await fetch("/api/contact", {
@@ -131,7 +144,8 @@ export function ContactSection() {
           email,
           inquiryType,
           service: inquiryType === "Freelance Project" ? selectedService : undefined,
-          message: composedMessage,
+          channel: channelMode,
+          message,
           website,
         }),
       });
@@ -140,6 +154,7 @@ export function ContactSection() {
         ok?: boolean;
         message?: string;
         error?: string;
+        actions?: ApiResponseActions;
       };
 
       if (!response.ok || !data.ok) {
@@ -150,14 +165,23 @@ export function ContactSection() {
         return;
       }
 
+      if (channelMode === "instagram" && data.actions?.formattedText) {
+        try {
+          await navigator.clipboard.writeText(data.actions.formattedText);
+          setCopiedForIg(true);
+        } catch {
+          // Ignore clipboard write restrictions
+        }
+      }
+
       setStatus({
         state: "success",
-        text: data.message || "Your inquiry has been received.",
+        text: data.message || "Your inquiry has been processed.",
+        actions: data.actions,
       });
       setName("");
       setEmail("");
       setMessage("");
-      detachFromInquiry();
     } catch {
       setStatus({
         state: "error",
@@ -168,35 +192,39 @@ export function ContactSection() {
 
   const channels = [
     {
+      id: "whatsapp",
+      label: "WhatsApp",
+      value: contact.phone,
+      copyValue: contact.phone,
+      href: contact.whatsappUrl,
+      icon: MessageCircle,
+      external: true,
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      value: `@${contact.instagramHandle}`,
+      copyValue: `@${contact.instagramHandle}`,
+      href: contact.instagram,
+      icon: InstagramIcon,
+      external: true,
+    },
+    {
       id: "email",
       label: "Email",
-      value: contact.email || "Pending configuration in site.ts",
-      href: contact.email ? `mailto:${contact.email}` : "",
+      value: contact.email,
+      copyValue: contact.email,
+      href: `mailto:${contact.email}`,
       icon: Mail,
       external: false,
     },
     {
-      id: "linkedin",
-      label: "LinkedIn",
-      value: contact.linkedin || "Pending configuration in site.ts",
-      href: contact.linkedin,
-      icon: LinkedInIcon,
-      external: true,
-    },
-    {
       id: "github",
       label: "GitHub",
-      value: contact.github || "Pending configuration in site.ts",
+      value: contact.github,
+      copyValue: contact.github,
       href: contact.github,
       icon: GitHubIcon,
-      external: true,
-    },
-    {
-      id: "leetcode",
-      label: "LeetCode",
-      value: contact.leetcode || "Pending configuration in site.ts",
-      href: contact.leetcode,
-      icon: Code2,
       external: true,
     },
   ];
@@ -213,8 +241,8 @@ export function ContactSection() {
         <SectionHeader
           index="06"
           eyebrow="Get in Touch"
-          title="Let's Discuss Opportunities or Build Together."
-          description="Centralized channels for recruiters, hiring managers, and freelance project inquiries."
+          title="Connect Directly on WhatsApp, Instagram or Mail."
+          description="Reach out directly via WhatsApp, Instagram DM, or email for internships, placements, and freelance projects."
         />
 
         <h3 id="contact-heading" className="sr-only">
@@ -234,7 +262,7 @@ export function ContactSection() {
                 Direct Channels
               </p>
               <p className="mt-1.5 text-sm leading-[1.6] text-[#1c120b]/75">
-                All social links and contact channels are managed from{" "}
+                Instant access to WhatsApp, Instagram, Email, and GitHub configured in{" "}
                 <code className="rounded bg-[#fff7ed] px-1.5 py-0.5 font-sans text-xs font-semibold text-[#d94f00]">
                   src/config/site.ts
                 </code>
@@ -244,7 +272,6 @@ export function ContactSection() {
               <div className="mt-5 space-y-3">
                 {channels.map((channel) => {
                   const Icon = channel.icon;
-                  const configured = Boolean(channel.href);
 
                   return (
                     <div
@@ -265,37 +292,29 @@ export function ContactSection() {
                         </div>
                       </div>
 
-                      {configured ? (
-                        <div className="flex shrink-0 items-center gap-2">
-                          {channel.id === "email" ? (
-                            <button
-                              type="button"
-                              onClick={handleCopyEmail}
-                              aria-label="Copy email address"
-                              className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#1c120b]/12 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
-                            >
-                              {copiedEmail ? (
-                                <Check className="h-4 w-4 text-emerald-700" />
-                              ) : (
-                                <Copy className="h-4 w-4" />
-                              )}
-                            </button>
-                          ) : null}
-                          <a
-                            href={channel.href}
-                            target={channel.external ? "_blank" : undefined}
-                            rel={channel.external ? "noopener noreferrer" : undefined}
-                            aria-label={`Open ${channel.label}`}
-                            className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#ff6b00] text-white hover:bg-[#e05300]"
-                          >
-                            <ArrowUpRight className="h-4 w-4" />
-                          </a>
-                        </div>
-                      ) : (
-                        <span className="shrink-0 rounded-full border border-[#1c120b]/12 bg-white px-2.5 py-1 font-sans text-[11px] font-medium text-[#1c120b]/70">
-                          Awaiting URL
-                        </span>
-                      )}
+                      <div className="flex shrink-0 items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleCopyText(channel.id, channel.copyValue)}
+                          aria-label={`Copy ${channel.label}`}
+                          className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#1c120b]/12 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
+                        >
+                          {copiedId === channel.id ? (
+                            <Check className="h-4 w-4 text-emerald-700" />
+                          ) : (
+                            <Copy className="h-4 w-4" />
+                          )}
+                        </button>
+                        <a
+                          href={channel.href}
+                          target={channel.external ? "_blank" : undefined}
+                          rel={channel.external ? "noopener noreferrer" : undefined}
+                          aria-label={`Open ${channel.label}`}
+                          className="tactile-press inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#ff6b00] text-white hover:bg-[#e05300]"
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      </div>
                     </div>
                   );
                 })}
@@ -327,53 +346,6 @@ export function ContactSection() {
           >
             <GlassPanel variant="strong" className="p-6 sm:p-8">
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                {attachedProjects.length > 0 ? (
-                  <div className="rounded-lg border border-[#ff6b00]/35 bg-[#fff5ea] p-3.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-[0.04em] text-[#1c120b] uppercase">
-                        <ShoppingBag className="h-3.5 w-3.5 text-[#d94f00]" />
-                        <span>
-                          Shortlisted Projects Attached ({attachedProjects.length})
-                        </span>
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={openSheet}
-                          className="text-xs font-semibold text-[#d94f00] hover:underline"
-                        >
-                          Edit List
-                        </button>
-                        <button
-                          type="button"
-                          onClick={detachFromInquiry}
-                          className="text-xs font-medium text-[#1c120b]/65 hover:text-[#1c120b]"
-                        >
-                          Detach
-                        </button>
-                      </div>
-                    </div>
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {attachedProjects.map((proj) => (
-                        <span
-                          key={proj.id}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#d94f00]/25 bg-white px-2.5 py-1 text-xs font-medium text-[#1c120b]"
-                        >
-                          <span>{proj.title}</span>
-                          <button
-                            type="button"
-                            onClick={() => removeProject(proj.id)}
-                            aria-label={`Remove ${proj.title} from inquiry`}
-                            className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[#1c120b]/65 hover:bg-[#1c120b]/10 hover:text-[#1c120b]"
-                          >
-                            <X className="h-3 w-3" />
-                          </button>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-
                 <input
                   type="text"
                   name="website"
@@ -384,6 +356,39 @@ export function ContactSection() {
                   className="hidden"
                   aria-hidden="true"
                 />
+
+                <div>
+                  <span className="text-eyebrow block font-display text-[11px] font-semibold text-[#1c120b]/80 uppercase">
+                    Preferred Delivery Channel
+                  </span>
+                  <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {(
+                      [
+                        { id: "whatsapp", label: "WhatsApp + Mail", icon: MessageCircle },
+                        { id: "instagram", label: "Instagram + Mail", icon: InstagramIcon },
+                        { id: "mail", label: "Email Only", icon: Mail },
+                      ] as const
+                    ).map((mode) => {
+                      const Icon = mode.icon;
+                      const active = channelMode === mode.id;
+                      return (
+                        <button
+                          key={mode.id}
+                          type="button"
+                          onClick={() => setChannelMode(mode.id)}
+                          className={`tactile-press inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[6px] border px-3 py-2 font-display text-xs font-semibold tracking-[0.03em] uppercase ${
+                            active
+                              ? "border-[#1c120b] bg-[#1c120b] text-white shadow-xs"
+                              : "border-[#1c120b]/15 bg-[#fff7ed] text-[#1c120b] hover:border-[#ff6b00]"
+                          }`}
+                        >
+                          <Icon className="h-3.5 w-3.5 text-[#ff8c1a]" />
+                          <span>{mode.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
                 <div>
                   <span className="text-eyebrow block font-display text-[11px] font-semibold text-[#1c120b]/80 uppercase">
@@ -494,20 +499,85 @@ export function ContactSection() {
                 {status.text ? (
                   <div
                     role="status"
-                    className={`rounded-lg border px-4 py-3 text-xs font-medium ${
+                    className={`space-y-3 rounded-lg border px-4 py-3 text-xs font-medium ${
                       status.state === "error"
                         ? "border-red-500/25 bg-red-50 text-red-700"
-                        : "border-emerald-600/25 bg-emerald-50 text-emerald-800"
+                        : "border-emerald-600/25 bg-emerald-50 text-emerald-900"
                     }`}
                   >
-                    {status.text}
+                    <p>{status.text}</p>
+
+                    {status.state === "success" && status.actions ? (
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        <a
+                          href={status.actions.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[#1c120b] px-3 py-1.5 font-display text-xs font-semibold text-white uppercase hover:bg-[#d94f00]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5 text-[#ff8c1a]" />
+                          <span>Send on WhatsApp</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+
+                        <a
+                          href={status.actions.instagramUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={handleCopyForInstagram}
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#1c120b]/15 bg-white px-3 py-1.5 font-display text-xs font-semibold text-[#1c120b] uppercase hover:border-[#ff6b00]"
+                        >
+                          <InstagramIcon className="h-3.5 w-3.5 text-[#d94f00]" />
+                          <span>
+                            {copiedForIg ? "Copied · Open IG DM" : "Copy & Open Instagram DM"}
+                          </span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+
+                        <a
+                          href={status.actions.mailtoUrl}
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#1c120b]/15 bg-white px-3 py-1.5 font-display text-xs font-semibold text-[#1c120b] uppercase hover:border-[#ff6b00]"
+                        >
+                          <Mail className="h-3.5 w-3.5 text-[#d94f00]" />
+                          <span>Open Mail App</span>
+                        </a>
+                      </div>
+                    ) : null}
                   </div>
                 ) : null}
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <p className="font-sans text-xs font-medium text-[#1c120b]/70">
-                    Validated via Next.js Route Handler (/api/contact)
-                  </p>
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={liveWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tactile-press inline-flex min-h-[42px] items-center gap-1.5 rounded-[6px] border border-[#1c120b]/15 bg-[#fff7ed] px-3 py-2 font-display text-xs font-semibold text-[#1c120b] uppercase hover:border-[#ff6b00] hover:text-[#d94f00]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 text-[#ff6b00]" />
+                      <span>WhatsApp</span>
+                    </a>
+
+                    <a
+                      href={contact.instagramDmUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={handleCopyForInstagram}
+                      className="tactile-press inline-flex min-h-[42px] items-center gap-1.5 rounded-[6px] border border-[#1c120b]/15 bg-[#fff7ed] px-3 py-2 font-display text-xs font-semibold text-[#1c120b] uppercase hover:border-[#ff6b00] hover:text-[#d94f00]"
+                    >
+                      <InstagramIcon className="h-3.5 w-3.5 text-[#d94f00]" />
+                      <span>{copiedForIg ? "Copied · IG DM" : "Instagram DM"}</span>
+                    </a>
+
+                    <a
+                      href={liveMailtoUrl}
+                      className="tactile-press inline-flex min-h-[42px] items-center gap-1.5 rounded-[6px] border border-[#1c120b]/15 bg-[#fff7ed] px-3 py-2 font-display text-xs font-semibold text-[#1c120b] uppercase hover:border-[#ff6b00] hover:text-[#d94f00]"
+                    >
+                      <Mail className="h-3.5 w-3.5 text-[#d94f00]" />
+                      <span>Mail</span>
+                    </a>
+                  </div>
+
                   <MagneticButton
                     type="submit"
                     disabled={status.state === "submitting"}
@@ -516,7 +586,13 @@ export function ContactSection() {
                     className="w-full sm:w-auto"
                   >
                     <span>
-                      {status.state === "submitting" ? "Sending…" : "Send Inquiry"}
+                      {status.state === "submitting"
+                        ? "Sending…"
+                        : channelMode === "whatsapp"
+                          ? "Send Inquiry (Mail + WhatsApp)"
+                          : channelMode === "instagram"
+                            ? "Send Inquiry (Mail + IG)"
+                            : "Send Inquiry to Mail"}
                     </span>
                     <Send className="h-3.5 w-3.5" />
                   </MagneticButton>

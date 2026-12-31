@@ -4,16 +4,14 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
-import { useProjectCart } from "@/lib/project-cart-store";
 
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { count: shortlistCount, openSheet } = useProjectCart();
 
   useEffect(() => {
     const onScroll = () => {
@@ -145,32 +143,8 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Actions (Shortlist Cart Trigger + Elevated White CTA Button) */}
+          {/* Actions (Elevated White CTA Button) */}
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={openSheet}
-              aria-label={`Open project shortlist (${shortlistCount} selected)`}
-              data-cursor="Shortlist"
-              className={`tactile-press inline-flex min-h-[42px] items-center gap-2 rounded-full border px-3 py-2 font-display text-xs font-semibold tracking-[0.05em] uppercase transition-colors sm:px-3.5 ${
-                shortlistCount > 0
-                  ? "border-[#1c120b] bg-[#1c120b] text-white shadow-sm hover:bg-[#2d1e13]"
-                  : "border-white/40 bg-white/15 text-white hover:bg-white hover:text-[#1c120b]"
-              }`}
-            >
-              <ShoppingBag className="h-4 w-4" />
-              <span className="hidden sm:inline">Shortlist</span>
-              <span
-                className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 text-[11px] font-bold tabular-nums ${
-                  shortlistCount > 0
-                    ? "bg-[#ff7a00] text-white"
-                    : "bg-white text-[#1c120b]"
-                }`}
-              >
-                {shortlistCount}
-              </span>
-            </button>
-
             <Link
               href="/#contact"
               data-cursor="Connect"
