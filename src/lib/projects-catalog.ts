@@ -44,8 +44,8 @@ function mapRepoItem(p: AdditionalRepoProject): CatalogProject {
     repoUrl: p.repoUrl,
     liveUrl,
     primaryHref: liveUrl || p.repoUrl,
-    detailHref: "/#projects",
-    detailLabel: "View Details",
+    detailHref: p.repoUrl,
+    detailLabel: "Source Repo",
     architectureSummary: p.description,
     previewBadges: p.highlights.slice(0, 2).map((h) => h.replace(/\.$/, "")),
   };

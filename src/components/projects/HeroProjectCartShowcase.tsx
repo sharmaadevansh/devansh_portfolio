@@ -24,6 +24,7 @@ import {
   getAllCatalogProjects,
 } from "@/lib/projects-catalog";
 import { useProjectCart } from "@/lib/project-cart-store";
+import { SITE_CONFIG } from "@/config/site";
 
 const FILTER_OPTIONS: { id: CatalogFilterGroup; label: string }[] = [
   { id: "all", label: "All Builds" },
@@ -120,10 +121,11 @@ export function HeroProjectCartShowcase() {
 
   return (
     <motion.div
+      id="projects"
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className="mt-12 border-t border-[#1c120b]/10 pt-10 sm:mt-14"
+      className="mt-12 scroll-mt-24 border-t border-[#1c120b]/10 pt-10 sm:mt-14"
       aria-labelledby="hero-storefront-heading"
     >
       {/* Storefront Header Row */}
@@ -261,13 +263,15 @@ export function HeroProjectCartShowcase() {
           })}
         </div>
 
-        <Link
-          href="/#projects"
+        <a
+          href={`${SITE_CONFIG.contact.github}?tab=repositories`}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex min-h-[40px] items-center gap-1.5 font-display text-xs font-semibold tracking-[0.05em] text-[#d94f00] uppercase hover:text-[#ff6b00]"
         >
-          <span>Full Deep Dives Below</span>
+          <span>All GitHub Repositories</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
-        </Link>
+        </a>
       </div>
 
       {/* Myntra-Style Clickable Product Cards (Grid on Desktop/Tablet, Swipe Shelf on Mobile or Carousel Mode) */}
@@ -371,14 +375,27 @@ export function HeroProjectCartShowcase() {
                   )}
                 </button>
 
-                <Link
-                  href={project.detailHref}
-                  title={`${project.detailLabel} — ${project.title}`}
-                  aria-label={`${project.detailLabel} for ${project.title}`}
-                  className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1c120b]/12 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
-                >
-                  <Plus className="h-4 w-4" />
-                </Link>
+                {project.detailHref.startsWith("http") ? (
+                  <a
+                    href={project.detailHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`${project.detailLabel} — ${project.title}`}
+                    aria-label={`${project.detailLabel} for ${project.title}`}
+                    className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1c120b]/12 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <Link
+                    href={project.detailHref}
+                    title={`${project.detailLabel} — ${project.title}`}
+                    aria-label={`${project.detailLabel} for ${project.title}`}
+                    className="tactile-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[7px] border border-[#1c120b]/12 bg-white text-[#1c120b] hover:border-[#ff6b00] hover:text-[#d94f00]"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </Link>
+                )}
               </div>
             </article>
           );

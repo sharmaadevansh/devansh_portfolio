@@ -314,14 +314,16 @@ export function ProjectCartSheet() {
                           </a>
                         ) : null}
 
-                        <Link
-                          href={project.detailHref}
-                          onClick={closeSheet}
-                          className="ml-auto inline-flex min-h-[38px] items-center gap-1 font-display text-xs font-semibold tracking-[0.04em] text-[#d94f00] uppercase hover:text-[#ff6b00]"
-                        >
-                          <span>{project.detailLabel}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
+                        {!project.detailHref.startsWith("http") ? (
+                          <Link
+                            href={project.detailHref}
+                            onClick={closeSheet}
+                            className="ml-auto inline-flex min-h-[38px] items-center gap-1 font-display text-xs font-semibold tracking-[0.04em] text-[#d94f00] uppercase hover:text-[#ff6b00]"
+                          >
+                            <span>{project.detailLabel}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+                        ) : null}
                       </div>
                     </div>
                   ))}

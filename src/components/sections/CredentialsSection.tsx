@@ -19,7 +19,7 @@ export function CredentialsSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <SectionHeader
-          index="05"
+          index="04"
           eyebrow="Education & Training"
           title="Academic Track, Training & Certifications."
           description="Undergraduate Computer Science grounding paired with focused React.js training and core programming credentials."

@@ -76,7 +76,7 @@ export function AchievementsSection() {
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          index="04"
+          index="03"
           eyebrow="Achievements"
           title="Algorithmic Practice & Competitive Recognition."
           description="Consistent problem solving backed by verifiable contest ratings and campus communication honors."

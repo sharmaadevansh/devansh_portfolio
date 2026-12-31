@@ -31,7 +31,7 @@ export function ServicesSection() {
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          index="06"
+          index="05"
           eyebrow="Freelance & Collaboration"
           title="Engineering Web Products Built for Clarity & Speed."
           description="Available for selective freelance web engagements alongside software engineering internship and placement opportunities."

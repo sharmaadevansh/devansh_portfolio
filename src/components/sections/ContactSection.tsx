@@ -211,7 +211,7 @@ export function ContactSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <SectionHeader
-          index="07"
+          index="06"
           eyebrow="Get in Touch"
           title="Let's Discuss Opportunities or Build Together."
           description="Centralized channels for recruiters, hiring managers, and freelance project inquiries."

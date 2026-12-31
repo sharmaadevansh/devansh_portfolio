@@ -4,7 +4,6 @@ import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { SkillsMatrix } from "@/components/sections/SkillsMatrix";
-import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { AchievementsSection } from "@/components/sections/AchievementsSection";
 import { CredentialsSection } from "@/components/sections/CredentialsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
@@ -18,7 +17,6 @@ export default function HomePage() {
         <HeroSection />
         <AboutSection />
         <SkillsMatrix />
-        <ProjectsSection />
         <AchievementsSection />
         <CredentialsSection />
         <ServicesSection />

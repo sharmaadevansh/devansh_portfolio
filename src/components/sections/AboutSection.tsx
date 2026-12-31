@@ -87,7 +87,7 @@ export function AboutSection() {
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <MagneticButton href="/#projects" variant="primary" cursorLabel="Explore">
-                <span>View Case Studies</span>
+                <span>Explore Projects</span>
               </MagneticButton>
               <div className="inline-flex min-h-[46px] items-center gap-2.5 rounded-[6px] border border-[#1c120b]/12 bg-[#fff7ed] px-4 py-2 font-sans text-xs font-medium text-[#1c120b]">
                 <GraduationCap className="h-4 w-4 text-[#ff6b00]" />
